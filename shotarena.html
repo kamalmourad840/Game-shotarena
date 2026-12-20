@@ -7,8 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>SHOT ARENA</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
       --bg: #08090c;
@@ -268,6 +267,7 @@
     .btn-primary { background: #2563eb; border-color: #60a5fa; }
     .btn-danger { background: var(--red); border-color: #ff6b72; }
     .btn-secondary { background: #1e2129; border-color: #3f4552; }
+    .btn-ghost { background: transparent; color: var(--muted); }
 
     .home-footer-grid {
       display: grid;
@@ -428,10 +428,10 @@
     .weapon-card.active { border-color: var(--red-bright); background: rgba(227, 27, 35, 0.18); }
 
     .qr-wrap, .scanner-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    #host-qr-canvas, #client-qr-canvas { background: #fff; border-radius: 10px; padding: 8px; }
     .quick-chat-row { display: flex; gap: 8px; }
     .chat-feed { min-height: 20px; font-size: 0.82rem; color: #cbd5e1; }
     .status-line { min-height: 18px; font-size: 0.82rem; color: #93c5fd; margin: 0; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     #gameCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
     .hud-layer { position: absolute; inset: 0; pointer-events: none; }
@@ -772,18 +772,16 @@
 
       <div class="card">
         <p style="margin:0; font-size:0.86rem;"><strong>Hotspot:</strong> <code>SHOT-GAME</code> / <code>12345678</code></p>
-        <button id="btn-hotspot-ready" class="btn btn-secondary" type="button">I TURNED ON HOTSPOT</button>
-        <div class="qr-wrap">
-          <canvas id="host-qr-canvas" width="200" height="200"></canvas>
-          <textarea id="host-signal-text" class="signal-box" rows="2" readonly placeholder="Host Offer SDP"></textarea>
-        </div>
-        <textarea id="host-answer-input" class="signal-box" rows="2" placeholder="Paste friend Answer SDP here"></textarea>
-        <button id="btn-accept-answer" class="btn btn-primary btn-sm" type="button">CONNECT FRIEND</button>
+        <button id="btn-hotspot-ready" class="btn btn-secondary" type="button">1. GENERATE OFFER SDP</button>
+        <textarea id="host-signal-text" class="signal-box" rows="2" readonly placeholder="Host Offer SDP will appear here"></textarea>
+        <button id="btn-copy-host-offer" class="btn btn-sm" type="button">📋 COPY OFFER SDP</button>
+        <textarea id="host-answer-input" class="signal-box" rows="2" placeholder="2. Paste friend Answer SDP here"></textarea>
+        <button id="btn-accept-answer" class="btn btn-primary btn-sm" type="button">3. CONNECT FRIEND</button>
         <p id="host-rtc-status" class="status-line"></p>
       </div>
 
       <button id="btn-create-enter-lobby" class="btn-tac btn-tac-red" type="button">
-        <span>CREATE</span>
+        <span>ENTER LOBBY</span>
         <span>→</span>
       </button>
     </section>
@@ -797,27 +795,22 @@
 
       <div class="card card-red">
         <p style="margin:0; font-size:0.88rem;"><strong>Step 1:</strong> Connect WiFi <code>SHOT-GAME</code></p>
-        <p style="margin:0; font-size:0.88rem;"><strong>Step 2:</strong> Scan Host QR Code</p>
+        <p style="margin:0; font-size:0.88rem;"><strong>Step 2:</strong> Paste Host Offer SDP below</p>
         <button id="btn-wifi-settings" class="btn btn-secondary" type="button">COPY SHOT-GAME</button>
-        <button id="btn-scan-qr" class="btn btn-primary" type="button">SCAN QR CODE</button>
-        <div id="qr-scanner-wrap" class="scanner-wrap hidden">
-          <canvas id="qr-scan-canvas" width="320" height="200"></canvas>
-          <button id="btn-stop-scan" class="btn btn-sm" type="button">Close Scanner</button>
-        </div>
       </div>
 
       <div class="card">
-        <label class="field-label" for="join-room-code">Manual Room Code</label>
+        <label class="field-label" for="join-room-code">Room Code (Optional)</label>
         <input id="join-room-code" class="input" type="text" maxlength="12" placeholder="SHOT-4821" />
         <label class="field-label" for="join-signal-input">Host Signal (Offer SDP)</label>
-        <textarea id="join-signal-input" class="signal-box" rows="2" placeholder="Paste or scan Host Offer SDP"></textarea>
-        <button id="btn-create-answer" class="btn btn-primary" type="button">GENERATE ANSWER QR</button>
-        <div id="client-answer-wrap" class="qr-wrap hidden">
-          <canvas id="client-qr-canvas" width="190" height="190"></canvas>
+        <textarea id="join-signal-input" class="signal-box" rows="2" placeholder="Paste Host Offer SDP"></textarea>
+        <button id="btn-create-answer" class="btn btn-primary" type="button">1. GENERATE ANSWER SDP</button>
+        <div id="client-answer-wrap" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
           <textarea id="client-answer-text" class="signal-box" rows="2" readonly></textarea>
+          <button id="btn-copy-client-answer" class="btn btn-sm" type="button">📋 COPY ANSWER SDP</button>
         </div>
         <button id="btn-join-room" class="btn-tac btn-tac-red" type="button">
-          <span>JOIN</span>
+          <span>2. JOIN LOBBY</span>
           <span>→</span>
         </button>
         <p id="join-status" class="status-line"></p>
@@ -952,8 +945,9 @@
         <h3>HOW TO PLAY • كيف تلعب</h3>
         <ol class="steps-list">
           <li>Host turns on Hotspot (<code>SHOT-GAME</code> / <code>12345678</code>)</li>
-          <li>Friends connect & exchange QR Offer / Answer</li>
-          <li>Rotate phone horizontal, aim camera, and shoot</li>
+          <li>Host generates Offer SDP & sends to friend</li>
+          <li>Friend pastes Offer, generates Answer SDP & sends back</li>
+          <li>Both press READY → Host presses START</li>
         </ol>
         <button id="btn-close-how" class="btn btn-danger" style="width:100%;" type="button">GOT IT</button>
       </div>
@@ -982,12 +976,25 @@
       const genRoomCode = () => 'SHOT-' + Math.floor(1000 + Math.random() * 9000);
       const safeStorageGet = (k) => { try { return localStorage.getItem(k) || ''; } catch (_) { return ''; } };
       const safeStorageSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
-      const copyText = (t) => { try { navigator.clipboard?.writeText(t); } catch (_) {} };
+      const copyText = (t) => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(t);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = t;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+        } catch (_) {}
+      };
 
       const state = {
         screen: 'screen-splash',
         isHost: false,
-        playerId: 'p_' + Math.random().toString(36).slice(2, 8),
+        playerId: safeStorageGet('sa_pid') || ('p_' + Math.random().toString(36).slice(2, 8)),
         name: safeStorageGet('sa_name') || '',
         color: AVATAR_COLORS[0],
         roomCode: genRoomCode(),
@@ -1015,12 +1022,40 @@
         activeHostPeerId: null,
         localAudioStream: null,
         cameraStream: null,
-        scanActive: false,
-        scanRaf: null,
         audioCtx: null,
         renderRaf: null,
         autoFireTimer: null
       };
+      safeStorageSet('sa_pid', state.playerId);
+
+      function ensurePlayerInHostList(pkt, fallbackPeerId) {
+        const pid = pkt.playerId || fallbackPeerId;
+        if (!pid) return null;
+        let p = state.players.find((x) => x.id === pid);
+        if (!p) {
+          if (state.players.length >= state.settings.maxPlayers) return null;
+          p = {
+            id: pid,
+            name: (pkt.name || 'Player').slice(0, 12),
+            color: pkt.color || AVATAR_COLORS[state.players.length % AVATAR_COLORS.length],
+            team: pkt.team || (state.settings.mode === 'teams' ? (state.players.length % 2 === 0 ? 'red' : 'blue') : 'none'),
+            weapon: pkt.weapon || 'pistol',
+            ready: !!pkt.ready,
+            isHost: false,
+            alive: true,
+            hp: state.settings.hp,
+            kills: 0, deaths: 0, shots: 0, hits: 0,
+            heading: pkt.heading || 0, pitch: pkt.pitch || 0,
+            shieldUntil: 0, connected: true
+          };
+          state.players.push(p);
+        } else {
+          if (pkt.name) p.name = pkt.name.slice(0, 12);
+          if (pkt.color) p.color = pkt.color;
+          p.connected = true;
+        }
+        return p;
+      }
 
       async function enterFullscreen() {
         try {
@@ -1114,36 +1149,6 @@
         showToast._t = setTimeout(() => el.classList.add('hidden'), ms);
       }
 
-      function drawSignalQR(canvasId, text) {
-        const canvas = $(canvasId);
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        const size = 21;
-        const cell = Math.floor(canvas.width / size);
-        ctx.fillStyle = '#fff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        let hash = 2166136261;
-        for (let i = 0; i < text.length; i++) {
-          hash ^= text.charCodeAt(i);
-          hash = Math.imul(hash, 16777619);
-        }
-        const isFinder = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
-        ctx.fillStyle = '#000';
-        for (let r = 0; r < size; r++) {
-          for (let c = 0; c < size; c++) {
-            let dark = false;
-            if (isFinder(r, c)) {
-              const br = r < 7 ? r : r - (size - 7);
-              const bc = c < 7 ? c : c - (size - 7);
-              dark = br === 0 || br === 6 || bc === 0 || bc === 6 || (br >= 2 && br <= 4 && bc >= 2 && bc <= 4);
-            } else {
-              dark = (((hash >>> ((r * size + c) % 24)) ^ (r * 31 + c * 17)) & 1) === 1;
-            }
-            if (dark) ctx.fillRect(c * cell, r * cell, cell, cell);
-          }
-        }
-      }
-
       const getMe = () => state.players.find((p) => p.id === state.playerId);
       const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -1153,6 +1158,10 @@
           type,
           playerId: state.playerId,
           name: me ? me.name : (state.name || 'Player'),
+          color: me ? me.color : state.color,
+          weapon: state.myWeapon,
+          team: state.myTeam,
+          ready: state.myReady,
           timestamp: Date.now(),
           heading: state.heading,
           pitch: state.pitch,
@@ -1166,18 +1175,27 @@
 
       function broadcast(packet) {
         const raw = JSON.stringify(packet);
-        state.peers.forEach(({ dc }) => { if (dc && dc.readyState === 'open') dc.send(raw); });
+        state.peers.forEach(({ dc }) => {
+          if (dc && dc.readyState === 'open') {
+            try { dc.send(raw); } catch (_) {}
+          }
+        });
       }
 
       function sendToHost(packet) {
         if (state.isHost) { handleHostPacket(packet, state.playerId); return; }
-        state.peers.forEach(({ dc }) => { if (dc && dc.readyState === 'open') dc.send(JSON.stringify(packet)); });
+        const raw = JSON.stringify(packet);
+        state.peers.forEach(({ dc }) => {
+          if (dc && dc.readyState === 'open') {
+            try { dc.send(raw); } catch (_) {}
+          }
+        });
       }
 
       function waitIceComplete(pc) {
         return new Promise((resolve) => {
           if (pc.iceGatheringState === 'complete') return resolve();
-          const timer = setTimeout(resolve, 1200);
+          const timer = setTimeout(resolve, 1500);
           pc.onicegatheringstatechange = () => {
             if (pc.iceGatheringState === 'complete') { clearTimeout(timer); resolve(); }
           };
@@ -1185,6 +1203,15 @@
       }
 
       function setupDataChannel(peerId, pc, dc) {
+        dc.onopen = () => {
+          if (state.isHost) {
+            $('host-rtc-status').textContent = 'Friend Connected! Enter Lobby.';
+            syncLobbyState();
+          } else {
+            $('join-status').textContent = 'Connected to Host!';
+            dc.send(JSON.stringify(makePacket('join', { color: state.color })));
+          }
+        };
         dc.onmessage = (ev) => {
           let pkt;
           try { pkt = JSON.parse(ev.data); } catch (_) { return; }
@@ -1207,7 +1234,7 @@
       async function createHostOffer() {
         try {
           const pc = new RTCPeerConnection({ iceServers: [] });
-          const dc = pc.createDataChannel('shot-arena', { ordered: false, maxRetransmits: 1 });
+          const dc = pc.createDataChannel('shot-arena', { ordered: true });
           const peerId = 'peer_' + Math.random().toString(36).slice(2, 7);
           setupDataChannel(peerId, pc, dc);
           const offer = await pc.createOffer();
@@ -1215,13 +1242,11 @@
           await waitIceComplete(pc);
           const payload = JSON.stringify({ code: state.roomCode, sdp: pc.localDescription });
           $('host-signal-text').value = payload;
-          drawSignalQR('host-qr-canvas', payload.slice(0, 260));
           state.activeHostPeerId = peerId;
           state.peers.set(peerId, { pc, dc });
-          $('host-rtc-status').textContent = 'Offer ready. Waiting for friend Answer...';
-        } catch (_) {
-          drawSignalQR('host-qr-canvas', state.roomCode);
-          $('host-rtc-status').textContent = 'Fallback room QR ready.';
+          $('host-rtc-status').textContent = 'Offer ready! Copy and send to friend.';
+        } catch (err) {
+          $('host-rtc-status').textContent = 'Error creating Offer.';
         }
       }
 
@@ -1231,7 +1256,7 @@
         try {
           const parsed = JSON.parse(rawAnswer);
           await peer.pc.setRemoteDescription(new RTCSessionDescription(parsed.sdp || parsed));
-          $('host-rtc-status').textContent = 'Answer accepted! Connecting P2P...';
+          $('host-rtc-status').textContent = 'Answer accepted! Connecting...';
         } catch (_) {
           $('host-rtc-status').textContent = 'Invalid Answer SDP.';
         }
@@ -1245,12 +1270,8 @@
           const peerId = 'host';
           pc.ondatachannel = (ev) => {
             const dc = ev.channel;
-            setupDataChannel(peerId, pc, dc);
-            dc.onopen = () => {
-              $('join-status').textContent = 'Connected to Host!';
-              dc.send(JSON.stringify(makePacket('join', { color: state.color })));
-            };
             state.peers.set(peerId, { pc, dc });
+            setupDataChannel(peerId, pc, dc);
           };
           await pc.setRemoteDescription(new RTCSessionDescription(parsed.sdp || parsed));
           const answer = await pc.createAnswer();
@@ -1259,8 +1280,7 @@
           const payload = JSON.stringify({ code: $('join-room-code').value || state.roomCode, sdp: pc.localDescription });
           $('client-answer-text').value = payload;
           $('client-answer-wrap').classList.remove('hidden');
-          drawSignalQR('client-qr-canvas', payload.slice(0, 260));
-          $('join-status').textContent = 'Show this Answer to Host!';
+          $('join-status').textContent = 'Answer ready! Copy and send back to Host.';
           state.peers.set(peerId, { pc, dc: null });
         } catch (_) {
           $('join-status').textContent = 'Invalid Offer SDP.';
@@ -1269,26 +1289,20 @@
 
       function handleHostPacket(pkt, peerId) {
         if (pkt.type === 'join') {
-          if (state.players.length >= state.settings.maxPlayers) return;
-          if (state.players.some((x) => x.id === pkt.playerId)) return;
-          state.players.push({
-            id: pkt.playerId || peerId,
-            name: (pkt.name || 'Player').slice(0, 12),
-            color: pkt.color || AVATAR_COLORS[state.players.length % AVATAR_COLORS.length],
-            team: state.settings.mode === 'teams' ? (state.players.length % 2 === 0 ? 'red' : 'blue') : 'none',
-            weapon: 'pistol', ready: false, isHost: false, alive: true,
-            hp: state.settings.hp, kills: 0, deaths: 0, shots: 0, hits: 0,
-            heading: 0, pitch: 0, shieldUntil: 0, connected: true
-          });
+          ensurePlayerInHostList(pkt, peerId);
           syncLobbyState();
         } else if (pkt.type === 'ready') {
-          const p = state.players.find((x) => x.id === pkt.playerId);
-          if (p) { p.ready = !!pkt.ready; if (pkt.weapon) p.weapon = pkt.weapon; if (pkt.team) p.team = pkt.team; }
+          const p = ensurePlayerInHostList(pkt, peerId);
+          if (p) {
+            p.ready = !!pkt.ready;
+            if (pkt.weapon) p.weapon = pkt.weapon;
+            if (pkt.team) p.team = pkt.team;
+          }
           syncLobbyState();
         } else if (pkt.type === 'position') {
-          const p = state.players.find((x) => x.id === pkt.playerId);
+          const p = ensurePlayerInHostList(pkt, peerId);
           if (p) { p.heading = pkt.heading; p.pitch = pkt.pitch; }
-          if (pkt.chat) { $('lobby-chat-feed').textContent = pkt.chat; }
+          if (pkt.chat) $('lobby-chat-feed').textContent = pkt.chat;
           broadcast(pkt);
         } else if (pkt.type === 'shoot') {
           const shooter = state.players.find((x) => x.id === pkt.playerId);
@@ -1318,25 +1332,42 @@
       }
 
       function handleClientPacket(pkt) {
-        if (pkt.type === 'lobbySync') { state.players = pkt.players; state.settings = pkt.settings; renderLobby(); }
-        else if (pkt.type === 'start') { startCountdownAndMatch(pkt.roundSec || state.settings.roundSec); }
-        else if (pkt.type === 'hit') { applyLocalHitFeedback(pkt.shooterId, pkt.targetId, pkt.dmg); }
-        else if (pkt.type === 'kill') { applyLocalKillFeedback(pkt.killerId, pkt.victimId); }
-        else if (pkt.type === 'respawn') {
+        if (pkt.type === 'lobbySync') {
+          if (Array.isArray(pkt.players) && pkt.players.length > 0) {
+            state.players = pkt.players;
+            if (pkt.settings) state.settings = pkt.settings;
+            const me = getMe();
+            if (me) {
+              state.myReady = !!me.ready;
+              $('btn-toggle-ready').textContent = state.myReady ? 'NOT READY' : 'READY';
+            }
+            renderLobby();
+          }
+        } else if (pkt.type === 'position') {
+          const p = state.players.find((x) => x.id === pkt.playerId);
+          if (p) { p.heading = pkt.heading; p.pitch = pkt.pitch; }
+          if (pkt.chat) $('lobby-chat-feed').textContent = pkt.chat;
+        } else if (pkt.type === 'start') {
+          startCountdownAndMatch(pkt.roundSec || state.settings.roundSec);
+        } else if (pkt.type === 'hit') {
+          applyLocalHitFeedback(pkt.shooterId, pkt.targetId, pkt.dmg);
+        } else if (pkt.type === 'kill') {
+          applyLocalKillFeedback(pkt.killerId, pkt.victimId);
+        } else if (pkt.type === 'respawn') {
           const p = state.players.find((x) => x.id === pkt.targetId);
           if (p) { p.alive = true; p.hp = state.settings.hp; p.shieldUntil = Date.now() + 2000; }
           if (pkt.targetId === state.playerId) { $('death-overlay').classList.add('hidden'); state.ammo = WEAPONS[state.myWeapon].ammo; }
-        } else if (pkt.type === 'gameOver') { state.players = pkt.players; showEndScreen(); }
-        else if (pkt.type === 'position') {
-          const p = state.players.find((x) => x.id === pkt.playerId);
-          if (p) { p.heading = pkt.heading; p.pitch = pkt.pitch; }
-          if (pkt.chat) { $('lobby-chat-feed').textContent = pkt.chat; }
+        } else if (pkt.type === 'gameOver') {
+          state.players = pkt.players;
+          showEndScreen();
         }
       }
 
       function syncLobbyState() {
         renderLobby();
-        if (state.isHost) broadcast({ type: 'lobbySync', players: state.players, settings: state.settings });
+        if (state.isHost) {
+          broadcast({ type: 'lobbySync', players: state.players, settings: state.settings });
+        }
       }
 
       function scheduleRespawn(targetId) {
@@ -1397,7 +1428,8 @@
 
         const startBtn = $('btn-start-match');
         startBtn.classList.toggle('hidden', !state.isHost);
-        startBtn.disabled = !(state.players.length >= 2 && state.players.every((p) => p.ready));
+        const canStart = state.players.length >= 2 && state.players.every((p) => p.ready);
+        startBtn.disabled = !canStart;
       }
 
       async function startCamera() {
@@ -1701,7 +1733,7 @@
         $('btn-how-to-play').addEventListener('click', () => $('modal-how').classList.remove('hidden'));
         $('btn-close-how').addEventListener('click', () => $('modal-how').classList.add('hidden'));
         $('btn-ranked-info').addEventListener('click', () => showToast('Ranked mode coming in v2'));
-        $('btn-about-info').addEventListener('click', () => showToast('SHOT ARENA v2.1 • Offline P2P'));
+        $('btn-about-info').addEventListener('click', () => showToast('SHOT ARENA v2.2 • Offline P2P'));
         $('btn-home-settings').addEventListener('click', () => showToast('Hotspot: SHOT-GAME / 12345678'));
         document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => showScreen(b.dataset.back)));
 
@@ -1720,7 +1752,6 @@
           state.roomCode = genRoomCode();
           const [p1, p2] = state.roomCode.split('-');
           $('create-room-code').innerHTML = `${p1}<span class="dash">-</span>${p2}`;
-          drawSignalQR('host-qr-canvas', state.roomCode);
           showScreen('screen-create');
         });
 
@@ -1754,20 +1785,27 @@
 
         $('btn-copy-create-code').addEventListener('click', () => { copyText(state.roomCode); showToast('Code copied'); });
         $('btn-copy-lobby-code').addEventListener('click', () => { copyText(state.roomCode); showToast('Code copied'); });
-        $('btn-hotspot-ready').addEventListener('click', () => { createHostOffer(); showToast('Hotspot QR ready'); });
+        $('btn-copy-host-offer').addEventListener('click', () => { copyText($('host-signal-text').value); showToast('Offer SDP copied'); });
+        $('btn-copy-client-answer').addEventListener('click', () => { copyText($('client-answer-text').value); showToast('Answer SDP copied'); });
+
+        $('btn-hotspot-ready').addEventListener('click', () => { createHostOffer(); });
         $('btn-accept-answer').addEventListener('click', () => acceptHostAnswer($('host-answer-input').value.trim()));
         $('btn-create-answer').addEventListener('click', () => createClientAnswer($('join-signal-input').value.trim()));
 
         $('btn-create-enter-lobby').addEventListener('click', () => {
           state.isHost = true;
-          state.players = [{
-            id: state.playerId, name: state.name, color: state.color,
-            team: state.settings.mode === 'teams' ? 'red' : 'none',
-            weapon: state.myWeapon, ready: true, isHost: true, alive: true,
-            hp: state.settings.hp, kills: 0, deaths: 0, shots: 0, hits: 0,
-            heading: 0, pitch: 0, shieldUntil: 0, connected: true
-          }];
-          renderLobby();
+          state.myReady = true;
+          if (!state.players.some((p) => p.id === state.playerId)) {
+            state.players.unshift({
+              id: state.playerId, name: state.name, color: state.color,
+              team: state.settings.mode === 'teams' ? 'red' : 'none',
+              weapon: state.myWeapon, ready: true, isHost: true, alive: true,
+              hp: state.settings.hp, kills: 0, deaths: 0, shots: 0, hits: 0,
+              heading: 0, pitch: 0, shieldUntil: 0, connected: true
+            });
+          }
+          $('btn-toggle-ready').textContent = 'NOT READY';
+          syncLobbyState();
           showScreen('screen-lobby');
         });
 
@@ -1776,48 +1814,18 @@
           $('join-status').textContent = 'Copied SHOT-GAME. Connect in Android Wi-Fi settings.';
         });
 
-        $('btn-scan-qr').addEventListener('click', async () => {
-          $('qr-scanner-wrap').classList.remove('hidden');
-          state.scanActive = true;
-          await startCamera();
-          const detector = ('BarcodeDetector' in window) ? new BarcodeDetector({ formats: ['qr_code'] }) : null;
-          const tick = async () => {
-            if (!state.scanActive) return;
-            const v = $('cameraVideo');
-            const c = $('qr-scan-canvas');
-            if (v.readyState >= 2) {
-              c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
-              if (detector) {
-                try {
-                  const codes = await detector.detect(c);
-                  if (codes[0]?.rawValue) {
-                    const val = codes[0].rawValue;
-                    $('join-signal-input').value = val;
-                    $('join-room-code').value = val.slice(0, 12);
-                    stopScan();
-                    createClientAnswer(val);
-                    return;
-                  }
-                } catch (_) {}
-              }
-            }
-            state.scanRaf = requestAnimationFrame(tick);
-          };
-          tick();
-        });
-
-        function stopScan() { state.scanActive = false; cancelAnimationFrame(state.scanRaf); stopCamera(); $('qr-scanner-wrap').classList.add('hidden'); }
-        $('btn-stop-scan').addEventListener('click', stopScan);
-
         $('btn-join-room').addEventListener('click', () => {
           state.roomCode = ($('join-room-code').value.trim() || state.roomCode).toUpperCase();
           state.isHost = false;
-          state.players = [{
-            id: state.playerId, name: state.name, color: state.color, team: 'blue',
-            weapon: state.myWeapon, ready: false, isHost: false, alive: true,
-            hp: state.settings.hp, kills: 0, deaths: 0, shots: 0, hits: 0,
-            heading: 0, pitch: 0, shieldUntil: 0, connected: true
-          }];
+          if (!state.players.some((p) => p.id === state.playerId)) {
+            state.players.push({
+              id: state.playerId, name: state.name, color: state.color, team: 'blue',
+              weapon: state.myWeapon, ready: state.myReady, isHost: false, alive: true,
+              hp: state.settings.hp, kills: 0, deaths: 0, shots: 0, hits: 0,
+              heading: 0, pitch: 0, shieldUntil: 0, connected: true
+            });
+          }
+          sendToHost(makePacket('join', { color: state.color }));
           renderLobby();
           showScreen('screen-lobby');
         });
@@ -1855,18 +1863,19 @@
         $('btn-toggle-ready').addEventListener('click', () => {
           state.myReady = !state.myReady;
           $('btn-toggle-ready').textContent = state.myReady ? 'NOT READY' : 'READY';
-          const me = getMe(); if (me) me.ready = state.myReady;
-          sendToHost(makePacket('ready', { ready: state.myReady, weapon: state.myWeapon, team: state.myTeam }));
-          renderLobby();
+          const me = getMe();
+          if (me) me.ready = state.myReady;
+          if (state.isHost) {
+            syncLobbyState();
+          } else {
+            sendToHost(makePacket('ready', { ready: state.myReady, weapon: state.myWeapon, team: state.myTeam }));
+            renderLobby();
+          }
         });
 
         $('btn-start-match').addEventListener('click', () => {
           if (!state.isHost) return;
-          state.players.forEach((p) => {
-            p.alive = true;
-            p.hp = state.settings.hp;
-            p.shieldUntil = 0;
-          });
+          state.players.forEach((p) => { p.alive = true; p.hp = state.settings.hp; p.shieldUntil = 0; });
           broadcast({ type: 'lobbySync', players: state.players, settings: state.settings });
           broadcast({ type: 'start', roundSec: state.settings.roundSec });
           startCountdownAndMatch(state.settings.roundSec);
