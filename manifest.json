@@ -2,7 +2,7 @@
 "name": "SHOT ARENA",
 "short_name": "SHOT ARENA",
 "description": "Real-world multiplayer AR shooter over local phone Hotspot.",
-"start_url": "./index.html",
+"start_url": "./shotarena.html",
 "scope": "./",
 "display": "standalone",
 "background_color": "#090a0d",
