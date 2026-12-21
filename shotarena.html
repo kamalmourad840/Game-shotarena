@@ -689,6 +689,358 @@
       color: #cbd5e1;
       font-size: 0.7rem;
       font-weight: 900;
+      letter-spacing: 0: #2563eb; border-color: #60a5fa; }
+    .btn-danger { background: var(--red); border-color: #ff6b72; }
+    .btn-secondary { background: #1e2129; border-color: #3f4552; }
+
+    .home-footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: auto;
+    }
+    .tile-btn {
+      min-height: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+    .tile-btn span:first-child { font-size: 1.15rem; color: #e2e8f0; }
+
+    .room-code-big {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: #fff;
+      margin: 4px 0;
+    }
+    .room-code-big .dash { color: var(--red-bright); }
+    .count-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .count-btn {
+      min-height: 54px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #171920;
+      color: var(--muted);
+      font-size: 1.35rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .count-btn.active {
+      background: var(--red);
+      border-color: #ff6b72;
+      color: #fff;
+      box-shadow: 0 0 16px var(--red-glow);
+    }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      flex: 1 1 auto;
+      min-height: 40px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #171920;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--red); border-color: #ff6b72; color: #fff; }
+    .pill.team-red.active { background: #dc2626; }
+    .pill.team-blue.active { background: #2563eb; }
+
+    .badge-room {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-red);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--red-bright); box-shadow: 0 0 8px var(--red-bright); }
+
+    .slots-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .slot-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      min-height: 58px;
+    }
+    .slot-item.is-me {
+      border-color: var(--red-bright);
+      box-shadow: inset 0 0 18px rgba(227, 27, 35, 0.16);
+    }
+    .slot-item.is-empty {
+      background: rgba(16, 17, 22, 0.45);
+      border-style: dashed;
+    }
+    .slot-left { display: flex; align-items: center; gap: 10px; }
+    .slot-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    .host-tag {
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.12);
+      color: #fde047;
+      margin-left: 6px;
+    }
+    .status-pill-ready {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .status-wait { color: var(--warn); font-size: 0.78rem; font-weight: 700; }
+    .status-empty { color: #525969; font-size: 0.85rem; }
+
+    .weapon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .weapon-card {
+      min-height: 92px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #171920;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .weapon-card svg {
+      width: 100%;
+      height: 36px;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.7));
+    }
+    .weapon-card span { font-size: 0.65rem; color: var(--muted); }
+    .weapon-card.active { border-color: var(--red-bright); background: rgba(227, 27, 35, 0.18); }
+
+    .qr-wrap, .scanner-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .qr-box {
+      background: #fff;
+      padding: 10px;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-box canvas { display: block; max-width: 220px; width: 100%; height: auto; }
+    .scanner-video {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 12px;
+      border: 2px solid var(--red-bright);
+      background: #000;
+    }
+    .quick-chat-row { display: flex; gap: 8px; }
+    .chat-feed { min-height: 20px; font-size: 0.82rem; color: #cbd5e1; }
+    .status-line { min-height: 18px; font-size: 0.84rem; color: #93c5fd; margin: 0; text-align: center; }
+
+    #gameCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
+    .hud-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+    .hud-layer button { pointer-events: auto; }
+
+    .hud-top-left {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(10,12,16,0.82), rgba(10,12,16,0.45));
+      border-left: 3px solid var(--ok);
+      padding: 6px 12px 6px 8px;
+      border-radius: 10px;
+    }
+    .hud-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+    .hud-name { font-size: 0.82rem; font-weight: 800; }
+    .hp-bar-track { width: 132px; height: 9px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; margin: 3px 0; }
+    .hp-bar-fill { height: 100%; width: 100%; background: var(--ok); transition: width 0.12s linear; }
+    .hud-hp-text { font-size: 0.72rem; font-weight: 800; color: #e2e8f0; }
+
+    .hud-top-center {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+    }
+    .ar-live-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.85);
+      text-shadow: 0 1px 4px #000;
+      margin-bottom: 2px;
+    }
+    .compass-bar {
+      background: rgba(8, 10, 14, 0.72);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      color: #fde047;
+    }
+
+    .hud-top-right {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .timer-box {
+      background: rgba(8, 10, 14, 0.78);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+    .stats-row {
+      display: flex;
+      gap: 10px;
+      background: rgba(8, 10, 14, 0.72);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .stats-enemies { color: #ff5b62; }
+
+    .hud-right-tools {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-60%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .btn-hud-round {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      background: rgba(10, 12, 16, 0.68);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .btn-hud-round.mic-active {
+      background: rgba(22, 163, 74, 0.9);
+      border-color: #86efac;
+      animation: pulseMic 1s infinite;
+    }
+
+    .hud-bottom-left {
+      position: absolute;
+      left: 16px;
+      bottom: 12px;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .move-toggles { display: flex; gap: 6px; margin-bottom: 132px; }
+    .btn-hud-pill {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(10,12,16,0.68);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .btn-hud-pill.active { background: var(--warn); color: #000; }
+    .btn-hud-pill.test-hit { background: rgba(227, 27, 35, 0.75); border-color: #ff9aa0; }
+
+    .hud-bottom-center {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .weapon-switcher {
+      display: flex;
+      gap: 6px;
+      background: rgba(8, 10, 14, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 4px;
+    }
+    .btn-wep {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.7rem;
+      font-weight: 900;
       letter-spacing: 0.06em;
       cursor: pointer;
     }
