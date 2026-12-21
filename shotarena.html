@@ -194,7 +194,7 @@
       color: var(--muted);
     }
 
-    .input, .signal-box {
+    .input {
       width: 100%;
       background: #0d0f13;
       color: var(--text);
@@ -204,7 +204,6 @@
       font-size: 0.98rem;
       user-select: text;
     }
-    .signal-box { font-family: ui-monospace, monospace; font-size: 0.72rem; resize: none; }
 
     .color-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
     .color-swatch { height: 38px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
@@ -260,14 +259,13 @@
       letter-spacing: 0.05em;
       cursor: pointer;
     }
-    .btn:disabled { opacity: 0.45; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-sm { min-height: 40px; padding: 6px 12px; font-size: 0.8rem; }
     .btn-xs { min-height: 34px; padding: 4px 10px; font-size: 0.74rem; border-radius: 8px; }
     .btn-icon { width: 44px; min-height: 44px; padding: 0; border-radius: 10px; font-size: 1.1rem; }
     .btn-primary { background: #2563eb; border-color: #60a5fa; }
     .btn-danger { background: var(--red); border-color: #ff6b72; }
     .btn-secondary { background: #1e2129; border-color: #3f4552; }
-    .btn-ghost { background: transparent; color: var(--muted); }
 
     .home-footer-grid {
       display: grid;
@@ -354,6 +352,7 @@
       color: #fff;
     }
     .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--red-bright); box-shadow: 0 0 8px var(--red-bright); }
+    .dot-ok { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
 
     .slots-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
     .slot-item {
@@ -427,11 +426,87 @@
     .weapon-card span { font-size: 0.68rem; color: var(--muted); }
     .weapon-card.active { border-color: var(--red-bright); background: rgba(227, 27, 35, 0.18); }
 
-    .qr-wrap, .scanner-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .qr-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+    }
+    .qr-frame {
+      position: relative;
+      background: #fff;
+      padding: 10px;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      border: 2px solid var(--red-bright);
+    }
+    .qr-frame canvas {
+      display: block;
+      width: 240px;
+      height: 240px;
+      image-rendering: pixelated;
+    }
+    .scanner-box {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--red-bright);
+      background: #050608;
+    }
+    .scanner-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .scanner-reticle {
+      position: absolute;
+      inset: 14%;
+      border: 2px dashed rgba(255, 43, 52, 0.85);
+      border-radius: 12px;
+      pointer-events: none;
+      box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.35);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: rgba(227, 27, 35, 0.16);
+      border: 1px solid var(--border-red);
+      color: #fecaca;
+      width: fit-content;
+    }
+    .peer-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .peer-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #4ade80;
+    }
+    .peer-pill.pending {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+    }
     .quick-chat-row { display: flex; gap: 8px; }
     .chat-feed { min-height: 20px; font-size: 0.82rem; color: #cbd5e1; }
-    .status-line { min-height: 18px; font-size: 0.82rem; color: #93c5fd; margin: 0; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .status-line { min-height: 20px; font-size: 0.84rem; color: #93c5fd; margin: 0; text-align: center; font-weight: 700; }
 
     #gameCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
     .hud-layer { position: absolute; inset: 0; pointer-events: none; }
@@ -633,6 +708,7 @@
       border-radius: 999px;
       font-weight: 800;
       white-space: nowrap;
+      z-index: 60;
     }
     .death-overlay {
       position: absolute;
@@ -671,11 +747,12 @@
 </head>
 <body>
   <div id="app" class="app-shell">
+    <!-- SPLASH -->
     <section id="screen-splash" class="screen active" aria-label="Splash">
       <div class="brand-hero" style="margin: auto 0;">
         <h1 class="shot-title">SH<span class="shot-crosshair">⌖</span>T</h1>
         <div class="arena-sub">ARENA</div>
-        <p class="subtitle">MOBILE AR • NO INTERNET • P2P</p>
+        <p class="subtitle">MOBILE AR • NO INTERNET • MULTI-PEER QR</p>
         <div style="width:100%; max-width:290px; margin-top:26px;">
           <button id="btn-splash-start" class="btn-tac btn-tac-red" style="width:100%;" type="button">
             <span>TAP TO START</span>
@@ -685,6 +762,7 @@
       </div>
     </section>
 
+    <!-- HOME -->
     <section id="screen-home" class="screen" aria-label="Home">
       <div class="top-bar">
         <button id="btn-home-settings" class="btn btn-icon" type="button">⚙</button>
@@ -720,6 +798,7 @@
       </div>
     </section>
 
+    <!-- CREATE ROOM (SETUP) -->
     <section id="screen-create" class="screen" aria-label="Create Room">
       <div class="top-bar">
         <button class="btn btn-icon" data-back="screen-home" type="button">←</button>
@@ -730,7 +809,7 @@
       <div class="card card-red">
         <span class="field-label">Room Code</span>
         <div id="create-room-code" class="room-code-big">SHOT<span class="dash">-</span>4821</div>
-        <button id="btn-copy-create-code" class="btn btn-sm" type="button">📋 COPY CODE</button>
+        <p class="muted" style="text-align:center; margin:0;">Hotspot: <strong>SHOT-GAME</strong> / <strong>12345678</strong></p>
       </div>
 
       <div class="card">
@@ -770,53 +849,52 @@
         </div>
       </div>
 
-      <div class="card">
-        <p style="margin:0; font-size:0.86rem;"><strong>Hotspot:</strong> <code>SHOT-GAME</code> / <code>12345678</code></p>
-        <button id="btn-hotspot-ready" class="btn btn-secondary" type="button">1. GENERATE OFFER SDP</button>
-        <textarea id="host-signal-text" class="signal-box" rows="2" readonly placeholder="Host Offer SDP will appear here"></textarea>
-        <button id="btn-copy-host-offer" class="btn btn-sm" type="button">📋 COPY OFFER SDP</button>
-        <textarea id="host-answer-input" class="signal-box" rows="2" placeholder="2. Paste friend Answer SDP here"></textarea>
-        <button id="btn-accept-answer" class="btn btn-primary btn-sm" type="button">3. CONNECT FRIEND</button>
-        <p id="host-rtc-status" class="status-line"></p>
-      </div>
-
       <button id="btn-create-enter-lobby" class="btn-tac btn-tac-red" type="button">
-        <span>ENTER LOBBY</span>
+        <span>OPEN ROOM &amp; QR</span>
         <span>→</span>
       </button>
     </section>
 
+    <!-- JOIN ROOM (QR SCAN -> SHOW QR -> ENTER LOBBY) -->
     <section id="screen-join" class="screen" aria-label="Join Room">
       <div class="top-bar">
         <button class="btn btn-icon" data-back="screen-home" type="button">←</button>
         <h2>JOIN ROOM</h2>
-        <span style="width:44px;"></span>
+        <span class="badge-room"><span class="dot-live"></span>QR P2P</span>
       </div>
 
-      <div class="card card-red">
-        <p style="margin:0; font-size:0.88rem;"><strong>Step 1:</strong> Connect WiFi <code>SHOT-GAME</code></p>
-        <p style="margin:0; font-size:0.88rem;"><strong>Step 2:</strong> Paste Host Offer SDP below</p>
-        <button id="btn-wifi-settings" class="btn btn-secondary" type="button">COPY SHOT-GAME</button>
-      </div>
-
-      <div class="card">
-        <label class="field-label" for="join-room-code">Room Code (Optional)</label>
-        <input id="join-room-code" class="input" type="text" maxlength="12" placeholder="SHOT-4821" />
-        <label class="field-label" for="join-signal-input">Host Signal (Offer SDP)</label>
-        <textarea id="join-signal-input" class="signal-box" rows="2" placeholder="Paste Host Offer SDP"></textarea>
-        <button id="btn-create-answer" class="btn btn-primary" type="button">1. GENERATE ANSWER SDP</button>
-        <div id="client-answer-wrap" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
-          <textarea id="client-answer-text" class="signal-box" rows="2" readonly></textarea>
-          <button id="btn-copy-client-answer" class="btn btn-sm" type="button">📋 COPY ANSWER SDP</button>
+      <div id="join-step-scan" class="card card-red">
+        <span class="step-badge">STEP 1 / 2 • SCAN HOST OFFER QR</span>
+        <p class="muted" style="margin:0;">Connect to <strong>SHOT-GAME</strong> hotspot, then scan Host's unique Offer QR.</p>
+        <div class="scanner-box">
+          <video id="join-scan-video" playsinline autoplay muted></video>
+          <div class="scanner-reticle"></div>
         </div>
-        <button id="btn-join-room" class="btn-tac btn-tac-red" type="button">
-          <span>2. JOIN LOBBY</span>
-          <span>→</span>
-        </button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btn-join-start-scan" class="btn btn-primary" style="flex:1;" type="button">📷 OPEN CAMERA</button>
+          <label class="btn btn-secondary" style="display:inline-flex; align-items:center; cursor:pointer;">
+            🖼 PHOTO
+            <input id="join-qr-file" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
         <p id="join-status" class="status-line"></p>
+      </div>
+
+      <div id="join-step-answer" class="card card-red hidden">
+        <span class="step-badge">STEP 2 / 2 • LET HOST SCAN YOUR QR</span>
+        <p class="muted" style="margin:0;">Ask the Host to scan this QR code to lock your link.</p>
+        <div class="qr-stage">
+          <div class="qr-frame">
+            <canvas id="client-qr-canvas" width="240" height="240"></canvas>
+          </div>
+          <div id="join-room-badge" class="badge-room">ROOM: SHOT-0000</div>
+        </div>
+        <p id="client-link-status" class="status-line">Waiting for Host scan...</p>
+        <button id="btn-join-rescan" class="btn btn-secondary btn-sm" type="button">↻ SCAN AGAIN</button>
       </div>
     </section>
 
+    <!-- LOBBY -->
     <section id="screen-lobby" class="screen" aria-label="Lobby">
       <div class="top-bar">
         <button id="btn-leave-room" class="btn btn-icon" type="button">←</button>
@@ -830,6 +908,43 @@
       </div>
 
       <ul id="lobby-slots" class="slots-list"></ul>
+
+      <!-- HOST MULTI-PEER QR PAIRING PANEL -->
+      <div id="host-qr-panel" class="card card-red hidden">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <span class="step-badge">MULTI-PEER QR PAIRING</span>
+          <span id="host-pair-count" class="muted" style="margin:0;">0 / 3 Linked</span>
+        </div>
+
+        <div id="host-peer-pills" class="peer-pills"></div>
+
+        <div id="host-qr-display-wrap" class="qr-stage">
+          <div class="qr-frame">
+            <canvas id="host-qr-canvas" width="240" height="240"></canvas>
+          </div>
+          <p id="host-qr-hint" class="muted" style="margin:0; text-align:center;">Offer #1 ready. Each friend scans a unique Offer QR.</p>
+        </div>
+
+        <div id="host-scanner-wrap" class="qr-stage hidden">
+          <div class="scanner-box">
+            <video id="host-scan-video" playsinline autoplay muted></video>
+            <div class="scanner-reticle"></div>
+          </div>
+          <div style="display:flex; gap:8px; width:100%; max-width:340px;">
+            <button id="btn-host-stop-scan" class="btn btn-secondary btn-sm" style="flex:1;" type="button">CANCEL SCAN</button>
+            <label class="btn btn-secondary btn-sm" style="display:inline-flex; align-items:center; cursor:pointer;">
+              🖼 PHOTO
+              <input id="host-qr-file" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button id="btn-host-scan-friend" class="btn btn-primary btn-sm" type="button">📷 SCAN FRIEND QR</button>
+          <button id="btn-host-new-qr" class="btn btn-secondary btn-sm" type="button">↻ NEXT OFFER QR</button>
+        </div>
+        <p id="host-rtc-status" class="status-line"></p>
+      </div>
 
       <div class="card">
         <label class="field-label">Weapon Loadout</label>
@@ -867,6 +982,7 @@
       </button>
     </section>
 
+    <!-- GAMEPLAY -->
     <section id="screen-game" class="screen screen--landscape" aria-label="Gameplay">
       <canvas id="gameCanvas"></canvas>
 
@@ -919,7 +1035,6 @@
           <button id="btn-fire" class="btn-fire" type="button">⌖<br/>FIRE</button>
         </div>
 
-        <div id="toast-banner" class="toast-banner hidden"></div>
         <div id="death-overlay" class="death-overlay hidden">
           <div id="death-title" class="death-title">KILLED</div>
           <div id="death-timer" class="death-timer">5</div>
@@ -927,6 +1042,7 @@
       </div>
     </section>
 
+    <!-- END SCREEN -->
     <section id="screen-end" class="screen" aria-label="Match Results">
       <div class="top-bar" style="justify-content:center;"><h2>MATCH OVER</h2></div>
       <div id="winner-banner" class="winner-banner">Winner</div>
@@ -940,14 +1056,14 @@
       <button id="btn-end-home" class="btn-tac btn-tac-dark" type="button"><span>HOME</span><span>⌂</span></button>
     </section>
 
+    <!-- HOW TO PLAY MODAL -->
     <div id="modal-how" class="modal hidden" role="dialog" aria-modal="true">
       <div class="modal-card">
         <h3>HOW TO PLAY • كيف تلعب</h3>
         <ol class="steps-list">
-          <li>Host turns on Hotspot (<code>SHOT-GAME</code> / <code>12345678</code>)</li>
-          <li>Host generates Offer SDP & sends to friend</li>
-          <li>Friend pastes Offer, generates Answer SDP & sends back</li>
-          <li>Both press READY → Host presses START</li>
+          <li>Host opens Lobby &amp; generates Offer #1 QR</li>
+          <li>Friend #1 scans QR &amp; shows Answer QR; Host scans it</li>
+          <li>Host taps NEXT OFFER QR for Friend #2, and so on</li>
         </ol>
         <button id="btn-close-how" class="btn btn-danger" style="width:100%;" type="button">GOT IT</button>
       </div>
@@ -958,10 +1074,517 @@
       <p id="rotate-message">Rotate your phone</p>
     </div>
 
+    <div id="toast-banner" class="toast-banner hidden"></div>
     <video id="cameraVideo" playsinline autoplay muted class="hidden-video"></video>
   </div>
 
   <script>
+    /**
+     * QRCodeEngine — Pure Vanilla JS QR Code Generator, Scanner & WebRTC SDP Codec
+     * Zero external dependencies. Supports Versions 1-25 (ISO/IEC 18004).
+     */
+    const QRCodeEngine = (() => {
+      const EXP = new Array(512);
+      const LOG = new Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]]);
+
+      function polyMul(p, q) {
+        const res = new Array(p.length + q.length - 1).fill(0);
+        for (let i = 0; i < p.length; i++) {
+          for (let j = 0; j < q.length; j++) res[i + j] ^= gfMul(p[i], q[j]);
+        }
+        return res;
+      }
+
+      function rsEncode(data, ecLen) {
+        let gen = [1];
+        for (let i = 0; i < ecLen; i++) gen = polyMul(gen, [1, EXP[i]]);
+        const msg = data.concat(new Array(ecLen).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          const coef = msg[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) msg[i + j] ^= gfMul(gen[j], coef);
+          }
+        }
+        return msg.slice(data.length);
+      }
+
+      const ECL_BITS = { L: 1, M: 0, Q: 3, H: 2 };
+
+      const RS_TABLE = {
+        L: [
+          null,
+          [7,1,19,0,0],[10,1,34,0,0],[15,1,55,0,0],[20,1,80,0,0],[26,1,108,0,0],
+          [18,2,68,0,0],[20,2,78,0,0],[24,2,97,0,0],[30,2,116,0,0],[18,2,68,2,69],
+          [20,4,81,0,0],[24,2,92,2,93],[26,4,107,0,0],[30,3,115,1,116],[22,5,87,1,88],
+          [24,5,98,1,99],[28,1,107,5,108],[30,5,120,1,121],[28,3,113,4,114],[28,3,107,5,108],
+          [28,4,116,4,117],[28,2,111,7,112],[30,4,121,5,122],[30,6,117,4,118],[26,8,106,4,107]
+        ],
+        M: [
+          null,
+          [10,1,16,0,0],[16,1,28,0,0],[26,1,44,0,0],[18,2,32,0,0],[24,2,43,0,0],
+          [16,4,27,0,0],[18,4,31,0,0],[22,2,38,2,39],[22,3,36,2,37],[26,4,43,1,44],
+          [30,1,50,4,51],[22,6,36,2,37],[22,8,37,1,38],[24,4,40,5,41],[24,5,41,5,42],
+          [28,7,45,3,46],[28,10,46,1,47],[26,9,43,4,44],[26,3,44,11,45],[26,3,41,13,42],
+          [26,17,42,0,0],[28,17,46,0,0],[28,4,47,14,48],[28,6,45,14,46],[28,8,47,13,48]
+        ],
+        Q: [
+          null,
+          [13,1,13,0,0],[22,1,22,0,0],[18,2,17,0,0],[26,2,24,0,0],[18,2,15,2,16],
+          [24,4,19,0,0],[18,2,14,4,15],[22,4,18,2,19],[20,4,16,4,17],[24,6,19,2,20],
+          [28,4,22,4,23],[26,4,20,6,21],[24,8,20,4,21],[20,11,16,5,17],[30,5,24,7,25],
+          [24,15,19,2,20],[28,1,22,15,23],[28,17,22,1,23],[26,17,21,4,22],[30,15,24,5,25],
+          [28,17,22,6,23],[30,7,24,16,25],[30,11,24,14,25],[30,11,24,16,25],[30,7,24,22,25]
+        ],
+        H: [
+          null,
+          [17,1,9,0,0],[28,1,16,0,0],[22,2,13,0,0],[16,4,9,0,0],[22,2,11,2,12],
+          [28,4,15,0,0],[26,4,13,1,14],[26,4,14,2,15],[24,4,12,4,13],[28,6,15,2,16],
+          [24,3,12,8,13],[28,7,14,4,15],[22,12,11,4,12],[24,11,12,5,13],[24,11,12,7,13],
+          [30,3,15,13,16],[28,2,14,17,15],[28,2,14,19,15],[26,9,13,16,14],[28,15,15,10,16],
+          [30,19,16,6,17],[24,34,13,0,0],[30,16,15,14,16],[30,30,16,2,17],[30,22,15,13,16]
+        ]
+      };
+
+      const ALIGN_POS = [
+        null, [], [6,18], [6,22], [6,26], [6,30], [6,34],
+        [6,22,38], [6,24,42], [6,26,46], [6,28,50], [6,30,54], [6,32,58], [6,34,62],
+        [6,26,46,66], [6,26,48,70], [6,26,50,74], [6,30,54,78], [6,30,56,82], [6,30,58,86], [6,34,62,90],
+        [6,28,50,72,94], [6,26,50,74,98], [6,30,54,78,102], [6,28,54,80,106], [6,32,58,84,110]
+      ];
+
+      function totalDataCodewords(version, ecl) {
+        const [, g1b, g1d, g2b, g2d] = RS_TABLE[ecl][version];
+        return g1b * g1d + g2b * g2d;
+      }
+
+      function selectVersion(byteLen, ecl, minVersion = 1) {
+        for (let v = Math.max(1, minVersion); v <= 25; v++) {
+          const countBits = v <= 9 ? 8 : 16;
+          if (4 + countBits + byteLen * 8 <= totalDataCodewords(v, ecl) * 8) return v;
+        }
+        return -1;
+      }
+
+      function makeDataCodewords(bytes, version, ecl) {
+        const bits = [];
+        const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        push(0b0100, 4);
+        push(bytes.length, version <= 9 ? 8 : 16);
+        for (const b of bytes) push(b, 8);
+        const capBits = totalDataCodewords(version, ecl) * 8;
+        push(0, Math.min(4, capBits - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+        const data = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let byte = 0;
+          for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+          data.push(byte);
+        }
+        const target = totalDataCodewords(version, ecl);
+        let toggle = true;
+        while (data.length < target) {
+          data.push(toggle ? 0xec : 0x11);
+          toggle = !toggle;
+        }
+        return data;
+      }
+
+      function interleave(data, version, ecl) {
+        const [ecLen, g1b, g1d, g2b, g2d] = RS_TABLE[ecl][version];
+        const blocks = [], ecBlocks = [];
+        let offset = 0;
+        for (let i = 0; i < g1b; i++) {
+          const blk = data.slice(offset, offset + g1d); offset += g1d;
+          blocks.push(blk); ecBlocks.push(rsEncode(blk, ecLen));
+        }
+        for (let i = 0; i < g2b; i++) {
+          const blk = data.slice(offset, offset + g2d); offset += g2d;
+          blocks.push(blk); ecBlocks.push(rsEncode(blk, ecLen));
+        }
+        const out = [];
+        const maxLen = Math.max(g1d, g2d);
+        for (let i = 0; i < maxLen; i++) for (const b of blocks) if (i < b.length) out.push(b[i]);
+        for (let i = 0; i < ecLen; i++) for (const e of ecBlocks) out.push(e[i]);
+        return out;
+      }
+
+      function bchFormat(ecl, mask) {
+        const data = (ECL_BITS[ecl] << 3) | mask;
+        let rem = data << 10;
+        for (let i = 14; i >= 10; i--) if ((rem >> i) & 1) rem ^= 0b10100110111 << (i - 10);
+        return ((data << 10) | rem) ^ 0b101010000010010;
+      }
+
+      function bchVersion(version) {
+        let rem = version << 12;
+        for (let i = 17; i >= 12; i--) if ((rem >> i) & 1) rem ^= 0b1111100100101 << (i - 12);
+        return (version << 12) | rem;
+      }
+
+      function buildBaseMatrix(version) {
+        const size = version * 4 + 17;
+        const mat = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+        const setFunc = (r, c, val) => { mat[r][c] = val ? 1 : 0; isFunc[r][c] = 1; };
+
+        const placeFinder = (tr, tc) => {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = tr + r, cc = tc + c;
+              if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+              const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              setFunc(rr, cc, inOuter && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)));
+            }
+          }
+        };
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+
+        const pos = ALIGN_POS[version];
+        for (const r of pos) {
+          for (const c of pos) {
+            if (isFunc[r][c]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) setFunc(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+            }
+          }
+        }
+
+        for (let i = 8; i < size - 8; i++) {
+          if (!isFunc[6][i]) setFunc(6, i, i % 2 === 0);
+          if (!isFunc[i][6]) setFunc(i, 6, i % 2 === 0);
+        }
+
+        setFunc(4 * version + 9, 8, 1);
+
+        for (let i = 0; i < 9; i++) {
+          if (i !== 6) {
+            if (!isFunc[8][i]) setFunc(8, i, 0);
+            if (!isFunc[i][8]) setFunc(i, 8, 0);
+          }
+        }
+        for (let i = 0; i < 8; i++) {
+          if (!isFunc[8][size - 1 - i]) setFunc(8, size - 1 - i, 0);
+          if (!isFunc[size - 1 - i][8]) setFunc(size - 1 - i, 8, 0);
+        }
+
+        if (version >= 7) {
+          const vi = bchVersion(version);
+          for (let i = 0; i < 18; i++) {
+            const bit = (vi >> i) & 1;
+            const a = size - 11 + (i % 3), b = Math.floor(i / 3);
+            setFunc(a, b, bit);
+            setFunc(b, a, bit);
+          }
+        }
+        return { mat, isFunc, size };
+      }
+
+      function applyFormat(mat, size, ecl, mask) {
+        const f = bchFormat(ecl, mask);
+        const bit = (i) => (f >> i) & 1;
+        for (let i = 0; i <= 5; i++) mat[8][i] = bit(14 - i);
+        mat[8][7] = bit(8);
+        mat[8][8] = bit(7);
+        mat[7][8] = bit(6);
+        for (let i = 9; i < 15; i++) mat[14 - i][8] = bit(14 - i);
+        for (let i = 0; i < 7; i++) mat[size - 1 - i][8] = bit(14 - i);
+        for (let i = 7; i < 15; i++) mat[8][size - 15 + i] = bit(14 - i);
+      }
+
+      function maskCond(mask, r, c) {
+        switch (mask) {
+          case 0: return (r + c) % 2 === 0;
+          case 1: return r % 2 === 0;
+          case 2: return c % 3 === 0;
+          case 3: return (r + c) % 3 === 0;
+          case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+          case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+          case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+          case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+        }
+        return false;
+      }
+
+      function placeData(mat, isFunc, size, codewords, mask) {
+        const bits = [];
+        for (const cw of codewords) {
+          for (let i = 7; i >= 0; i--) bits.push((cw >> i) & 1);
+        }
+        let bitIdx = 0;
+        let upward = true;
+        for (let col = size - 1; col >= 1; col -= 2) {
+          if (col === 6) col--;
+          for (let i = 0; i < size; i++) {
+            const row = upward ? size - 1 - i : i;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = col - dx;
+              if (isFunc[row][c]) continue;
+              let b = bitIdx < bits.length ? bits[bitIdx++] : 0;
+              if (maskCond(mask, row, c)) b ^= 1;
+              mat[row][c] = b;
+            }
+          }
+          upward = !upward;
+        }
+      }
+
+      function calcPenalty(mat, size) {
+        let p = 0;
+        const check = (get) => {
+          let prev = get(0), run = 1;
+          for (let i = 1; i < size; i++) {
+            const v = get(i);
+            if (v === prev) run++;
+            else { if (run >= 5) p += run - 2; prev = v; run = 1; }
+          }
+          if (run >= 5) p += run - 2;
+        };
+        for (let r = 0; r < size; r++) check((c) => mat[r][c]);
+        for (let c = 0; c < size; c++) check((r) => mat[r][c]);
+        for (let r = 0; r < size - 1; r++) {
+          for (let c = 0; c < size - 1; c++) {
+            const v = mat[r][c];
+            if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) p += 3;
+          }
+        }
+        const p1 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0];
+        const p2 = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+        const matchAt = (arr, start, pat) => {
+          for (let i = 0; i < 11; i++) if (arr[start + i] !== pat[i]) return false;
+          return true;
+        };
+        for (let r = 0; r < size; r++) {
+          const row = mat[r];
+          for (let c = 0; c <= size - 11; c++) {
+            if (matchAt(row, c, p1) || matchAt(row, c, p2)) p += 40;
+          }
+        }
+        const colBuf = new Int8Array(size);
+        for (let c = 0; c < size; c++) {
+          for (let r = 0; r < size; r++) colBuf[r] = mat[r][c];
+          for (let r = 0; r <= size - 11; r++) {
+            if (matchAt(colBuf, r, p1) || matchAt(colBuf, r, p2)) p += 40;
+          }
+        }
+        let dark = 0;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) if (mat[r][c]) dark++;
+        }
+        const percent = (dark * 100) / (size * size);
+        p += Math.floor(Math.abs(percent - 50) / 5) * 10;
+        return p;
+      }
+
+      function generate(text, options = {}) {
+        const {
+          ecl = "L",
+          mask = "auto",
+          minVersion = 1,
+          size = 420,
+          quietZone = 4,
+          fgColor = "#000000",
+          bgColor = "#ffffff",
+          canvas = null,
+        } = options;
+
+        const bytes = Array.from(new TextEncoder().encode(text));
+        const version = selectVersion(bytes.length, ecl, Number(minVersion) || 1);
+        if (version === -1) throw new Error("QR payload exceeds max capacity for V1-V25.");
+
+        const data = makeDataCodewords(bytes, version, ecl);
+        const interleaved = interleave(data, version, ecl);
+        const base = buildBaseMatrix(version);
+
+        let bestMask = 0;
+        let bestPenalty = Infinity;
+        let bestMatrix = null;
+
+        if (mask !== "auto" && !isNaN(Number(mask))) {
+          bestMask = Number(mask);
+          const mat = base.mat.map((row) => new Int8Array(row));
+          placeData(mat, base.isFunc, base.size, interleaved, bestMask);
+          applyFormat(mat, base.size, ecl, bestMask);
+          bestMatrix = mat;
+        } else {
+          for (let m = 0; m < 8; m++) {
+            const mat = base.mat.map((row) => new Int8Array(row));
+            placeData(mat, base.isFunc, base.size, interleaved, m);
+            applyFormat(mat, base.size, ecl, m);
+            const p = calcPenalty(mat, base.size);
+            if (p < bestPenalty) {
+              bestPenalty = p;
+              bestMask = m;
+              bestMatrix = mat;
+            }
+          }
+        }
+
+        const result = { matrix: bestMatrix, modules: base.size, version, mask: bestMask, ecl, byteLength: bytes.length };
+        if (canvas) renderToCanvas(canvas, result, { size, quietZone, fgColor, bgColor });
+        return result;
+      }
+
+      function renderToCanvas(canvas, qr, { size = 420, quietZone = 4, fgColor = "#000000", bgColor = "#ffffff" } = {}) {
+        const total = qr.modules + quietZone * 2;
+        const cell = Math.max(2, Math.floor(size / total));
+        const finalPx = cell * total;
+        canvas.width = finalPx;
+        canvas.height = finalPx;
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = false;
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0, 0, finalPx, finalPx);
+        ctx.fillStyle = fgColor;
+        for (let r = 0; r < qr.modules; r++) {
+          for (let c = 0; c < qr.modules; c++) {
+            if (qr.matrix[r][c]) ctx.fillRect((c + quietZone) * cell, (r + quietZone) * cell, cell, cell);
+          }
+        }
+      }
+
+      function compactSDP(desc) {
+        const sdp = (desc.sdp || "")
+          .split("\r\n")
+          .filter((line) => line && (!line.startsWith("a=candidate:") || (line.includes(" typ host ") && !line.includes(".local"))))
+          .join("\n");
+        return JSON.stringify({ t: desc.type === "offer" ? "o" : "a", s: sdp });
+      }
+
+      async function compressSDP(desc, meta = {}) {
+        const raw = JSON.stringify({ t: desc.type === "offer" ? "o" : "a", s: desc.sdp, ...meta });
+        if (typeof CompressionStream !== "undefined") {
+          try {
+            const stream = new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+            const buf = await new Response(stream).arrayBuffer();
+            const bytes = new Uint8Array(buf);
+            let bin = "";
+            for (let i = 0; i < bytes.byteLength; i++) bin += String.fromCharCode(bytes[i]);
+            const z = "Z:" + btoa(bin);
+            if (z.length <= 2900) return z;
+          } catch (_) {}
+        }
+        const compact = compactSDP(desc);
+        return "J:" + btoa(unescape(encodeURIComponent(compact)));
+      }
+
+      async function decompressSDP(payload) {
+        const trimmed = payload.trim();
+        if (trimmed.startsWith("Z:") && typeof DecompressionStream !== "undefined") {
+          const bin = atob(trimmed.slice(2));
+          const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+          const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+          const text = await new Response(stream).text();
+          const data = JSON.parse(text);
+          return {
+            desc: { type: data.t === "o" ? "offer" : "answer", sdp: data.s },
+            meta: data
+          };
+        }
+        if (trimmed.startsWith("J:")) {
+          const text = decodeURIComponent(escape(atob(trimmed.slice(2))));
+          const data = JSON.parse(text);
+          return {
+            desc: { type: data.t === "o" ? "offer" : "answer", sdp: data.s },
+            meta: data
+          };
+        }
+        const data = JSON.parse(trimmed);
+        return {
+          desc: { type: data.t === "o" ? "offer" : "answer", sdp: data.s || data.sdp },
+          meta: data
+        };
+      }
+
+      async function waitForIceComplete(pc) {
+        if (pc.iceGatheringState === "complete") return;
+        await new Promise((resolve) => {
+          const timer = setTimeout(resolve, 1400);
+          const onChange = () => {
+            if (pc.iceGatheringState === "complete") {
+              clearTimeout(timer);
+              pc.removeEventListener("icegatheringstatechange", onChange);
+              resolve();
+            }
+          };
+          pc.addEventListener("icegatheringstatechange", onChange);
+        });
+      }
+
+      async function startScanner(videoEl, { facingMode = "environment", autoStop = true, onDetect } = {}) {
+        if (!("BarcodeDetector" in window)) {
+          throw new Error("Camera QR scanner is not supported on this browser.");
+        }
+        const detector = new BarcodeDetector({ formats: ["qr_code"] });
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: facingMode }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false,
+        });
+        videoEl.srcObject = stream;
+        await videoEl.play();
+        let active = true;
+        const stop = () => {
+          active = false;
+          stream.getTracks().forEach((t) => t.stop());
+          videoEl.srcObject = null;
+        };
+        const loop = async () => {
+          if (!active) return;
+          if (videoEl.readyState >= 2) {
+            try {
+              const codes = await detector.detect(videoEl);
+              if (codes.length > 0 && codes[0].rawValue) {
+                if (autoStop) stop();
+                if (onDetect) onDetect(codes[0].rawValue);
+                if (autoStop) return;
+              }
+            } catch (_) {}
+          }
+          requestAnimationFrame(loop);
+        };
+        loop();
+        return stop;
+      }
+
+      async function scanImage(fileOrImg) {
+        if (!("BarcodeDetector" in window)) {
+          throw new Error("BarcodeDetector is not supported on this browser.");
+        }
+        const detector = new BarcodeDetector({ formats: ["qr_code"] });
+        const tryDetect = async (source) => {
+          try {
+            const codes = await detector.detect(source);
+            if (codes.length > 0 && codes[0].rawValue) return codes[0].rawValue;
+          } catch (_) {}
+          return null;
+        };
+        let img = fileOrImg;
+        if (fileOrImg instanceof File || fileOrImg instanceof Blob) {
+          img = await new Promise((resolve, reject) => {
+            const url = URL.createObjectURL(fileOrImg);
+            const image = new Image();
+            image.onload = () => { URL.revokeObjectURL(url); resolve(image); };
+            image.onerror = (err) => { URL.revokeObjectURL(url); reject(err); };
+            image.src = url;
+          });
+        }
+        return tryDetect(img);
+      }
+
+      return { generate, renderToCanvas, compressSDP, decompressSDP, waitForIceComplete, startScanner, scanImage };
+    })();
+
     (() => {
       'use strict';
 
@@ -976,25 +1599,12 @@
       const genRoomCode = () => 'SHOT-' + Math.floor(1000 + Math.random() * 9000);
       const safeStorageGet = (k) => { try { return localStorage.getItem(k) || ''; } catch (_) { return ''; } };
       const safeStorageSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
-      const copyText = (t) => {
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(t);
-          } else {
-            const ta = document.createElement('textarea');
-            ta.value = t;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-          }
-        } catch (_) {}
-      };
+      const copyText = (t) => { try { navigator.clipboard?.writeText(t); } catch (_) {} };
 
       const state = {
         screen: 'screen-splash',
         isHost: false,
-        playerId: safeStorageGet('sa_pid') || ('p_' + Math.random().toString(36).slice(2, 8)),
+        playerId: 'p_' + Math.random().toString(36).slice(2, 8),
         name: safeStorageGet('sa_name') || '',
         color: AVATAR_COLORS[0],
         roomCode: genRoomCode(),
@@ -1018,44 +1628,21 @@
         damageFlashUntil: 0,
         matchTimer: 180,
         matchInterval: null,
-        peers: new Map(),
-        activeHostPeerId: null,
+        offerSeq: 0,
+        peers: new Map(), // offerId -> { offerId, peerPlayerId, pc, dc, state: 'pending'|'linked'|'closed' }
+        activeOfferId: null,
+        clientPc: null,
+        clientDc: null,
+        clientHostOfferId: null,
+        stopJoinScanner: null,
+        stopHostScanner: null,
         localAudioStream: null,
         cameraStream: null,
         audioCtx: null,
         renderRaf: null,
-        autoFireTimer: null
+        autoFireTimer: null,
+        heartbeatInterval: null
       };
-      safeStorageSet('sa_pid', state.playerId);
-
-      function ensurePlayerInHostList(pkt, fallbackPeerId) {
-        const pid = pkt.playerId || fallbackPeerId;
-        if (!pid) return null;
-        let p = state.players.find((x) => x.id === pid);
-        if (!p) {
-          if (state.players.length >= state.settings.maxPlayers) return null;
-          p = {
-            id: pid,
-            name: (pkt.name || 'Player').slice(0, 12),
-            color: pkt.color || AVATAR_COLORS[state.players.length % AVATAR_COLORS.length],
-            team: pkt.team || (state.settings.mode === 'teams' ? (state.players.length % 2 === 0 ? 'red' : 'blue') : 'none'),
-            weapon: pkt.weapon || 'pistol',
-            ready: !!pkt.ready,
-            isHost: false,
-            alive: true,
-            hp: state.settings.hp,
-            kills: 0, deaths: 0, shots: 0, hits: 0,
-            heading: pkt.heading || 0, pitch: pkt.pitch || 0,
-            shieldUntil: 0, connected: true
-          };
-          state.players.push(p);
-        } else {
-          if (pkt.name) p.name = pkt.name.slice(0, 12);
-          if (pkt.color) p.color = pkt.color;
-          p.connected = true;
-        }
-        return p;
-      }
 
       async function enterFullscreen() {
         try {
@@ -1085,7 +1672,15 @@
         resizeGameCanvas();
       }
 
+      function stopAllScanners() {
+        if (state.stopJoinScanner) { state.stopJoinScanner(); state.stopJoinScanner = null; }
+        if (state.stopHostScanner) { state.stopHostScanner(); state.stopHostScanner = null; }
+        $('host-scanner-wrap')?.classList.add('hidden');
+        $('host-qr-display-wrap')?.classList.remove('hidden');
+      }
+
       function showScreen(id) {
+        stopAllScanners();
         document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
         const target = $(id);
         if (!target) return;
@@ -1158,10 +1753,6 @@
           type,
           playerId: state.playerId,
           name: me ? me.name : (state.name || 'Player'),
-          color: me ? me.color : state.color,
-          weapon: state.myWeapon,
-          team: state.myTeam,
-          ready: state.myReady,
           timestamp: Date.now(),
           heading: state.heading,
           pitch: state.pitch,
@@ -1173,126 +1764,272 @@
         };
       }
 
-      function broadcast(packet) {
+      function broadcast(packet, excludeOfferId = null) {
         const raw = JSON.stringify(packet);
-        state.peers.forEach(({ dc }) => {
-          if (dc && dc.readyState === 'open') {
-            try { dc.send(raw); } catch (_) {}
+        state.peers.forEach((peer, offerId) => {
+          if (offerId === excludeOfferId) return;
+          if (peer.dc && peer.dc.readyState === 'open') {
+            try { peer.dc.send(raw); } catch (_) {}
           }
         });
       }
 
       function sendToHost(packet) {
-        if (state.isHost) { handleHostPacket(packet, state.playerId); return; }
-        const raw = JSON.stringify(packet);
-        state.peers.forEach(({ dc }) => {
-          if (dc && dc.readyState === 'open') {
-            try { dc.send(raw); } catch (_) {}
-          }
-        });
+        if (state.isHost) {
+          handleHostPacket(packet, state.activeOfferId);
+          return;
+        }
+        if (state.clientDc && state.clientDc.readyState === 'open') {
+          try { state.clientDc.send(JSON.stringify(packet)); } catch (_) {}
+        }
       }
 
-      function waitIceComplete(pc) {
-        return new Promise((resolve) => {
-          if (pc.iceGatheringState === 'complete') return resolve();
-          const timer = setTimeout(resolve, 1500);
-          pc.onicegatheringstatechange = () => {
-            if (pc.iceGatheringState === 'complete') { clearTimeout(timer); resolve(); }
-          };
-        });
-      }
-
-      function setupDataChannel(peerId, pc, dc) {
-        dc.onopen = () => {
+      function startHeartbeat() {
+        clearInterval(state.heartbeatInterval);
+        state.heartbeatInterval = setInterval(() => {
           if (state.isHost) {
-            $('host-rtc-status').textContent = 'Friend Connected! Enter Lobby.';
-            syncLobbyState();
-          } else {
-            $('join-status').textContent = 'Connected to Host!';
-            dc.send(JSON.stringify(makePacket('join', { color: state.color })));
-          }
-        };
-        dc.onmessage = (ev) => {
-          let pkt;
-          try { pkt = JSON.parse(ev.data); } catch (_) { return; }
-          if (state.isHost) handleHostPacket(pkt, peerId);
-          else handleClientPacket(pkt);
-        };
-        pc.onconnectionstatechange = () => {
-          if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed') {
-            const p = state.players.find((x) => x.id === peerId);
-            if (p) {
-              p.connected = false;
-              if (!p.name.endsWith(' (Left)')) p.name += ' (Left)';
-              renderLobby();
-              if (state.isHost) broadcast({ type: 'lobbySync', players: state.players, settings: state.settings });
+            const linkedCount = [...state.peers.values()].filter((p) => p.dc && p.dc.readyState === 'open').length;
+            if (linkedCount > 0) {
+              broadcast({ type: 'lobbySync', players: state.players, settings: state.settings });
             }
+          } else if (state.clientDc && state.clientDc.readyState === 'open') {
+            sendToHost(makePacket('ping', { ready: state.myReady, weapon: state.myWeapon, team: state.myTeam }));
           }
-        };
+        }, 2500);
       }
 
-      async function createHostOffer() {
+      function ensurePlayerInHostList(pkt, offerId) {
+        const pid = pkt.playerId || offerId;
+        let p = state.players.find((x) => x.id === pid);
+        if (!p && state.players.length < state.settings.maxPlayers) {
+          p = {
+            id: pid,
+            offerId,
+            name: (pkt.name || 'Player').slice(0, 12),
+            color: pkt.color || AVATAR_COLORS[state.players.length % AVATAR_COLORS.length],
+            team: state.settings.mode === 'teams' ? (state.players.length % 2 === 0 ? 'red' : 'blue') : 'none',
+            weapon: pkt.weapon || 'pistol',
+            ready: !!pkt.ready,
+            isHost: false,
+            alive: true,
+            hp: state.settings.hp,
+            kills: 0,
+            deaths: 0,
+            shots: 0,
+            hits: 0,
+            heading: 0,
+            pitch: 0,
+            shieldUntil: 0,
+            connected: true
+          };
+          state.players.push(p);
+        } else if (p) {
+          if (offerId) p.offerId = offerId;
+          p.connected = true;
+        }
+        return p;
+      }
+
+      // ================= HOST MULTI-PEER QR PAIRING =================
+      async function prepareHostInviteQR() {
+        if (!state.isHost) return;
+        const maxGuests = Math.max(1, state.settings.maxPlayers - 1);
+        const linkedCount = [...state.peers.values()].filter((p) => p.state === 'linked').length;
+        if (linkedCount >= maxGuests) {
+          $('host-rtc-status').textContent = 'Room slots full.';
+          return;
+        }
+
+        // Clean up any previous unused pending offer so each QR is fresh
+        if (state.activeOfferId) {
+          const prev = state.peers.get(state.activeOfferId);
+          if (prev && prev.state === 'pending') {
+            try { prev.pc.close(); } catch (_) {}
+            state.peers.delete(state.activeOfferId);
+          }
+        }
+
         try {
+          state.offerSeq += 1;
+          const offerId = `o${state.offerSeq}_${Math.random().toString(36).slice(2, 6)}`;
           const pc = new RTCPeerConnection({ iceServers: [] });
           const dc = pc.createDataChannel('shot-arena', { ordered: true });
-          const peerId = 'peer_' + Math.random().toString(36).slice(2, 7);
-          setupDataChannel(peerId, pc, dc);
+
+          const peerEntry = {
+            offerId,
+            peerPlayerId: null,
+            pc,
+            dc,
+            state: 'pending'
+          };
+
+          dc.onopen = () => {
+            peerEntry.state = 'linked';
+            updateHostPairCount();
+            $('host-rtc-status').textContent = `Offer #${state.offerSeq} linked! Multi-peer sync active.`;
+            syncLobbyState();
+          };
+          dc.onclose = () => {
+            peerEntry.state = 'closed';
+            markPeerDisconnected(offerId);
+          };
+          dc.onmessage = (ev) => {
+            let pkt;
+            try { pkt = JSON.parse(ev.data); } catch (_) { return; }
+            handleHostPacket(pkt, offerId);
+          };
+          pc.onconnectionstatechange = () => {
+            if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed' || pc.connectionState === 'closed') {
+              peerEntry.state = 'closed';
+              markPeerDisconnected(offerId);
+            }
+          };
+
           const offer = await pc.createOffer();
           await pc.setLocalDescription(offer);
-          await waitIceComplete(pc);
-          const payload = JSON.stringify({ code: state.roomCode, sdp: pc.localDescription });
-          $('host-signal-text').value = payload;
-          state.activeHostPeerId = peerId;
-          state.peers.set(peerId, { pc, dc });
-          $('host-rtc-status').textContent = 'Offer ready! Copy and send to friend.';
+          await QRCodeEngine.waitForIceComplete(pc);
+          const payload = await QRCodeEngine.compressSDP(pc.localDescription, {
+            r: state.roomCode,
+            oid: offerId,
+            seq: state.offerSeq
+          });
+          QRCodeEngine.generate(payload, { ecl: 'L', size: 320, quietZone: 4, canvas: $('host-qr-canvas') });
+
+          state.activeOfferId = offerId;
+          state.peers.set(offerId, peerEntry);
+          updateHostPairCount();
+          $('host-qr-hint').textContent = `Offer #${state.offerSeq} ready. Friend scans this QR, then you scan their Answer QR.`;
+          $('host-rtc-status').textContent = `Waiting for friend #${state.offerSeq}...`;
         } catch (err) {
-          $('host-rtc-status').textContent = 'Error creating Offer.';
+          $('host-rtc-status').textContent = 'QR error: ' + (err?.message || 'failed');
         }
       }
 
-      async function acceptHostAnswer(rawAnswer) {
-        const peer = state.peers.get(state.activeHostPeerId);
-        if (!peer) { $('host-rtc-status').textContent = 'Generate Offer first.'; return; }
+      function markPeerDisconnected(offerId) {
+        const peer = state.peers.get(offerId);
+        const pid = peer?.peerPlayerId;
+        const p = state.players.find((x) => x.offerId === offerId || (pid && x.id === pid));
+        if (p) {
+          p.connected = false;
+          if (!p.name.endsWith(' (Left)')) p.name += ' (Left)';
+        }
+        updateHostPairCount();
+        syncLobbyState();
+      }
+
+      function updateHostPairCount() {
+        const maxGuests = Math.max(1, state.settings.maxPlayers - 1);
+        const linked = [...state.peers.values()].filter((x) => x.dc && x.dc.readyState === 'open').length;
+        $('host-pair-count').textContent = `${linked} / ${maxGuests} Linked`;
+
+        const pillsEl = $('host-peer-pills');
+        pillsEl.innerHTML = '';
+        state.peers.forEach((peer, oid) => {
+          const span = document.createElement('span');
+          const isOpen = peer.dc && peer.dc.readyState === 'open';
+          span.className = 'peer-pill' + (isOpen ? '' : ' pending');
+          const label = peer.peerPlayerId ? state.players.find((p) => p.id === peer.peerPlayerId)?.name || oid : oid;
+          span.textContent = `${isOpen ? '●' : '⋯'} ${label}`;
+          pillsEl.appendChild(span);
+        });
+      }
+
+      async function handleHostScannedFriendQR(rawPayload) {
+        stopAllScanners();
+        const peer = state.peers.get(state.activeOfferId);
+        if (!peer) {
+          $('host-rtc-status').textContent = 'Tap NEXT OFFER QR first.';
+          return;
+        }
         try {
-          const parsed = JSON.parse(rawAnswer);
-          await peer.pc.setRemoteDescription(new RTCSessionDescription(parsed.sdp || parsed));
-          $('host-rtc-status').textContent = 'Answer accepted! Connecting...';
+          const { desc, meta } = await QRCodeEngine.decompressSDP(rawPayload);
+          if (meta?.oid && meta.oid !== peer.offerId) {
+            $('host-rtc-status').textContent = `QR mismatch: expected ${peer.offerId}, got ${meta.oid}.`;
+            return;
+          }
+          await peer.pc.setRemoteDescription(new RTCSessionDescription(desc));
+          if (meta && meta.pid) {
+            peer.peerPlayerId = meta.pid;
+            ensurePlayerInHostList({ playerId: meta.pid, name: meta.n || 'Player', color: meta.c }, peer.offerId);
+            syncLobbyState();
+          }
+          updateHostPairCount();
+          $('host-rtc-status').textContent = 'Friend linked! Tap NEXT OFFER QR to invite another friend.';
         } catch (_) {
-          $('host-rtc-status').textContent = 'Invalid Answer SDP.';
+          $('host-rtc-status').textContent = 'Invalid friend QR. Try scanning again.';
         }
       }
 
-      async function createClientAnswer(rawOffer) {
+      // ================= CLIENT QR PAIRING =================
+      async function handleClientScannedHostQR(rawPayload) {
+        if (state.stopJoinScanner) { state.stopJoinScanner(); state.stopJoinScanner = null; }
+        $('join-status').textContent = 'Generating your Answer QR...';
         try {
-          const parsed = JSON.parse(rawOffer);
-          if (parsed.code) $('join-room-code').value = parsed.code;
+          const { desc, meta } = await QRCodeEngine.decompressSDP(rawPayload);
+          if (meta && meta.r) state.roomCode = String(meta.r).toUpperCase();
+          state.clientHostOfferId = meta?.oid || null;
+
+          if (state.clientPc) {
+            try { state.clientPc.close(); } catch (_) {}
+          }
+
           const pc = new RTCPeerConnection({ iceServers: [] });
-          const peerId = 'host';
           pc.ondatachannel = (ev) => {
             const dc = ev.channel;
-            state.peers.set(peerId, { pc, dc });
-            setupDataChannel(peerId, pc, dc);
+            state.clientDc = dc;
+            dc.onopen = () => {
+              $('client-link-status').textContent = 'Connected to Host! Entering Lobby...';
+              dc.send(JSON.stringify(makePacket('join', { color: state.color, weapon: state.myWeapon, oid: state.clientHostOfferId })));
+              state.isHost = false;
+              showScreen('screen-lobby');
+              renderLobby();
+              startHeartbeat();
+            };
+            dc.onclose = () => {
+              showToast('Disconnected from Host', 2400);
+            };
+            dc.onmessage = (e) => {
+              let pkt;
+              try { pkt = JSON.parse(e.data); } catch (_) { return; }
+              handleClientPacket(pkt);
+            };
           };
-          await pc.setRemoteDescription(new RTCSessionDescription(parsed.sdp || parsed));
+
+          await pc.setRemoteDescription(new RTCSessionDescription(desc));
           const answer = await pc.createAnswer();
           await pc.setLocalDescription(answer);
-          await waitIceComplete(pc);
-          const payload = JSON.stringify({ code: $('join-room-code').value || state.roomCode, sdp: pc.localDescription });
-          $('client-answer-text').value = payload;
-          $('client-answer-wrap').classList.remove('hidden');
-          $('join-status').textContent = 'Answer ready! Copy and send back to Host.';
-          state.peers.set(peerId, { pc, dc: null });
-        } catch (_) {
-          $('join-status').textContent = 'Invalid Offer SDP.';
+          await QRCodeEngine.waitForIceComplete(pc);
+
+          const answerPayload = await QRCodeEngine.compressSDP(pc.localDescription, {
+            r: state.roomCode,
+            oid: state.clientHostOfferId,
+            pid: state.playerId,
+            n: state.name,
+            c: state.color
+          });
+          QRCodeEngine.generate(answerPayload, { ecl: 'L', size: 320, quietZone: 4, canvas: $('client-qr-canvas') });
+
+          state.clientPc = pc;
+          $('join-room-badge').textContent = `ROOM: ${state.roomCode}`;
+          $('join-step-scan').classList.add('hidden');
+          $('join-step-answer').classList.remove('hidden');
+          $('client-link-status').textContent = 'Show this QR to Host camera.';
+        } catch (err) {
+          $('join-status').textContent = 'Invalid Host QR: ' + (err?.message || 'scan again');
         }
       }
 
-      function handleHostPacket(pkt, peerId) {
-        if (pkt.type === 'join') {
-          ensurePlayerInHostList(pkt, peerId);
+      // ================= PACKETS =================
+      function handleHostPacket(pkt, offerId) {
+        if (pkt.type === 'join' || pkt.type === 'ping') {
+          const p = ensurePlayerInHostList(pkt, offerId);
+          if (p && typeof pkt.ready === 'boolean') p.ready = pkt.ready;
+          if (p && pkt.weapon) p.weapon = pkt.weapon;
+          if (p && pkt.team) p.team = pkt.team;
+          updateHostPairCount();
           syncLobbyState();
         } else if (pkt.type === 'ready') {
-          const p = ensurePlayerInHostList(pkt, peerId);
+          const p = ensurePlayerInHostList(pkt, offerId);
           if (p) {
             p.ready = !!pkt.ready;
             if (pkt.weapon) p.weapon = pkt.weapon;
@@ -1300,7 +2037,7 @@
           }
           syncLobbyState();
         } else if (pkt.type === 'position') {
-          const p = ensurePlayerInHostList(pkt, peerId);
+          const p = ensurePlayerInHostList(pkt, offerId);
           if (p) { p.heading = pkt.heading; p.pitch = pkt.pitch; }
           if (pkt.chat) $('lobby-chat-feed').textContent = pkt.chat;
           broadcast(pkt);
@@ -1333,22 +2070,15 @@
 
       function handleClientPacket(pkt) {
         if (pkt.type === 'lobbySync') {
-          if (Array.isArray(pkt.players) && pkt.players.length > 0) {
-            state.players = pkt.players;
-            if (pkt.settings) state.settings = pkt.settings;
-            const me = getMe();
-            if (me) {
-              state.myReady = !!me.ready;
-              $('btn-toggle-ready').textContent = state.myReady ? 'NOT READY' : 'READY';
-            }
-            renderLobby();
-          }
+          state.players = pkt.players;
+          state.settings = pkt.settings;
+          renderLobby();
+        } else if (pkt.type === 'start') {
+          startCountdownAndMatch(pkt.roundSec || state.settings.roundSec);
         } else if (pkt.type === 'position') {
           const p = state.players.find((x) => x.id === pkt.playerId);
           if (p) { p.heading = pkt.heading; p.pitch = pkt.pitch; }
           if (pkt.chat) $('lobby-chat-feed').textContent = pkt.chat;
-        } else if (pkt.type === 'start') {
-          startCountdownAndMatch(pkt.roundSec || state.settings.roundSec);
         } else if (pkt.type === 'hit') {
           applyLocalHitFeedback(pkt.shooterId, pkt.targetId, pkt.dmg);
         } else if (pkt.type === 'kill') {
@@ -1356,7 +2086,10 @@
         } else if (pkt.type === 'respawn') {
           const p = state.players.find((x) => x.id === pkt.targetId);
           if (p) { p.alive = true; p.hp = state.settings.hp; p.shieldUntil = Date.now() + 2000; }
-          if (pkt.targetId === state.playerId) { $('death-overlay').classList.add('hidden'); state.ammo = WEAPONS[state.myWeapon].ammo; }
+          if (pkt.targetId === state.playerId) {
+            $('death-overlay').classList.add('hidden');
+            state.ammo = WEAPONS[state.myWeapon].ammo;
+          }
         } else if (pkt.type === 'gameOver') {
           state.players = pkt.players;
           showEndScreen();
@@ -1365,9 +2098,7 @@
 
       function syncLobbyState() {
         renderLobby();
-        if (state.isHost) {
-          broadcast({ type: 'lobbySync', players: state.players, settings: state.settings });
-        }
+        if (state.isHost) broadcast({ type: 'lobbySync', players: state.players, settings: state.settings });
       }
 
       function scheduleRespawn(targetId) {
@@ -1407,6 +2138,7 @@
         $('lobby-map-meta').textContent = `MAP: ${state.settings.map.toUpperCase()}`;
         $('lobby-mode-meta').textContent = `MODE: ${state.settings.mode === 'teams' ? 'TEAM DEATHMATCH' : 'FREE FOR ALL'}`;
         $('team-selector-wrap').classList.toggle('hidden', state.settings.mode !== 'teams');
+        $('host-qr-panel').classList.toggle('hidden', !state.isHost);
 
         const ul = $('lobby-slots');
         ul.innerHTML = '';
@@ -1428,10 +2160,10 @@
 
         const startBtn = $('btn-start-match');
         startBtn.classList.toggle('hidden', !state.isHost);
-        const canStart = state.players.length >= 2 && state.players.every((p) => p.ready);
-        startBtn.disabled = !canStart;
+        startBtn.disabled = !(state.players.length >= 2 && state.players.every((p) => p.ready));
       }
 
+      // ================= CAMERA & AR =================
       async function startCamera() {
         const video = $('cameraVideo');
         if (!navigator.mediaDevices?.getUserMedia) return;
@@ -1504,12 +2236,8 @@
         const video = $('cameraVideo');
         const now = Date.now();
 
-        if (video && video.readyState >= 2) {
-          ctx.drawImage(video, 0, 0, w, h);
-        } else {
-          ctx.fillStyle = '#0d1016';
-          ctx.fillRect(0, 0, w, h);
-        }
+        if (video && video.readyState >= 2) ctx.drawImage(video, 0, 0, w, h);
+        else { ctx.fillStyle = '#0d1016'; ctx.fillRect(0, 0, w, h); }
 
         const me = getMe();
         for (const p of state.players) {
@@ -1522,14 +2250,11 @@
             const boxH = h * 0.38;
             const col = (state.settings.mode === 'teams' && p.team === me.team) ? '#3b82f6' : '#ff2b34';
 
-            ctx.strokeStyle = col;
-            ctx.lineWidth = 4;
+            ctx.strokeStyle = col; ctx.lineWidth = 4;
             ctx.strokeRect(cx - boxW / 2, cy - boxH / 2, boxW, boxH);
             ctx.fillStyle = 'rgba(0,0,0,0.75)';
             ctx.fillRect(cx - boxW / 2, cy - boxH / 2 - 42, boxW, 38);
-            ctx.fillStyle = col;
-            ctx.font = 'bold 20px sans-serif';
-            ctx.textAlign = 'center';
+            ctx.fillStyle = col; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
             ctx.fillText(p.name, cx, cy - boxH / 2 - 22);
             ctx.fillStyle = '#1f2937';
             ctx.fillRect(cx - boxW / 2 + 8, cy - boxH / 2 - 14, boxW - 16, 7);
@@ -1542,19 +2267,15 @@
           const grad = ctx.createRadialGradient(w * 0.68, h * 0.72, 10, w * 0.68, h * 0.72, w * 0.24);
           grad.addColorStop(0, 'rgba(254, 240, 138, 0.92)');
           grad.addColorStop(1, 'rgba(227, 27, 35, 0)');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
         }
 
         const kick = now < state.muzzleUntil ? 16 : 0;
-        const cx = w * 0.5;
-        const cy = h * 0.5;
-        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-        ctx.lineWidth = 2;
+        const cx = w * 0.5, cy = h * 0.5;
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(cx, cy, 48 + kick, 0, Math.PI * 2); ctx.stroke();
 
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(cx - 24 - kick, cy); ctx.lineTo(cx - 7 - kick, cy);
         ctx.moveTo(cx + 7 + kick, cy);  ctx.lineTo(cx + 24 + kick, cy);
@@ -1563,8 +2284,7 @@
         ctx.stroke();
 
         if (now < state.hitMarkerUntil) {
-          ctx.strokeStyle = '#ff2b34';
-          ctx.lineWidth = 4;
+          ctx.strokeStyle = '#ff2b34'; ctx.lineWidth = 4;
           ctx.beginPath();
           ctx.moveTo(cx - 18, cy - 18); ctx.lineTo(cx - 6, cy - 6);
           ctx.moveTo(cx + 18, cy - 18); ctx.lineTo(cx + 6, cy - 6);
@@ -1580,18 +2300,15 @@
           const vig = ctx.createRadialGradient(w / 2, h / 2, w * 0.24, w / 2, h / 2, w * 0.65);
           vig.addColorStop(0, 'rgba(227,27,35,0)');
           vig.addColorStop(1, `rgba(227,27,35,${alpha})`);
-          ctx.fillStyle = vig;
-          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = vig; ctx.fillRect(0, 0, w, h);
         }
 
         const r = Math.min(w, h) * 0.16;
-        const rx = 28 + r;
-        const ry = h - 24 - r;
+        const rx = 28 + r, ry = h - 24 - r;
         ctx.save();
         ctx.fillStyle = 'rgba(10, 14, 18, 0.72)';
         ctx.beginPath(); ctx.arc(rx, ry, r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
-        ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 2.5; ctx.stroke();
 
         const nRad = (-state.heading * Math.PI) / 180;
         ctx.fillStyle = '#fde047';
@@ -1733,7 +2450,7 @@
         $('btn-how-to-play').addEventListener('click', () => $('modal-how').classList.remove('hidden'));
         $('btn-close-how').addEventListener('click', () => $('modal-how').classList.add('hidden'));
         $('btn-ranked-info').addEventListener('click', () => showToast('Ranked mode coming in v2'));
-        $('btn-about-info').addEventListener('click', () => showToast('SHOT ARENA v2.2 • Offline P2P'));
+        $('btn-about-info').addEventListener('click', () => showToast('SHOT ARENA v4 • Multi-Peer QR'));
         $('btn-home-settings').addEventListener('click', () => showToast('Hotspot: SHOT-GAME / 12345678'));
         document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => showScreen(b.dataset.back)));
 
@@ -1758,7 +2475,49 @@
         $('btn-go-join').addEventListener('click', async () => {
           await enterFullscreen();
           if (!requireName()) return;
+          $('join-step-scan').classList.remove('hidden');
+          $('join-step-answer').classList.add('hidden');
+          $('join-status').textContent = '';
           showScreen('screen-join');
+          try {
+            state.stopJoinScanner = await QRCodeEngine.startScanner($('join-scan-video'), {
+              autoStop: true,
+              onDetect: handleClientScannedHostQR
+            });
+          } catch (err) {
+            $('join-status').textContent = err?.message || 'Tap OPEN CAMERA to scan.';
+          }
+        });
+
+        $('btn-join-start-scan').addEventListener('click', async () => {
+          if (state.stopJoinScanner) state.stopJoinScanner();
+          try {
+            $('join-status').textContent = 'Scanning Host QR...';
+            state.stopJoinScanner = await QRCodeEngine.startScanner($('join-scan-video'), {
+              autoStop: true,
+              onDetect: handleClientScannedHostQR
+            });
+          } catch (err) {
+            $('join-status').textContent = err?.message || 'Camera permission denied.';
+          }
+        });
+
+        $('join-qr-file').addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            const val = await QRCodeEngine.scanImage(file);
+            if (val) await handleClientScannedHostQR(val);
+            else $('join-status').textContent = 'No QR found in image.';
+          } catch (_) {
+            $('join-status').textContent = 'Image scan failed.';
+          }
+        });
+
+        $('btn-join-rescan').addEventListener('click', async () => {
+          $('join-step-answer').classList.add('hidden');
+          $('join-step-scan').classList.remove('hidden');
+          $('btn-join-start-scan').click();
         });
 
         $('create-player-count').querySelectorAll('.count-btn').forEach((btn) => {
@@ -1783,52 +2542,57 @@
         bindPillGroup('create-hp', (v) => (state.settings.hp = Number(v)));
         bindPillGroup('create-map', (v) => (state.settings.map = v));
 
-        $('btn-copy-create-code').addEventListener('click', () => { copyText(state.roomCode); showToast('Code copied'); });
-        $('btn-copy-lobby-code').addEventListener('click', () => { copyText(state.roomCode); showToast('Code copied'); });
-        $('btn-copy-host-offer').addEventListener('click', () => { copyText($('host-signal-text').value); showToast('Offer SDP copied'); });
-        $('btn-copy-client-answer').addEventListener('click', () => { copyText($('client-answer-text').value); showToast('Answer SDP copied'); });
-
-        $('btn-hotspot-ready').addEventListener('click', () => { createHostOffer(); });
-        $('btn-accept-answer').addEventListener('click', () => acceptHostAnswer($('host-answer-input').value.trim()));
-        $('btn-create-answer').addEventListener('click', () => createClientAnswer($('join-signal-input').value.trim()));
-
-        $('btn-create-enter-lobby').addEventListener('click', () => {
+        $('btn-create-enter-lobby').addEventListener('click', async () => {
           state.isHost = true;
-          state.myReady = true;
-          if (!state.players.some((p) => p.id === state.playerId)) {
-            state.players.unshift({
-              id: state.playerId, name: state.name, color: state.color,
-              team: state.settings.mode === 'teams' ? 'red' : 'none',
-              weapon: state.myWeapon, ready: true, isHost: true, alive: true,
-              hp: state.settings.hp, kills: 0, deaths: 0, shots: 0, hits: 0,
-              heading: 0, pitch: 0, shieldUntil: 0, connected: true
-            });
-          }
-          $('btn-toggle-ready').textContent = 'NOT READY';
-          syncLobbyState();
-          showScreen('screen-lobby');
-        });
-
-        $('btn-wifi-settings').addEventListener('click', () => {
-          copyText('SHOT-GAME');
-          $('join-status').textContent = 'Copied SHOT-GAME. Connect in Android Wi-Fi settings.';
-        });
-
-        $('btn-join-room').addEventListener('click', () => {
-          state.roomCode = ($('join-room-code').value.trim() || state.roomCode).toUpperCase();
-          state.isHost = false;
-          if (!state.players.some((p) => p.id === state.playerId)) {
-            state.players.push({
-              id: state.playerId, name: state.name, color: state.color, team: 'blue',
-              weapon: state.myWeapon, ready: state.myReady, isHost: false, alive: true,
-              hp: state.settings.hp, kills: 0, deaths: 0, shots: 0, hits: 0,
-              heading: 0, pitch: 0, shieldUntil: 0, connected: true
-            });
-          }
-          sendToHost(makePacket('join', { color: state.color }));
+          state.offerSeq = 0;
+          state.peers.clear();
+          state.players = [{
+            id: state.playerId, name: state.name, color: state.color,
+            team: state.settings.mode === 'teams' ? 'red' : 'none',
+            weapon: state.myWeapon, ready: true, isHost: true, alive: true,
+            hp: state.settings.hp, kills: 0, deaths: 0, shots: 0, hits: 0,
+            heading: 0, pitch: 0, shieldUntil: 0, connected: true
+          }];
           renderLobby();
           showScreen('screen-lobby');
+          startHeartbeat();
+          await prepareHostInviteQR();
         });
+
+        $('btn-host-new-qr').addEventListener('click', () => {
+          stopAllScanners();
+          prepareHostInviteQR();
+        });
+
+        $('btn-host-scan-friend').addEventListener('click', async () => {
+          $('host-qr-display-wrap').classList.add('hidden');
+          $('host-scanner-wrap').classList.remove('hidden');
+          try {
+            $('host-rtc-status').textContent = 'Scanning friend QR...';
+            state.stopHostScanner = await QRCodeEngine.startScanner($('host-scan-video'), {
+              autoStop: true,
+              onDetect: handleHostScannedFriendQR
+            });
+          } catch (err) {
+            $('host-rtc-status').textContent = err?.message || 'Camera error.';
+          }
+        });
+
+        $('btn-host-stop-scan').addEventListener('click', stopAllScanners);
+
+        $('host-qr-file').addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            const val = await QRCodeEngine.scanImage(file);
+            if (val) await handleHostScannedFriendQR(val);
+            else $('host-rtc-status').textContent = 'No QR found in image.';
+          } catch (_) {
+            $('host-rtc-status').textContent = 'Image scan failed.';
+          }
+        });
+
+        $('btn-copy-lobby-code').addEventListener('click', () => { copyText(state.roomCode); showToast('Code copied'); });
 
         $('weapon-cards').querySelectorAll('.weapon-card').forEach((card) => {
           card.addEventListener('click', () => {
@@ -1863,14 +2627,9 @@
         $('btn-toggle-ready').addEventListener('click', () => {
           state.myReady = !state.myReady;
           $('btn-toggle-ready').textContent = state.myReady ? 'NOT READY' : 'READY';
-          const me = getMe();
-          if (me) me.ready = state.myReady;
-          if (state.isHost) {
-            syncLobbyState();
-          } else {
-            sendToHost(makePacket('ready', { ready: state.myReady, weapon: state.myWeapon, team: state.myTeam }));
-            renderLobby();
-          }
+          const me = getMe(); if (me) me.ready = state.myReady;
+          sendToHost(makePacket('ready', { ready: state.myReady, weapon: state.myWeapon, team: state.myTeam }));
+          renderLobby();
         });
 
         $('btn-start-match').addEventListener('click', () => {
@@ -1881,7 +2640,11 @@
           startCountdownAndMatch(state.settings.roundSec);
         });
 
-        $('btn-leave-room').addEventListener('click', () => showScreen('screen-home'));
+        $('btn-leave-room').addEventListener('click', () => {
+          stopAllScanners();
+          clearInterval(state.heartbeatInterval);
+          showScreen('screen-home');
+        });
 
         const fireBtn = $('btn-fire');
         fireBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); state.firingHeld = true; tryFire(); });
