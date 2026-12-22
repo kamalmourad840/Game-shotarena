@@ -696,755 +696,6 @@
       border: 4px solid #ff9aa0;
       background: radial-gradient(circle at 50% 40%, #ff2b34 0%, #b91c1c 68%, #6e0c10 100%);
       color: #fff;
-      font-size:: #2563eb; border-color: #60a5fa; }
-    .btn-danger { background: var(--red); border-color: #ff6b72; }
-    .btn-secondary { background: #1e2129; border-color: #3f4552; }
-
-    .home-footer-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: auto;
-    }
-    .tile-btn {
-      min-height: 60px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--muted);
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-    }
-    .tile-btn span:first-child { font-size: 1.15rem; color: #e2e8f0; }
-
-    .room-code-big {
-      text-align: center;
-      font-size: 2.2rem;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      color: #fff;
-      margin: 4px 0;
-    }
-    .room-code-big .dash { color: var(--red-bright); }
-    .count-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-    .count-btn {
-      min-height: 54px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #171920;
-      color: var(--muted);
-      font-size: 1.35rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .count-btn.active {
-      background: var(--red);
-      border-color: #ff6b72;
-      color: #fff;
-      box-shadow: 0 0 16px var(--red-glow);
-    }
-
-    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pill {
-      flex: 1 1 auto;
-      min-height: 40px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #171920;
-      color: var(--muted);
-      font-weight: 800;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-    .pill.active { background: var(--red); border-color: #ff6b72; color: #fff; }
-    .pill.team-red.active { background: #dc2626; }
-    .pill.team-blue.active { background: #2563eb; }
-
-    .badge-room {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border-red);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #fff;
-    }
-    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--red-bright); box-shadow: 0 0 8px var(--red-bright); }
-
-    .slots-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-    .slot-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      min-height: 58px;
-    }
-    .slot-item.is-me {
-      border-color: var(--red-bright);
-      box-shadow: inset 0 0 18px rgba(227, 27, 35, 0.16);
-    }
-    .slot-item.is-empty {
-      background: rgba(16, 17, 22, 0.45);
-      border-style: dashed;
-    }
-    .slot-left { display: flex; align-items: center; gap: 10px; }
-    .slot-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      font-weight: 900;
-      color: #fff;
-      border: 2px solid rgba(255,255,255,0.2);
-    }
-    .host-tag {
-      font-size: 0.65rem;
-      font-weight: 900;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(255,255,255,0.12);
-      color: #fde047;
-      margin-left: 6px;
-    }
-    .status-pill-ready {
-      font-size: 0.72rem;
-      font-weight: 900;
-      color: #4ade80;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-    .status-wait { color: var(--warn); font-size: 0.78rem; font-weight: 700; }
-    .status-empty { color: #525969; font-size: 0.85rem; }
-
-    .weapon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .weapon-card {
-      min-height: 92px;
-      padding: 8px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #171920;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      text-align: center;
-      cursor: pointer;
-    }
-    .weapon-card svg {
-      width: 100%;
-      height: 36px;
-      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.7));
-    }
-    .weapon-card span { font-size: 0.65rem; color: var(--muted); }
-    .weapon-card.active { border-color: var(--red-bright); background: rgba(227, 27, 35, 0.18); }
-
-    .qr-wrap, .scanner-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .qr-box {
-      background: #fff;
-      padding: 10px;
-      border-radius: 14px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .qr-box canvas { display: block; max-width: 220px; width: 100%; height: auto; }
-    .scanner-video {
-      width: 100%;
-      max-width: 300px;
-      border-radius: 12px;
-      border: 2px solid var(--red-bright);
-      background: #000;
-    }
-    .quick-chat-row { display: flex; gap: 8px; }
-    .chat-feed { min-height: 20px; font-size: 0.82rem; color: #cbd5e1; }
-    .status-line { min-height: 18px; font-size: 0.84rem; color: #93c5fd; margin: 0; text-align: center; }
-
-    #gameCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
-    .hud-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
-    .hud-layer button { pointer-events: auto; }
-
-    .hud-top-left {
-      position: absolute;
-      top: 10px;
-      left: 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: linear-gradient(90deg, rgba(10,12,16,0.82), rgba(10,12,16,0.45));
-      border-left: 3px solid var(--ok);
-      padding: 6px 12px 6px 8px;
-      border-radius: 10px;
-    }
-    .hud-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 0.9rem;
-    }
-    .hud-name { font-size: 0.82rem; font-weight: 800; }
-    .hp-bar-track { width: 132px; height: 9px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; margin: 3px 0; }
-    .hp-bar-fill { height: 100%; width: 100%; background: var(--ok); transition: width 0.12s linear; }
-    .hud-hp-text { font-size: 0.72rem; font-weight: 800; color: #e2e8f0; }
-
-    .hud-top-center {
-      position: absolute;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
-    }
-    .ar-live-tag {
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: rgba(255,255,255,0.85);
-      text-shadow: 0 1px 4px #000;
-      margin-bottom: 2px;
-    }
-    .compass-bar {
-      background: rgba(8, 10, 14, 0.72);
-      border: 1px solid rgba(255,255,255,0.22);
-      padding: 4px 16px;
-      border-radius: 999px;
-      font-weight: 900;
-      font-size: 0.86rem;
-      letter-spacing: 0.08em;
-      color: #fde047;
-    }
-
-    .hud-top-right {
-      position: absolute;
-      top: 10px;
-      right: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-    }
-    .timer-box {
-      background: rgba(8, 10, 14, 0.78);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 1.05rem;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-    }
-    .stats-row {
-      display: flex;
-      gap: 10px;
-      background: rgba(8, 10, 14, 0.72);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.76rem;
-      font-weight: 800;
-    }
-    .stats-enemies { color: #ff5b62; }
-
-    .hud-right-tools {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-60%);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .btn-hud-round {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,0.35);
-      background: rgba(10, 12, 16, 0.68);
-      color: #fff;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    .btn-hud-round.mic-active {
-      background: rgba(22, 163, 74, 0.9);
-      border-color: #86efac;
-      animation: pulseMic 1s infinite;
-    }
-
-    .hud-bottom-left {
-      position: absolute;
-      left: 16px;
-      bottom: 12px;
-      display: flex;
-      align-items: flex-end;
-      gap: 10px;
-    }
-    .move-toggles { display: flex; gap: 6px; margin-bottom: 132px; }
-    .btn-hud-pill {
-      min-height: 36px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(10,12,16,0.68);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.72rem;
-      cursor: pointer;
-    }
-    .btn-hud-pill.active { background: var(--warn); color: #000; }
-    .btn-hud-pill.test-hit { background: rgba(227, 27, 35, 0.75); border-color: #ff9aa0; }
-
-    .hud-bottom-center {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-    .weapon-switcher {
-      display: flex;
-      gap: 6px;
-      background: rgba(8, 10, 14, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 999px;
-      padding: 4px;
-    }
-    .btn-wep {
-      min-height: 34px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: none;
-      background: transparent;
-      color: #cbd5e1;
-      font-size: 0.7rem;
-      font-weight: 900;
-      letter-spacing: 0: #2563eb; border-color: #60a5fa; }
-    .btn-danger { background: var(--red); border-color: #ff6b72; }
-    .btn-secondary { background: #1e2129; border-color: #3f4552; }
-
-    .home-footer-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: auto;
-    }
-    .tile-btn {
-      min-height: 60px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--muted);
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-    }
-    .tile-btn span:first-child { font-size: 1.15rem; color: #e2e8f0; }
-
-    .room-code-big {
-      text-align: center;
-      font-size: 2.2rem;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      color: #fff;
-      margin: 4px 0;
-    }
-    .room-code-big .dash { color: var(--red-bright); }
-    .count-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-    .count-btn {
-      min-height: 54px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #171920;
-      color: var(--muted);
-      font-size: 1.35rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .count-btn.active {
-      background: var(--red);
-      border-color: #ff6b72;
-      color: #fff;
-      box-shadow: 0 0 16px var(--red-glow);
-    }
-
-    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pill {
-      flex: 1 1 auto;
-      min-height: 40px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #171920;
-      color: var(--muted);
-      font-weight: 800;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-    .pill.active { background: var(--red); border-color: #ff6b72; color: #fff; }
-    .pill.team-red.active { background: #dc2626; }
-    .pill.team-blue.active { background: #2563eb; }
-
-    .badge-room {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border-red);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #fff;
-    }
-    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--red-bright); box-shadow: 0 0 8px var(--red-bright); }
-
-    .slots-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-    .slot-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      min-height: 58px;
-    }
-    .slot-item.is-me {
-      border-color: var(--red-bright);
-      box-shadow: inset 0 0 18px rgba(227, 27, 35, 0.16);
-    }
-    .slot-item.is-empty {
-      background: rgba(16, 17, 22, 0.45);
-      border-style: dashed;
-    }
-    .slot-left { display: flex; align-items: center; gap: 10px; }
-    .slot-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      font-weight: 900;
-      color: #fff;
-      border: 2px solid rgba(255,255,255,0.2);
-    }
-    .host-tag {
-      font-size: 0.65rem;
-      font-weight: 900;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(255,255,255,0.12);
-      color: #fde047;
-      margin-left: 6px;
-    }
-    .status-pill-ready {
-      font-size: 0.72rem;
-      font-weight: 900;
-      color: #4ade80;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-    .status-wait { color: var(--warn); font-size: 0.78rem; font-weight: 700; }
-    .status-empty { color: #525969; font-size: 0.85rem; }
-
-    .weapon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .weapon-card {
-      min-height: 92px;
-      padding: 8px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #171920;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      text-align: center;
-      cursor: pointer;
-    }
-    .weapon-card svg {
-      width: 100%;
-      height: 36px;
-      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.7));
-    }
-    .weapon-card span { font-size: 0.65rem; color: var(--muted); }
-    .weapon-card.active { border-color: var(--red-bright); background: rgba(227, 27, 35, 0.18); }
-
-    .qr-wrap, .scanner-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .qr-box {
-      background: #fff;
-      padding: 10px;
-      border-radius: 14px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .qr-box canvas { display: block; max-width: 220px; width: 100%; height: auto; }
-    .scanner-video {
-      width: 100%;
-      max-width: 300px;
-      border-radius: 12px;
-      border: 2px solid var(--red-bright);
-      background: #000;
-    }
-    .quick-chat-row { display: flex; gap: 8px; }
-    .chat-feed { min-height: 20px; font-size: 0.82rem; color: #cbd5e1; }
-    .status-line { min-height: 18px; font-size: 0.84rem; color: #93c5fd; margin: 0; text-align: center; }
-
-    #gameCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
-    .hud-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
-    .hud-layer button { pointer-events: auto; }
-
-    .hud-top-left {
-      position: absolute;
-      top: 10px;
-      left: 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: linear-gradient(90deg, rgba(10,12,16,0.82), rgba(10,12,16,0.45));
-      border-left: 3px solid var(--ok);
-      padding: 6px 12px 6px 8px;
-      border-radius: 10px;
-    }
-    .hud-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 0.9rem;
-    }
-    .hud-name { font-size: 0.82rem; font-weight: 800; }
-    .hp-bar-track { width: 132px; height: 9px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; margin: 3px 0; }
-    .hp-bar-fill { height: 100%; width: 100%; background: var(--ok); transition: width 0.12s linear; }
-    .hud-hp-text { font-size: 0.72rem; font-weight: 800; color: #e2e8f0; }
-
-    .hud-top-center {
-      position: absolute;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
-    }
-    .ar-live-tag {
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: rgba(255,255,255,0.85);
-      text-shadow: 0 1px 4px #000;
-      margin-bottom: 2px;
-    }
-    .compass-bar {
-      background: rgba(8, 10, 14, 0.72);
-      border: 1px solid rgba(255,255,255,0.22);
-      padding: 4px 16px;
-      border-radius: 999px;
-      font-weight: 900;
-      font-size: 0.86rem;
-      letter-spacing: 0.08em;
-      color: #fde047;
-    }
-
-    .hud-top-right {
-      position: absolute;
-      top: 10px;
-      right: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-    }
-    .timer-box {
-      background: rgba(8, 10, 14, 0.78);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 1.05rem;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-    }
-    .stats-row {
-      display: flex;
-      gap: 10px;
-      background: rgba(8, 10, 14, 0.72);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.76rem;
-      font-weight: 800;
-    }
-    .stats-enemies { color: #ff5b62; }
-
-    .hud-right-tools {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-60%);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .btn-hud-round {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,0.35);
-      background: rgba(10, 12, 16, 0.68);
-      color: #fff;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    .btn-hud-round.mic-active {
-      background: rgba(22, 163, 74, 0.9);
-      border-color: #86efac;
-      animation: pulseMic 1s infinite;
-    }
-
-    .hud-bottom-left {
-      position: absolute;
-      left: 16px;
-      bottom: 12px;
-      display: flex;
-      align-items: flex-end;
-      gap: 10px;
-    }
-    .move-toggles { display: flex; gap: 6px; margin-bottom: 132px; }
-    .btn-hud-pill {
-      min-height: 36px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(10,12,16,0.68);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.72rem;
-      cursor: pointer;
-    }
-    .btn-hud-pill.active { background: var(--warn); color: #000; }
-    .btn-hud-pill.test-hit { background: rgba(227, 27, 35, 0.75); border-color: #ff9aa0; }
-
-    .hud-bottom-center {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-    .weapon-switcher {
-      display: flex;
-      gap: 6px;
-      background: rgba(8, 10, 14, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 999px;
-      padding: 4px;
-    }
-    .btn-wep {
-      min-height: 34px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: none;
-      background: transparent;
-      color: #cbd5e1;
-      font-size: 0.7rem;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-    }
-    .btn-wep.active {
-      background: var(--red);
-      color: #fff;
-      box-shadow: 0 0 12px var(--red-glow);
-    }
-
-    .hud-bottom-right {
-      position: absolute;
-      right: 18px;
-      bottom: 14px;
-      display: flex;
-      align-items: flex-end;
-      gap: 12px;
-    }
-    .action-orb-col { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
-    .ammo-card {
-      background: rgba(8,10,14,0.76);
-      border-bottom: 3px solid #fff;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-weight: 900;
-      font-size: 1rem;
-    }
-    .ammo-card small { font-size: 0.72rem; color: var(--muted); }
-    .btn-orb {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,0.5);
-      background: rgba(12, 14, 20, 0.72);
-      color: #fff;
-      font-size: 0.65rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .btn-fire {
-      width: 108px;
-      height: 108px;
-      border-radius: 50%;
-      border: 4px solid #ff9aa0;
-      background: radial-gradient(circle at 50% 40%, #ff2b34 0%, #b91c1c 68%, #6e0c10 100%);
-      color: #fff;
       font-size: 1.05rem;
       font-weight: 900;
       letter-spacing: 0.06em;
@@ -1455,7 +706,7 @@
 
     .toast-banner {
       position: absolute;
-      top: 66px;
+      top: 88px;
       left: 50%;
       transform: translateX(-50%);
       background: rgba(12, 14, 20, 0.92);
@@ -1686,28 +937,12 @@
         <label class="field-label">Weapon Loadout</label>
         <div id="weapon-cards" class="weapon-grid">
           <button class="weapon-card active" data-weapon="pistol" type="button">
-            <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
-              <path d="M40 90 L360 90 L360 125 L40 125 Z" fill="#2b2f36"/>
-              <path d="M340 165 L430 165 L455 265 L365 265 L345 200 Z" fill="#2b2f36"/>
-              <rect x="385" y="185" width="55" height="14" rx="3" fill="#c98a2e"/>
-            </svg>
             <strong>Deagle</strong><span>25 dmg • 12</span>
           </button>
           <button class="weapon-card" data-weapon="rifle" type="button">
-            <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
-              <path d="M10 95 L90 95 L90 175 L10 175 Z" fill="#1c1f24"/>
-              <path d="M90 95 L380 95 L380 155 L90 155 Z" fill="#262a31"/>
-              <path d="M380 110 L540 110 L540 140 L380 140 Z" fill="#23272e"/>
-              <path d="M300 155 L350 155 L365 245 L325 245 L310 180 Z" fill="#3a3f47"/>
-            </svg>
             <strong>MP5</strong><span>15 dmg • 30</span>
           </button>
           <button class="weapon-card" data-weapon="sniper" type="button">
-            <svg viewBox="0 0 180 54" xmlns="http://www.w3.org/2000/svg">
-              <path d="M4 28h30l12-6h60l6 3h62v4h-60l-6 4H66l-6 10H44l5-10H30l-8 7H4V28z" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
-              <rect x="52" y="12" width="46" height="8" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
-              <rect x="158" y="24" width="16" height="6" rx="1" fill="#020617"/>
-            </svg>
             <strong>Sniper</strong><span>80 dmg • 5</span>
           </button>
         </div>
@@ -1745,9 +980,6 @@
       <canvas id="gameCanvas"></canvas>
       <div id="scope-vignette" class="scope-vignette" aria-hidden="true"></div>
 
-      <!-- First-Person Realistic Weapon Viewmodel -->
-      <div id="weapon-viewmodel" class="weapon-viewmodel" aria-hidden="true"></div>
-
       <div class="hud-layer">
         <div class="hud-top-left">
           <div id="hud-avatar" class="hud-avatar">Y</div>
@@ -1761,6 +993,7 @@
         <div class="hud-top-center">
           <div id="hud-zone-tag" class="ar-live-tag">AR LIVE • DUST YARD</div>
           <div id="hud-compass" class="compass-bar">N • 000°</div>
+          <div id="hud-nearest" class="nearest-bar">RADAR: 50m • Searching GPS...</div>
         </div>
 
         <div class="hud-top-right">
@@ -1829,10 +1062,10 @@
       <div class="modal-card">
         <h3>HOW TO PLAY • كيف تلعب</h3>
         <ol class="steps-list">
-          <li><strong>SOLO:</strong> Play alone without WebRTC to test weapons, sound, mic &amp; hit FX.</li>
+          <li><strong>SOLO:</strong> Play alone without WebRTC to test weapons, sound, mic &amp; radar.</li>
           <li><strong>MULTIPLAYER:</strong> Host opens room and shows QR code.</li>
           <li>Players scan Host QR, then Host taps <strong>SCAN FRIEND QR</strong>.</li>
-          <li>Rotate phone horizontal, aim camera, switch weapons, hold 🎙 to talk, and shoot!</li>
+          <li>Radar shows nearby players within <strong>50m</strong> with distance &amp; direction.</li>
         </ol>
         <button id="btn-close-how" class="btn btn-danger" style="width:100%;" type="button">GOT IT</button>
       </div>
@@ -2245,85 +1478,12 @@
     (() => {
       'use strict';
 
+      const RADAR_MAX_METERS = 50; // فقط اللاعبون ضمن 50 متر يظهرون على الخريطة
       const AVATAR_COLORS = ['#e31b23', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#f97316'];
       const WEAPONS = {
         pistol: { name: 'DEAGLE', dmg: 25, ammo: 12, cooldown: 480, auto: false, reloadMs: 1400 },
         rifle:  { name: 'MP5',    dmg: 15, ammo: 30, cooldown: 125, auto: true,  reloadMs: 1800 },
         sniper: { name: 'SNIPER', dmg: 80, ammo: 5,  cooldown: 1050, auto: false, reloadMs: 2200 }
-      };
-
-      // Realistic SVG Weapon Viewmodels (Deagle & MP5 from user + Sniper)
-      const WEAPON_SVGS = {
-        pistol: `
-          <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
-            <defs>
-              <linearGradient id="deagleMetal" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#6a707c"/><stop offset="0.45" stop-color="#2b2f36"/><stop offset="1" stop-color="#15181d"/>
-              </linearGradient>
-              <linearGradient id="deagleGold" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#ffd88a"/><stop offset="1" stop-color="#c98a2e"/>
-              </linearGradient>
-            </defs>
-            <g id="deagle-body" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round">
-              <path d="M40 90 L360 90 L360 125 L40 125 Z" fill="url(#deagleMetal)"/>
-              <path d="M40 90 L95 90 L95 125 L40 125 Z" fill="#111"/>
-              <rect x="55" y="98" width="200" height="8" rx="4" fill="#fff" opacity="0.25"/>
-              <path d="M95 70 L360 70 L360 90 L95 90 Z" fill="#3a404a"/>
-              <path d="M190 125 L380 125 L375 165 L200 165 Z" fill="#23272e"/>
-              <path d="M240 165 L350 165 L340 200 L250 200 Z" fill="none" stroke-width="8"/>
-              <path d="M290 165 L300 195" stroke-width="6" fill="none"/>
-              <path d="M340 165 L430 165 L455 265 L365 265 L345 200 Z" fill="#2b2f36"/>
-              <path d="M355 175 L420 175 L438 255 L375 255 Z" fill="#3a3f47"/>
-              <circle cx="180" cy="108" r="6" fill="#111" stroke="#555"/><circle cx="240" cy="108" r="6" fill="#111" stroke="#555"/><circle cx="300" cy="108" r="6" fill="#111" stroke="#555"/>
-              <rect x="385" y="185" width="55" height="14" rx="3" fill="url(#deagleGold)"/>
-            </g>
-            <g id="deagle-scope">
-              <rect x="320" y="48" width="28" height="24" rx="3" fill="#111"/>
-              <circle cx="334" cy="60" r="3" fill="#FF2D2D"/>
-              <path d="M110 70 L120 45 L130 70 Z" fill="#111"/>
-            </g>
-          </svg>`,
-        rifle: `
-          <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
-            <defs>
-              <linearGradient id="mp5Metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a606c"/><stop offset="0.5" stop-color="#262a31"/><stop offset="1" stop-color="#101318"/></linearGradient>
-              <linearGradient id="mp5Mag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3f47"/><stop offset="1" stop-color="#1a1d22"/></linearGradient>
-            </defs>
-            <g id="mp5-body" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round">
-              <path d="M10 95 L90 95 L90 175 L10 175 Z" fill="#1c1f24"/>
-              <path d="M15 105 L45 105 L45 145 L15 145 Z" fill="#2b2f36"/>
-              <path d="M90 95 L380 95 L380 155 L90 155 Z" fill="url(#mp5Metal)"/>
-              <rect x="100" y="105" width="260" height="10" rx="5" fill="#fff" opacity="0.22"/>
-              <path d="M380 110 L540 110 L540 140 L380 140 Z" fill="#23272e"/>
-              <rect x="395" y="115" width="130" height="6" rx="3" fill="#4a505c"/>
-              <rect x="395" y="128" width="130" height="6" rx="3" fill="#111"/>
-              <path d="M540 118 L580 118 L580 132 L540 132 Z" fill="#111"/>
-              <path d="M240 155 L285 155 L275 240 L215 240 L225 175 Z" fill="#1e2126"/>
-              <path d="M300 155 L350 155 L365 245 L325 245 L310 180 Z" fill="url(#mp5Mag)"/>
-              <path d="M315 165 L345 165 L352 230 L328 230 Z" fill="#454c57"/>
-              <circle cx="180" cy="125" r="7" fill="#111" stroke="#666"/><circle cx="240" cy="125" r="7" fill="#111" stroke="#666"/>
-            </g>
-            <g id="mp5-scope">
-              <rect x="180" y="65" width="55" height="30" rx="6" fill="#111"/><ellipse cx="207" cy="80" rx="16" ry="11" fill="#7ec8ff" opacity="0.9"/><circle cx="207" cy="80" r="2" fill="#FF2D2D"/>
-              <path d="M530 110 L540 82 L550 110 Z" fill="#111"/>
-            </g>
-          </svg>`,
-        sniper: `
-          <svg viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
-            <defs>
-              <linearGradient id="fsBody" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#020617"/><stop offset="50%" stop-color="#334155"/><stop offset="100%" stop-color="#020617"/>
-              </linearGradient>
-              <radialGradient id="fsLens" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/><stop offset="100%" stop-color="#020617" stop-opacity="0.92"/>
-              </radialGradient>
-            </defs>
-            <polygon points="135,14 145,14 152,118 128,118" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
-            <polygon points="122,118 158,118 182,240 98,240" fill="url(#fsBody)" stroke="#020617" stroke-width="3"/>
-            <circle cx="140" cy="96" r="34" fill="#0f172a" stroke="#475569" stroke-width="7"/>
-            <circle cx="140" cy="96" r="27" fill="url(#fsLens)"/>
-            <circle cx="140" cy="96" r="2.2" fill="#ff2b34"/>
-          </svg>`
       };
 
       const $ = (id) => document.getElementById(id);
@@ -2355,6 +1515,9 @@
         crouching: false,
         heading: 0,
         pitch: 0,
+        lat: null,
+        lon: null,
+        geoWatchId: null,
         lastShotAt: 0,
         lastPosSentAt: 0,
         firingHeld: false,
@@ -2388,22 +1551,73 @@
         state.ammoByWeapon[state.myWeapon] = Math.max(0, Math.min(WEAPONS[state.myWeapon].ammo, val));
       }
 
-      function updateWeaponViewmodel() {
-        const el = $('weapon-viewmodel');
-        if (!el) return;
-        el.innerHTML = WEAPON_SVGS[state.myWeapon] || WEAPON_SVGS.pistol;
-        el.classList.toggle('reloading', state.reloading);
-        el.classList.toggle('ads', state.adsActive);
-        const vig = $('scope-vignette');
-        if (vig) vig.classList.toggle('active', state.adsActive);
+      // حساب المسافة بالمتر بين نقطتين GPS (Haversine)
+      function calcDistanceMeters(lat1, lon1, lat2, lon2) {
+        const R = 6371000;
+        const toRad = (d) => (d * Math.PI) / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
       }
 
-      function triggerWeaponRecoil() {
-        const el = $('weapon-viewmodel');
-        if (!el) return;
-        el.classList.remove('recoil');
-        void el.offsetWidth;
-        el.classList.add('recoil');
+      // حساب الاتجاه بالدرجات (0-360) من موقعي إلى موقع اللاعب الآخر
+      function calcBearing(lat1, lon1, lat2, lon2) {
+        const toRad = (d) => (d * Math.PI) / 180;
+        const toDeg = (r) => (r * 180) / Math.PI;
+        const dLon = toRad(lon2 - lon1);
+        const y = Math.sin(dLon) * Math.cos(toRad(lat2));
+        const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(dLon);
+        return (toDeg(Math.atan2(y, x)) + 360) % 360;
+      }
+
+      function directionName(deg) {
+        const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+        return dirs[Math.round(deg / 45) % 8];
+      }
+
+      function startGPS() {
+        if (!navigator.geolocation || state.geoWatchId != null) return;
+        state.geoWatchId = navigator.geolocation.watchPosition(
+          (pos) => {
+            state.lat = pos.coords.latitude;
+            state.lon = pos.coords.longitude;
+            const me = getMe();
+            if (me) { me.lat = state.lat; me.lon = state.lon; }
+            const now = Date.now();
+            if (!state.isSolo && state.screen === 'screen-game' && now - state.lastPosSentAt > 150) {
+              state.lastPosSentAt = now;
+              sendToHost(makePacket('position', { heading: state.heading, pitch: state.pitch, lat: state.lat, lon: state.lon }));
+            }
+          },
+          () => {},
+          { enableHighAccuracy: true, maximumAge: 1000, timeout: 5000 }
+        );
+      }
+
+      function stopGPS() {
+        if (navigator.geolocation && state.geoWatchId != null) {
+          navigator.geolocation.clearWatch(state.geoWatchId);
+          state.geoWatchId = null;
+        }
+      }
+
+      function getEntityGeoInfo(p) {
+        if (state.isSolo) {
+          return { dist: p.dist ?? 15, bearing: p.heading };
+        }
+        if (state.lat != null && state.lon != null && p.lat != null && p.lon != null) {
+          return {
+            dist: calcDistanceMeters(state.lat, state.lon, p.lat, p.lon),
+            bearing: calcBearing(state.lat, state.lon, p.lat, p.lon)
+          };
+        }
+        return { dist: null, bearing: p.heading };
+      }
+
+      function updateAdsVisual() {
+        const vig = $('scope-vignette');
+        if (vig) vig.classList.toggle('active', state.adsActive);
       }
 
       async function enterFullscreen() {
@@ -2444,12 +1658,14 @@
         state.screen = id;
         syncOrientationLock();
         if (id === 'screen-game') {
-          updateWeaponViewmodel();
+          updateAdsVisual();
           startCamera();
           startSensors();
+          startGPS();
           startRenderLoop();
         } else {
           stopCamera();
+          stopGPS();
           if (state.renderRaf) cancelAnimationFrame(state.renderRaf);
         }
       }
@@ -2462,7 +1678,6 @@
         if (state.audioCtx && state.audioCtx.state === 'suspended') state.audioCtx.resume().catch(() => {});
       }
 
-      // Layered realistic gunshot synthesis (crack + body + echo tail)
       function playWeaponSound(weaponKey) {
         ensureAudio();
         const ctx = state.audioCtx;
@@ -2478,7 +1693,6 @@
           data[i] = (Math.random() * 2 - 1) * env;
         }
 
-        // Layer 1: Supersonic crack
         const crack = ctx.createBufferSource();
         crack.buffer = noiseBuf;
         const hpFilter = ctx.createBiquadFilter();
@@ -2493,7 +1707,6 @@
         crackGain.connect(ctx.destination);
         crack.start(now);
 
-        // Layer 2: Low-end chamber punch
         const osc = ctx.createOscillator();
         const oGain = ctx.createGain();
         osc.type = weaponKey === 'sniper' ? 'sawtooth' : 'triangle';
@@ -2506,7 +1719,6 @@
         osc.start(now);
         osc.stop(now + (weaponKey === 'sniper' ? 0.4 : 0.14));
 
-        // Layer 3: Subtle bolt/slide click tail
         const clickOsc = ctx.createOscillator();
         const clickGain = ctx.createGain();
         clickOsc.type = 'square';
@@ -2583,7 +1795,6 @@
         document.querySelectorAll('#weapon-cards .weapon-card').forEach((c) => {
           c.classList.toggle('active', c.dataset.weapon === weaponKey);
         });
-        updateWeaponViewmodel();
         const me = getMe();
         if (me) me.weapon = weaponKey;
         if (!state.isSolo) {
@@ -2604,6 +1815,8 @@
           timestamp: Date.now(),
           heading: state.heading,
           pitch: state.pitch,
+          lat: state.lat,
+          lon: state.lon,
           hp: me ? me.hp : state.settings.hp,
           ammo: getCurrentAmmo(),
           kills: me ? me.kills : 0,
@@ -2702,6 +1915,8 @@
             hits: 0,
             heading: 0,
             pitch: 0,
+            lat: pkt.lat ?? null,
+            lon: pkt.lon ?? null,
             shieldUntil: 0,
             connected: true
           };
@@ -2850,7 +2065,12 @@
           syncLobbyState();
         } else if (pkt.type === 'position') {
           const p = ensurePlayerInHostList(pkt, peerId);
-          if (p) { p.heading = pkt.heading; p.pitch = pkt.pitch; }
+          if (p) {
+            p.heading = pkt.heading;
+            p.pitch = pkt.pitch;
+            if (pkt.lat != null) p.lat = pkt.lat;
+            if (pkt.lon != null) p.lon = pkt.lon;
+          }
           if (pkt.chat) $('lobby-chat-feed').textContent = pkt.chat;
           broadcast(pkt);
         } else if (pkt.type === 'shoot') {
@@ -2862,7 +2082,10 @@
           for (const target of state.players) {
             if (target.id === shooter.id || !target.alive || now < target.shieldUntil) continue;
             if (state.settings.mode === 'teams' && target.team === shooter.team) continue;
-            if (angleDiff(pkt.heading, target.heading) <= 15) {
+            const aimAngle = (shooter.lat != null && target.lat != null)
+              ? calcBearing(shooter.lat, shooter.lon, target.lat, target.lon)
+              : target.heading;
+            if (angleDiff(pkt.heading, aimAngle) <= 15) {
               shooter.hits += 1;
               target.hp = Math.max(0, target.hp - dmg);
               broadcast(makePacket('hit', { shooterId: shooter.id, targetId: target.id, dmg }));
@@ -2887,7 +2110,12 @@
           renderLobby();
         } else if (pkt.type === 'position') {
           const p = state.players.find((x) => x.id === pkt.playerId);
-          if (p) { p.heading = pkt.heading; p.pitch = pkt.pitch; }
+          if (p) {
+            p.heading = pkt.heading;
+            p.pitch = pkt.pitch;
+            if (pkt.lat != null) p.lat = pkt.lat;
+            if (pkt.lon != null) p.lon = pkt.lon;
+          }
           if (pkt.chat) $('lobby-chat-feed').textContent = pkt.chat;
         } else if (pkt.type === 'start') {
           startCountdownAndMatch(pkt.roundSec || state.settings.roundSec);
@@ -2993,9 +2221,9 @@
 
       function spawnSoloTargets() {
         state.soloTargets = [
-          { id: 'bot_1', name: 'TARGET-A', color: '#f59e0b', heading: 0, hp: 100, maxHp: 100, alive: true, speed: 0.25 },
-          { id: 'bot_2', name: 'TARGET-B', color: '#ff2b34', heading: 90, hp: 100, maxHp: 100, alive: true, speed: -0.18 },
-          { id: 'bot_3', name: 'TARGET-C', color: '#a855f7', heading: 210, hp: 100, maxHp: 100, alive: true, speed: 0.3 }
+          { id: 'bot_1', name: 'TARGET-A', color: '#f59e0b', heading: 0, dist: 14, hp: 100, maxHp: 100, alive: true, speed: 0.25 },
+          { id: 'bot_2', name: 'TARGET-B', color: '#ff2b34', heading: 90, dist: 34, hp: 100, maxHp: 100, alive: true, speed: -0.18 },
+          { id: 'bot_3', name: 'TARGET-C', color: '#a855f7', heading: 210, dist: 72, hp: 100, maxHp: 100, alive: true, speed: 0.3 }
         ];
       }
 
@@ -3021,6 +2249,8 @@
           hits: 0,
           heading: 0,
           pitch: 0,
+          lat: state.lat,
+          lon: state.lon,
           shieldUntil: 0,
           connected: true
         }];
@@ -3060,7 +2290,7 @@
         const now = Date.now();
         if (!state.isSolo && state.screen === 'screen-game' && now - state.lastPosSentAt > 120) {
           state.lastPosSentAt = now;
-          sendToHost(makePacket('position', { heading: state.heading, pitch: state.pitch }));
+          sendToHost(makePacket('position', { heading: state.heading, pitch: state.pitch, lat: state.lat, lon: state.lon }));
         }
       }
 
@@ -3086,8 +2316,7 @@
       }
 
       function compassLabel(deg) {
-        const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-        return `${dirs[Math.round(deg / 45) % 8]} • ${String(Math.round(deg)).padStart(3, '0')}°`;
+        return `${directionName(deg)} • ${String(Math.round(deg)).padStart(3, '0')}°`;
       }
 
       function startRenderLoop() {
@@ -3117,16 +2346,25 @@
 
         const me = getMe();
         const entities = state.isSolo ? state.soloTargets : state.players;
+        let nearest = null;
+
         for (const p of entities) {
           if ((!state.isSolo && (!me || p.id === me.id)) || !p.alive) continue;
-          if (angleDiff(state.heading, p.heading) <= 22) {
-            const rel = ((p.heading - state.heading + 540) % 360) - 180;
+          const info = getEntityGeoInfo(p);
+
+          if (info.dist != null && (!nearest || info.dist < nearest.dist)) {
+            nearest = { name: p.name, dist: info.dist, bearing: info.bearing };
+          }
+
+          if (angleDiff(state.heading, info.bearing) <= 22) {
+            const rel = ((info.bearing - state.heading + 540) % 360) - 180;
             const cx = w * 0.5 + (rel / 22) * (w * 0.36);
             const cy = h * 0.48;
             const boxW = w * 0.14;
             const boxH = h * 0.36;
             const maxHp = p.maxHp || state.settings.hp;
             const col = state.isSolo ? p.color : ((state.settings.mode === 'teams' && p.team === me.team) ? '#3b82f6' : '#ff2b34');
+            const distText = info.dist != null ? ` ${Math.round(info.dist)}m` : '';
 
             ctx.strokeStyle = col;
             ctx.lineWidth = 4;
@@ -3134,9 +2372,9 @@
             ctx.fillStyle = 'rgba(0,0,0,0.78)';
             ctx.fillRect(cx - boxW / 2, cy - boxH / 2 - 42, boxW, 38);
             ctx.fillStyle = col;
-            ctx.font = 'bold 20px sans-serif';
+            ctx.font = 'bold 18px sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(p.name, cx, cy - boxH / 2 - 22);
+            ctx.fillText(p.name + distText, cx, cy - boxH / 2 - 22);
             ctx.fillStyle = '#1f2937';
             ctx.fillRect(cx - boxW / 2 + 8, cy - boxH / 2 - 14, boxW - 16, 7);
             ctx.fillStyle = col;
@@ -3145,9 +2383,9 @@
         }
 
         if (now < state.muzzleUntil) {
-          const grad = ctx.createRadialGradient(w * 0.62, h * 0.68, 10, w * 0.62, h * 0.68, w * 0.22);
-          grad.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
-          grad.addColorStop(0.5, 'rgba(249, 115, 22, 0.55)');
+          const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, w * 0.18);
+          grad.addColorStop(0, 'rgba(254, 240, 138, 0.7)');
+          grad.addColorStop(0.5, 'rgba(249, 115, 22, 0.35)');
           grad.addColorStop(1, 'rgba(227, 27, 35, 0)');
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, w, h);
@@ -3190,6 +2428,7 @@
           ctx.fillRect(0, 0, w, h);
         }
 
+        // الرادار: يظهر اللاعبون القريبون فقط (<= 50 متر)
         const r = Math.min(w, h) * 0.16;
         const rx = 28 + r, ry = h - 24 - r;
         ctx.save();
@@ -3197,6 +2436,10 @@
         ctx.beginPath(); ctx.arc(rx, ry, r, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = 'rgba(255,255,255,0.4)';
         ctx.lineWidth = 2.5; ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(rx, ry, r * 0.5, 0, Math.PI * 2); ctx.stroke();
 
         const nRad = (-state.heading * Math.PI) / 180;
         ctx.fillStyle = '#fde047';
@@ -3211,15 +2454,34 @@
 
         for (const p of entities) {
           if ((!state.isSolo && (!me || p.id === me.id)) || !p.alive) continue;
-          const relRad = ((p.heading - state.heading) * Math.PI) / 180;
-          const dx = rx + Math.sin(relRad) * (r * 0.65);
-          const dy = ry - Math.cos(relRad) * (r * 0.65);
-          ctx.fillStyle = state.isSolo ? p.color : ((state.settings.mode === 'teams' && p.team === me.team) ? '#3b82f6' : '#ff2b34');
+          const info = getEntityGeoInfo(p);
+          if (info.dist == null || info.dist > RADAR_MAX_METERS) continue;
+
+          const relRad = ((info.bearing - state.heading) * Math.PI) / 180;
+          const scale = Math.min(1, info.dist / RADAR_MAX_METERS);
+          const dx = rx + Math.sin(relRad) * (r * 0.85 * scale);
+          const dy = ry - Math.cos(relRad) * (r * 0.85 * scale);
+          const dotColor = state.isSolo ? p.color : ((state.settings.mode === 'teams' && p.team === me.team) ? '#3b82f6' : '#ff2b34');
+
+          ctx.fillStyle = dotColor;
           ctx.beginPath(); ctx.arc(dx, dy, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${Math.round(info.dist)}m`, dx, dy - 8);
         }
         ctx.restore();
 
         $('hud-compass').textContent = compassLabel(state.heading);
+        if (nearest) {
+          const inRange = nearest.dist <= RADAR_MAX_METERS;
+          $('hud-nearest').textContent = `NEAREST: ${nearest.name} • ${Math.round(nearest.dist)}m • ${directionName(nearest.bearing)}${inRange ? '' : ' (FAR)'}`;
+          $('hud-nearest').style.color = inRange ? '#86efac' : '#f59e0b';
+        } else {
+          $('hud-nearest').textContent = `RADAR: ${RADAR_MAX_METERS}m • No players`;
+          $('hud-nearest').style.color = '#94a3b8';
+        }
+
         $('hud-zone-tag').textContent = state.isSolo ? 'SOLO RANGE • NO RTC' : `AR LIVE • ${state.settings.map.toUpperCase()}`;
         if (me) {
           const pct = Math.max(0, Math.min(100, (me.hp / state.settings.hp) * 100));
@@ -3252,7 +2514,6 @@
         state.lastShotAt = now;
         setCurrentAmmo(curAmmo - 1);
         state.muzzleUntil = now + 75;
-        triggerWeaponRecoil();
         playWeaponSound(state.myWeapon);
         vibrate(state.myWeapon === 'sniper' ? 50 : 20);
 
@@ -3284,14 +2545,12 @@
       function startReload() {
         if (state.reloading) return;
         state.reloading = true;
-        updateWeaponViewmodel();
         playTone('reload');
         const wKey = state.myWeapon;
         clearTimeout(state.reloadTimer);
         state.reloadTimer = setTimeout(() => {
           state.ammoByWeapon[wKey] = WEAPONS[wKey].ammo;
           state.reloading = false;
-          updateWeaponViewmodel();
         }, WEAPONS[wKey].reloadMs);
       }
 
@@ -3325,6 +2584,7 @@
         clearInterval(state.matchInterval);
         clearInterval(state.soloAiInterval);
         stopCamera();
+        stopGPS();
         const sorted = [...state.players].sort((a, b) => b.kills - a.kills || a.deaths - b.deaths);
         $('winner-banner').textContent = state.isSolo
           ? `Training Complete • ${sorted[0]?.kills || 0} Kills`
@@ -3365,7 +2625,7 @@
         $('btn-how-to-play').addEventListener('click', () => $('modal-how').classList.remove('hidden'));
         $('btn-close-how').addEventListener('click', () => $('modal-how').classList.add('hidden'));
         $('btn-ranked-info').addEventListener('click', () => showToast('Ranked mode coming in v2'));
-        $('btn-about-info').addEventListener('click', () => showToast('SHOT ARENA v3.2 • Realistic Weapons'));
+        $('btn-about-info').addEventListener('click', () => showToast('SHOT ARENA v3.3 • GPS Radar'));
         $('btn-home-settings').addEventListener('click', () => showToast('Hotspot: SHOT-GAME / 12345678'));
         document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => showScreen(b.dataset.back)));
 
@@ -3437,7 +2697,7 @@
             team: state.settings.mode === 'teams' ? 'red' : 'none',
             weapon: state.myWeapon, ready: true, isHost: true, alive: true,
             hp: state.settings.hp, kills: 0, deaths: 0, shots: 0, hits: 0,
-            heading: 0, pitch: 0, shieldUntil: 0, connected: true
+            heading: 0, pitch: 0, lat: state.lat, lon: state.lon, shieldUntil: 0, connected: true
           }];
           $('btn-toggle-ready').textContent = 'NOT READY';
           renderLobby();
@@ -3555,7 +2815,7 @@
           state.adsActive = !state.adsActive;
           $('btn-ads').classList.toggle('active', state.adsActive);
           $('btn-ads').textContent = state.adsActive ? 'ADS ON' : 'ZOOM';
-          updateWeaponViewmodel();
+          updateAdsVisual();
         });
         $('btn-reload').addEventListener('click', startReload);
         $('btn-move-mode').addEventListener('click', () => {
@@ -3605,6 +2865,7 @@
           clearInterval(state.matchInterval);
           clearInterval(state.soloAiInterval);
           stopCamera();
+          stopGPS();
           showScreen(state.isSolo ? 'screen-home' : 'screen-lobby');
         });
         $('btn-play-again').addEventListener('click', () => {
