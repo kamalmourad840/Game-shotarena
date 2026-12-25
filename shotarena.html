@@ -23,6 +23,40 @@
       --blue: #3b82f6;
       --border: rgba(255, 255, 255, 0.12);
       --border-red: rgba(227, 27, 35, 0.65);
+
+      /* Interface Backgrounds (CSS Variables) */
+      --bg-app-shell:
+        radial-gradient(circle at 50% 24%, rgba(227, 27, 35, 0.22), transparent 52%),
+        radial-gradient(circle at 50% 70%, rgba(120, 12, 18, 0.18), transparent 60%),
+        linear-gradient(180deg, #0b0c10 0%, #07080a 100%);
+      --bg-splash:
+        url("./start_bg.jpg"),
+        radial-gradient(circle at 74% 48%, rgba(227, 27, 35, 0.34) 0%, rgba(120, 10, 16, 0.16) 36%, transparent 66%),
+        radial-gradient(circle at 20% 50%, rgba(227, 27, 35, 0.12) 0%, transparent 50%),
+        linear-gradient(115deg, #06070a 0%, #0b0c12 45%, #160709 78%, #07080b 100%);
+      --bg-splash-grid:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      --bg-home:
+        url("./rodha_bg.jpg"),
+        radial-gradient(circle at 28% 50%, rgba(227, 27, 35, 0.18), transparent 52%),
+        radial-gradient(circle at 75% 28%, rgba(59, 130, 246, 0.12), transparent 50%),
+        linear-gradient(135deg, #07080d 0%, #10141f 48%, #090a0f 100%);
+      --bg-rooms:
+        url("./room_bg.jpg"),
+        radial-gradient(circle at 24% 48%, rgba(227, 27, 35, 0.16), transparent 52%),
+        radial-gradient(circle at 78% 40%, rgba(227, 27, 35, 0.22), transparent 58%),
+        linear-gradient(135deg, #07080d 0%, #10141f 48%, #13090c 100%);
+      --bg-scanner-frame:
+        url("./room_bg.jpg")'
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+        radial-gradient(circle at 50% 50%, rgba(227, 27, 35, 0.2), rgba(6, 8, 12, 0.94) 74%);
+      --bg-card: linear-gradient(180deg, rgba(22, 24, 30, 0.96), rgba(14, 15, 19, 0.98));
+      --bg-tac-panel: linear-gradient(180deg, rgba(18, 22, 32, 0.94), rgba(10, 12, 18, 0.96));
+      --bg-home-profile: linear-gradient(180deg, rgba(20, 24, 34, 0.94), rgba(11, 13, 19, 0.96));
+      --bg-home-stage: radial-gradient(circle at 50% 45%, rgba(227, 27, 35, 0.18) 0%, transparent 65%);
+      --bg-scope-vignette: radial-gradient(circle at 50% 50%, transparent 28%, rgba(0, 0, 0, 0.92) 48%, rgba(0, 0, 0, 0.98) 100%);
     }
 
     * {
@@ -49,10 +83,20 @@
       width: 100dvw;
       height: 100dvh;
       padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-      background:
-        radial-gradient(circle at 50% 24%, rgba(227, 27, 35, 0.22), transparent 52%),
-        radial-gradient(circle at 50% 70%, rgba(120, 12, 18, 0.18), transparent 60%),
-        linear-gradient(180deg, #0b0c10 0%, #07080a 100%);
+      background: var(--bg-app-shell);
+    }
+
+    @media (orientation: portrait) {
+      .app-shell {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 100dvh;
+        height: 100dvw;
+        transform: translate(-50%, -50%) rotate(90deg);
+        transform-origin: center center;
+        overflow: hidden;
+      }
     }
 
     .screen {
@@ -84,82 +128,127 @@
       50% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
     }
 
+    @keyframes laserSweep {
+      0%, 100% { top: 20%; opacity: 0.55; }
+      50% { top: 80%; opacity: 1; }
+    }
+
+    /* Circular Tactical Scope Overlay (ADS / ZOOM) */
     .scope-vignette {
       position: absolute;
       inset: 0;
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.16s ease;
-      background: radial-gradient(circle at 50% 50%, transparent 28%, rgba(0, 0, 0, 0.78) 78%);
+      background: var(--bg-scope-vignette);
       z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .scope-vignette.active { opacity: 1; }
 
-    .brand-hero {
+    .scope-ring {
       position: relative;
+      width: min(64vh, 64vw);
+      height: min(64vh, 64vw);
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.9), 0 0 36px rgba(227, 27, 35, 0.35), inset 0 0 26px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease-out;
+    }
+    .scope-ring::before, .scope-ring::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 255, 255, 0.45);
+    }
+    .scope-ring::before { width: 100%; height: 1px; }
+    .scope-ring::after { height: 100%; width: 1px; }
+
+    .scope-red-dot {
+      position: relative;
+      z-index: 2;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff2b34;
+      box-shadow: 0 0 8px #ff2b34, 0 0 18px rgba(255, 43, 52, 0.95);
+    }
+
+    .scope-zoom-controls {
+      position: absolute;
+      left: calc(50% - min(32vh, 32vw) - 56px);
+      top: 50%;
+      transform: translateY(-50%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 22px 0 14px;
-      text-align: center;
+      gap: 8px;
+      background: rgba(8, 10, 14, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 10px 8px;
+      pointer-events: auto;
+      z-index: 4;
     }
-    .brand-hero::before {
-      content: "";
-      position: absolute;
-      width: 240px;
-      height: 240px;
+    .scope-zoom-btn {
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      border: 1px solid rgba(227, 27, 35, 0.25);
-      background: radial-gradient(circle, rgba(227,27,35,0.14) 0%, transparent 68%);
-      pointer-events: none;
-    }
-    .shot-title {
-      margin: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-size: clamp(2.8rem, 11vw, 3.8rem);
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: 0.04em;
-      line-height: 1;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(227, 27, 35, 0.35);
       color: #fff;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
-      position: relative;
-      z-index: 1;
-    }
-    .shot-crosshair {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 0.92em;
-      height: 0.92em;
-      margin: 0 2px;
-      color: var(--red-bright);
-      filter: drop-shadow(0 0 10px var(--red-glow));
-    }
-    .arena-sub {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 6px;
       font-size: 0.95rem;
-      font-weight: 800;
-      letter-spacing: 0.34em;
-      color: var(--red-bright);
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
     }
-    .arena-sub::before, .arena-sub::after {
-      content: "";
-      width: 34px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--red));
+    .scope-zoom-btn:active { transform: scale(0.92); background: var(--red); }
+    .scope-zoom-range {
+      writing-mode: vertical-lr;
+      direction: rtl;
+      -webkit-appearance: slider-vertical;
+      appearance: slider-vertical;
+      width: 24px;
+      height: min(34vh, 150px);
+      accent-color: #ff2b34;
+      cursor: pointer;
+      background: transparent;
     }
-    .arena-sub::after { background: linear-gradient(90deg, var(--red), transparent); }
-    .subtitle { margin: 8px 0 0; color: var(--muted); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .scope-zoom-val {
+      min-width: 44px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #fde047;
+      letter-spacing: 0.06em;
+    }
+
+    .scope-hud-info {
+      position: absolute;
+      bottom: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: rgba(8, 10, 14, 0.82);
+      border: 1px solid rgba(255, 43, 52, 0.65);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #f8fafc;
+      white-space: nowrap;
+      z-index: 2;
+    }
+    .scope-hud-info .dist { color: #86efac; }
+    .scope-hud-info .dir { color: #fde047; }
+    .scope-hud-info .target-name { color: #ff4d55; }
 
     .top-bar {
       display: flex;
@@ -199,7 +288,7 @@
     }
 
     .card {
-      background: linear-gradient(180deg, rgba(22, 24, 30, 0.96), rgba(14, 15, 19, 0.98));
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
@@ -213,7 +302,7 @@
     }
 
     .field-label {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.12em;
@@ -226,8 +315,8 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.98rem;
+      padding: 10px 12px;
+      font-size: 0.95rem;
       user-select: text;
     }
 
@@ -240,11 +329,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 58px;
-      padding: 0 18px;
+      min-height: 48px;
+      padding: 0 16px;
       border: none;
       clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-      font-size: 1.05rem;
+      font-size: 0.92rem;
       font-weight: 900;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -266,82 +355,58 @@
     .btn-tac:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-tac:active { transform: scale(0.985); }
     .tac-icon-box {
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border: 1.5px solid rgba(255, 255, 255, 0.65);
       border-radius: 6px;
-      font-size: 1.15rem;
+      font-size: 1rem;
       font-weight: 700;
     }
 
     .btn {
-      min-height: 48px;
-      padding: 10px 14px;
+      min-height: 42px;
+      padding: 8px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       font-weight: 800;
       letter-spacing: 0.05em;
       cursor: pointer;
     }
     .btn:disabled { opacity: 0.45; }
-    .btn-sm { min-height: 40px; padding: 6px 12px; font-size: 0.8rem; }
-    .btn-xs { min-height: 34px; padding: 4px 10px; font-size: 0.74rem; border-radius: 8px; }
-    .btn-icon { width: 44px; min-height: 44px; padding: 0; border-radius: 10px; font-size: 1.1rem; }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 0.76rem; }
+    .btn-xs { min-height: 30px; padding: 4px 10px; font-size: 0.72rem; border-radius: 8px; }
+    .btn-icon { width: 40px; min-height: 40px; padding: 0; border-radius: 10px; font-size: 1.05rem; }
     .btn-primary { background: #2563eb; border-color: #60a5fa; }
     .btn-danger { background: var(--red); border-color: #ff6b72; }
     .btn-secondary { background: #1e2129; border-color: #3f4552; }
 
-    .home-footer-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: auto;
-    }
-    .tile-btn {
-      min-height: 60px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--muted);
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-    }
-    .tile-btn span:first-child { font-size: 1.15rem; color: #e2e8f0; }
-
     .room-code-big {
       text-align: center;
-      font-size: 2.2rem;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
       font-weight: 900;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       color: #fff;
-      margin: 4px 0;
+      margin: 2px 0;
     }
     .room-code-big .dash { color: var(--red-bright); }
     .count-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 6px;
     }
     .count-btn {
-      min-height: 54px;
-      border-radius: 10px;
+      min-height: 38px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: #171920;
       color: var(--muted);
-      font-size: 1.35rem;
+      font-size: 1rem;
       font-weight: 900;
       cursor: pointer;
     }
@@ -349,20 +414,20 @@
       background: var(--red);
       border-color: #ff6b72;
       color: #fff;
-      box-shadow: 0 0 16px var(--red-glow);
+      box-shadow: 0 0 12px var(--red-glow);
     }
 
     .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
     .pill {
       flex: 1 1 auto;
-      min-height: 40px;
-      padding: 6px 10px;
-      border-radius: 8px;
+      min-height: 34px;
+      padding: 4px 8px;
+      border-radius: 7px;
       border: 1px solid var(--border);
       background: #171920;
       color: var(--muted);
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       cursor: pointer;
     }
     .pill.active { background: var(--red); border-color: #ff6b72; color: #fff; }
@@ -375,25 +440,25 @@
       gap: 6px;
       background: var(--surface);
       border: 1px solid var(--border-red);
-      padding: 6px 10px;
+      padding: 5px 10px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
       color: #fff;
     }
     .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--red-bright); box-shadow: 0 0 8px var(--red-bright); }
 
-    .slots-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .slots-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
     .slot-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      min-height: 58px;
+      border-radius: 8px;
+      padding: 7px 10px;
+      min-height: 44px;
     }
     .slot-item.is-me {
       border-color: var(--red-bright);
@@ -403,45 +468,45 @@
       background: rgba(16, 17, 22, 0.45);
       border-style: dashed;
     }
-    .slot-left { display: flex; align-items: center; gap: 10px; }
+    .slot-left { display: flex; align-items: center; gap: 8px; }
     .slot-avatar {
-      width: 34px;
-      height: 34px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.9rem;
+      font-size: 0.8rem;
       font-weight: 900;
       color: #fff;
       border: 2px solid rgba(255,255,255,0.2);
     }
     .host-tag {
-      font-size: 0.65rem;
+      font-size: 0.6rem;
       font-weight: 900;
-      padding: 2px 6px;
+      padding: 2px 5px;
       border-radius: 4px;
       background: rgba(255,255,255,0.12);
       color: #fde047;
-      margin-left: 6px;
+      margin-left: 5px;
     }
     .status-pill-ready {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 900;
       color: #4ade80;
       background: rgba(34, 197, 94, 0.14);
       border: 1px solid rgba(34, 197, 94, 0.45);
-      padding: 4px 8px;
+      padding: 3px 7px;
       border-radius: 6px;
     }
-    .status-wait { color: var(--warn); font-size: 0.78rem; font-weight: 700; }
-    .status-empty { color: #525969; font-size: 0.85rem; }
+    .status-wait { color: var(--warn); font-size: 0.72rem; font-weight: 700; }
+    .status-empty { color: #525969; font-size: 0.78rem; }
 
-    .weapon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .weapon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .weapon-card {
-      min-height: 68px;
-      padding: 10px 6px;
-      border-radius: 10px;
+      min-height: 54px;
+      padding: 7px 6px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: #171920;
       color: var(--text);
@@ -449,34 +514,238 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 2px;
       text-align: center;
       cursor: pointer;
     }
-    .weapon-card span { font-size: 0.68rem; color: var(--muted); }
+    .weapon-card strong { font-size: 0.82rem; }
+    .weapon-card span { font-size: 0.62rem; color: var(--muted); }
     .weapon-card.active { border-color: var(--red-bright); background: rgba(227, 27, 35, 0.18); }
 
-    .qr-wrap, .scanner-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .qr-wrap, .scanner-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .qr-box {
       background: #fff;
-      padding: 10px;
-      border-radius: 14px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+      padding: 8px;
+      border-radius: 10px;
+      box-shadow: 0 0 22px rgba(227, 27, 35, 0.42);
       display: flex;
       align-items: center;
       justify-content: center;
+      aspect-ratio: 1 / 1;
     }
-    .qr-box canvas { display: block; max-width: 220px; width: 100%; height: auto; }
+    .qr-box canvas { display: block; width: 156px; height: 156px; max-width: 100%; }
     .scanner-video {
       width: 100%;
-      max-width: 300px;
-      border-radius: 12px;
+      aspect-ratio: 1 / 1;
+      max-width: 210px;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: 10px;
       border: 2px solid var(--red-bright);
       background: #000;
     }
-    .quick-chat-row { display: flex; gap: 8px; }
-    .chat-feed { min-height: 20px; font-size: 0.82rem; color: #cbd5e1; }
-    .status-line { min-height: 18px; font-size: 0.84rem; color: #93c5fd; margin: 0; text-align: center; }
+    .quick-chat-row { display: flex; gap: 6px; }
+    .chat-feed { min-height: 18px; font-size: 0.78rem; color: #cbd5e1; }
+    .status-line { min-height: 16px; font-size: 0.74rem; color: #93c5fd; margin: 0; text-align: center; }
+
+    /* =====================================================================
+       CREATE ROOM, JOIN ROOM & LOBBY — LANDSCAPE TACTICAL REDESIGN
+       ===================================================================== */
+    #screen-create.active,
+    #screen-join.active,
+    #screen-lobby.active {
+      padding: 10px 14px;
+      gap: 8px;
+      overflow: hidden;
+      background: var(--bg-rooms);
+    }
+    .tac-screen-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 36px;
+    }
+    .tac-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 0 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+      background: rgba(20, 24, 34, 0.85);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+    .tac-grid-2 {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(240px, 40%) 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .lobby-grid-2 {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(230px, 36%) 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .tac-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-tac-panel);
+      border: 1px solid rgba(227, 27, 35, 0.45);
+      box-shadow: inset 0 0 28px rgba(227, 27, 35, 0.08);
+      border-radius: 12px;
+      padding: 10px 12px;
+      overflow-y: auto;
+      min-height: 0;
+    }
+    .tac-panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 5px;
+    }
+    .tac-panel-title small {
+      color: #ff4d55;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+    }
+
+    /* Enhanced JOIN ROOM Tactical Cards */
+    .join-step-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(12, 15, 23, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+    .join-step-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(135deg, #e31b23, #8f0e14);
+      border: 1px solid rgba(255, 107, 114, 0.55);
+    }
+    .join-status-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #93c5fd;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .join-corner-bracket {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: #ff2b34;
+      border-style: solid;
+      pointer-events: none;
+    }
+    .join-corner-bracket.tl { top: -2px; left: -2px; border-width: 3px 0 0 3px; border-top-left-radius: 6px; }
+    .join-corner-bracket.tr { top: -2px; right: -2px; border-width: 3px 3px 0 0; border-top-right-radius: 6px; }
+    .join-corner-bracket.bl { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; border-bottom-left-radius: 6px; }
+    .join-corner-bracket.br { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; border-bottom-right-radius: 6px; }
+
+    .create-settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+    }
+    .create-setting-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: rgba(12, 14, 20, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .scanner-frame-box {
+      position: relative;
+      flex: 1;
+      min-height: 150px;
+      border: 1.5px solid rgba(227, 27, 35, 0.55);
+      border-radius: 12px;
+      background: var(--bg-scanner-frame);
+      background-size: 22px 22px, 22px 22px, 100% 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      gap: 8px;
+      overflow: hidden;
+    }
+    .qr-square-frame {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      border: 1.5px solid rgba(255, 43, 52, 0.55);
+      border-radius: 12px;
+      background: rgba(6, 8, 12, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      box-shadow: inset 0 0 24px rgba(227, 27, 35, 0.25), 0 0 28px rgba(227, 27, 35, 0.16);
+    }
+    .scanner-laser {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 50%;
+      height: 2px;
+      background: #ff2b34;
+      box-shadow: 0 0 12px #ff2b34, 0 0 24px #ff2b34;
+      pointer-events: none;
+      opacity: 0.9;
+      animation: laserSweep 2.4s ease-in-out infinite;
+    }
+    .lobby-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .lobby-actions-row .btn-tac {
+      min-height: 42px;
+      font-size: 0.82rem;
+    }
 
     #gameCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
     .hud-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
@@ -486,6 +755,12 @@
       position: absolute;
       top: 10px;
       left: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .hud-profile-card {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -509,6 +784,53 @@
     .hp-bar-track { width: 132px; height: 9px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; margin: 3px 0; }
     .hp-bar-fill { height: 100%; width: 100%; background: var(--ok); transition: width 0.12s linear; }
     .hud-hp-text { font-size: 0.72rem; font-weight: 800; color: #e2e8f0; }
+
+    .voice-roster {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 148px;
+      max-width: 190px;
+      background: rgba(8, 10, 14, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 6px 8px;
+      backdrop-filter: blur(4px);
+    }
+    .voice-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+    .voice-item-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .voice-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .voice-badge { font-size: 0.78rem; opacity: 0.35; }
+    .voice-item.speaking {
+      background: rgba(34, 197, 94, 0.24);
+      color: #4ade80;
+      box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.65);
+    }
+    .voice-item.speaking .voice-badge { opacity: 1; transform: scale(1.18); }
+    .voice-speaker-icon {
+      display: inline-block;
+      margin-left: 5px;
+      font-size: 0.85rem;
+      color: #4ade80;
+      filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.9));
+    }
 
     .hud-top-center {
       position: absolute;
@@ -535,16 +857,17 @@
       letter-spacing: 0.08em;
       color: #fde047;
     }
-    .nearest-bar {
+    .nearest-info {
       margin-top: 4px;
-      background: rgba(8, 10, 14, 0.82);
+      display: inline-block;
+      background: rgba(8, 10, 14, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 3px 12px;
+      padding: 2px 10px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       color: #86efac;
-      white-space: nowrap;
+      letter-spacing: 0.04em;
     }
 
     .hud-top-right {
@@ -609,7 +932,12 @@
       align-items: flex-end;
       gap: 10px;
     }
-    .move-toggles { display: flex; gap: 6px; margin-bottom: 132px; }
+    .move-toggles {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 132px;
+    }
     .btn-hud-pill {
       min-height: 36px;
       padding: 0 12px;
@@ -622,7 +950,6 @@
       cursor: pointer;
     }
     .btn-hud-pill.active { background: var(--warn); color: #000; }
-    .btn-hud-pill.test-hit { background: rgba(227, 27, 35, 0.75); border-color: #ff9aa0; }
 
     .hud-bottom-center {
       position: absolute;
@@ -689,356 +1016,10 @@
       font-weight: 900;
       cursor: pointer;
     }
-    .btn-fire {
-      width: 108px;
-      height: 108px;
-      border-radius: 50%;
-      border: 4px solid #ff9aa0;
-      background: radial-gradient(circle at 50% 40%, #ff2b34 0%, #b91c1c 68%, #6e0c10 100%);
-      color: #fff;
-      font-size: 1.05rem-btn.active {
-      background: var(--red);
-      border-color: #ff6b72;
-      color: #fff;
-      box-shadow: 0 0 16px var(--red-glow);
-    }
-
-    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pill {
-      flex: 1 1 auto;
-      min-height: 40px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #171920;
-      color: var(--muted);
-      font-weight: 800;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-    .pill.active { background: var(--red); border-color: #ff6b72; color: #fff; }
-    .pill.team-red.active { background: #dc2626; }
-    .pill.team-blue.active { background: #2563eb; }
-
-    .badge-room {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border-red);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #fff;
-    }
-    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--red-bright); box-shadow: 0 0 8px var(--red-bright); }
-
-    .slots-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-    .slot-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      min-height: 58px;
-    }
-    .slot-item.is-me {
-      border-color: var(--red-bright);
-      box-shadow: inset 0 0 18px rgba(227, 27, 35, 0.16);
-    }
-    .slot-item.is-empty {
-      background: rgba(16, 17, 22, 0.45);
-      border-style: dashed;
-    }
-    .slot-left { display: flex; align-items: center; gap: 10px; }
-    .slot-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      font-weight: 900;
-      color: #fff;
-      border: 2px solid rgba(255,255,255,0.2);
-    }
-    .host-tag {
-      font-size: 0.65rem;
-      font-weight: 900;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(255,255,255,0.12);
-      color: #fde047;
-      margin-left: 6px;
-    }
-    .status-pill-ready {
-      font-size: 0.72rem;
-      font-weight: 900;
-      color: #4ade80;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-    .status-wait { color: var(--warn); font-size: 0.78rem; font-weight: 700; }
-    .status-empty { color: #525969; font-size: 0.85rem; }
-
-    .weapon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .weapon-card {
-      min-height: 68px;
-      padding: 10px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #171920;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      text-align: center;
-      cursor: pointer;
-    }
-    .weapon-card span { font-size: 0.68rem; color: var(--muted); }
-    .weapon-card.active { border-color: var(--red-bright); background: rgba(227, 27, 35, 0.18); }
-
-    .qr-wrap, .scanner-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .qr-box {
-      background: #fff;
-      padding: 10px;
-      border-radius: 14px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .qr-box canvas { display: block; max-width: 220px; width: 100%; height: auto; }
-    .scanner-video {
-      width: 100%;
-      max-width: 300px;
-      border-radius: 12px;
-      border: 2px solid var(--red-bright);
-      background: #000;
-    }
-    .quick-chat-row { display: flex; gap: 8px; }
-    .chat-feed { min-height: 20px; font-size: 0.82rem; color: #cbd5e1; }
-    .status-line { min-height: 18px; font-size: 0.84rem; color: #93c5fd; margin: 0; text-align: center; }
-
-    #gameCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
-    .hud-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
-    .hud-layer button { pointer-events: auto; }
-
-    .hud-top-left {
-      position: absolute;
-      top: 10px;
-      left: 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: linear-gradient(90deg, rgba(10,12,16,0.82), rgba(10,12,16,0.45));
-      border-left: 3px solid var(--ok);
-      padding: 6px 12px 6px 8px;
-      border-radius: 10px;
-    }
-    .hud-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 0.9rem;
-    }
-    .hud-name { font-size: 0.82rem; font-weight: 800; }
-    .hp-bar-track { width: 132px; height: 9px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; margin: 3px 0; }
-    .hp-bar-fill { height: 100%; width: 100%; background: var(--ok); transition: width 0.12s linear; }
-    .hud-hp-text { font-size: 0.72rem; font-weight: 800; color: #e2e8f0; }
-
-    .hud-top-center {
-      position: absolute;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
-    }
-    .ar-live-tag {
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: rgba(255,255,255,0.85);
-      text-shadow: 0 1px 4px #000;
-      margin-bottom: 2px;
-    }
-    .compass-bar {
-      background: rgba(8, 10, 14, 0.72);
-      border: 1px solid rgba(255,255,255,0.22);
-      padding: 4px 16px;
-      border-radius: 999px;
-      font-weight: 900;
-      font-size: 0.86rem;
-      letter-spacing: 0.08em;
-      color: #fde047;
-    }
-    .nearest-bar {
-      margin-top: 4px;
-      background: rgba(8, 10, 14, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 3px 12px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #86efac;
-      white-space: nowrap;
-    }
-
-    .hud-top-right {
-      position: absolute;
-      top: 10px;
-      right: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-    }
-    .timer-box {
-      background: rgba(8, 10, 14, 0.78);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 1.05rem;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-    }
-    .stats-row {
-      display: flex;
-      gap: 10px;
-      background: rgba(8, 10, 14, 0.72);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.76rem;
-      font-weight: 800;
-    }
-    .stats-enemies { color: #ff5b62; }
-
-    .hud-right-tools {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-60%);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .btn-hud-round {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,0.35);
-      background: rgba(10, 12, 16, 0.68);
-      color: #fff;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    .btn-hud-round.mic-active {
-      background: rgba(22, 163, 74, 0.9);
-      border-color: #86efac;
-      animation: pulseMic 1s infinite;
-    }
-
-    .hud-bottom-left {
-      position: absolute;
-      left: 16px;
-      bottom: 12px;
-      display: flex;
-      align-items: flex-end;
-      gap: 10px;
-    }
-    .move-toggles { display: flex; gap: 6px; margin-bottom: 132px; }
-    .btn-hud-pill {
-      min-height: 36px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(10,12,16,0.68);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.72rem;
-      cursor: pointer;
-    }
-    .btn-hud-pill.active { background: var(--warn); color: #000; }
-    .btn-hud-pill.test-hit { background: rgba(227, 27, 35, 0.75); border-color: #ff9aa0; }
-
-    .hud-bottom-center {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-    .weapon-switcher {
-      display: flex;
-      gap: 6px;
-      background: rgba(8, 10, 14, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 999px;
-      padding: 4px;
-    }
-    .btn-wep {
-      min-height: 34px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: none;
-      background: transparent;
-      color: #cbd5e1;
-      font-size: 0.7rem;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-    }
-    .btn-wep.active {
-      background: var(--red);
-      color: #fff;
-      box-shadow: 0 0 12px var(--red-glow);
-    }
-
-    .hud-bottom-right {
-      position: absolute;
-      right: 18px;
-      bottom: 14px;
-      display: flex;
-      align-items: flex-end;
-      gap: 12px;
-    }
-    .action-orb-col { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
-    .ammo-card {
-      background: rgba(8,10,14,0.76);
-      border-bottom: 3px solid #fff;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-weight: 900;
-      font-size: 1rem;
-    }
-    .ammo-card small { font-size: 0.72rem; color: var(--muted); }
-    .btn-orb {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,0.5);
-      background: rgba(12, 14, 20, 0.72);
-      color: #fff;
-      font-size: 0.65rem;
-      font-weight: 900;
-      cursor: pointer;
+    .btn-orb.active {
+      border-color: #ff2b34;
+      background: rgba(227, 27, 35, 0.55);
+      box-shadow: 0 0 16px rgba(227, 27, 35, 0.75);
     }
     .btn-fire {
       width: 108px;
@@ -1057,7 +1038,7 @@
 
     .toast-banner {
       position: absolute;
-      top: 88px;
+      top: 66px;
       left: 50%;
       transform: translateX(-50%);
       background: rgba(12, 14, 20, 0.92);
@@ -1100,251 +1081,795 @@
     .modal-card { width: 100%; max-width: 400px; background: var(--surface); border: 1px solid var(--border-red); border-radius: 14px; padding: 20px; }
     .rotate-icon { font-size: 3.5rem; color: var(--red-bright); }
     .steps-list { text-align: left; line-height: 1.8; }
+
+    /* =====================================================================
+       LANDSCAPE SPLASH & HOME REDESIGN
+       ===================================================================== */
+    #screen-splash.active {
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+      background: var(--bg-splash);
+    }
+    .splash-hud-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background-image: var(--bg-splash-grid);
+      background-size: 38px 38px;
+    }
+    .splash-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      z-index: 2;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #94a3b8;
+    }
+    .splash-status-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #e2e8f0;
+    }
+    .splash-offline-tag {
+      color: #ff4d55;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border: 1px solid rgba(255, 43, 52, 0.45);
+      border-radius: 4px;
+      background: rgba(227, 27, 35, 0.12);
+    }
+    .splash-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      z-index: 2;
+      padding: 0 2vw;
+    }
+    .splash-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 56%;
+    }
+    .splash-logo-main {
+      margin: 0;
+      font-size: clamp(3.1rem, 9.2vw, 5.4rem);
+      font-weight: 900;
+      font-style: italic;
+      line-height: 0.86;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #f8fafc;
+      transform: skewX(-6deg);
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.9), 0 0 18px rgba(255, 255, 255, 0.15);
+    }
+    .splash-logo-arena {
+      margin: -4px 0 8px 6px;
+      font-size: clamp(2.8rem, 8.6vw, 4.9rem);
+      font-weight: 900;
+      font-style: italic;
+      line-height: 0.88;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #e31b23;
+      transform: skewX(-6deg);
+      text-shadow: 0 0 28px rgba(227, 27, 35, 0.7), 0 6px 24px rgba(0, 0, 0, 0.95);
+    }
+    .splash-tagline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(0.68rem, 1.6vw, 0.86rem);
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: #e2e8f0;
+      margin: 6px 0 16px;
+    }
+    .splash-tagline::before, .splash-tagline::after {
+      content: "";
+      width: 24px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #e31b23);
+    }
+    .splash-tagline::after { background: linear-gradient(90deg, #e31b23, transparent); }
+    .splash-tagline span { color: #ff3b43; }
+    .btn-splash-neon {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-width: clamp(230px, 34vw, 320px);
+      height: clamp(50px, 11vh, 62px);
+      padding: 0 26px;
+      border: 2px solid #ff3b43;
+      clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+      background: linear-gradient(90deg, #991016 0%, #e31b23 48%, #9e1117 100%);
+      color: #fff;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      box-shadow: 0 0 26px rgba(227, 27, 35, 0.65), inset 0 0 16px rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+    }
+    .btn-splash-neon:active { transform: scale(0.96); }
+    .splash-hint {
+      margin-top: 8px;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+    .splash-right-art {
+      position: relative;
+      flex: 1;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .splash-reticle-bg {
+      width: clamp(170px, 30vw, 280px);
+      height: clamp(170px, 30vw, 280px);
+      border-radius: 50%;
+      border: 1.5px solid rgba(227, 27, 35, 0.35);
+      box-shadow: inset 0 0 50px rgba(227, 27, 35, 0.25), 0 0 40px rgba(227, 27, 35, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .splash-reticle-bg::before, .splash-reticle-bg::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 43, 52, 0.35);
+    }
+    .splash-reticle-bg::before { width: 120%; height: 1px; }
+    .splash-reticle-bg::after { height: 120%; width: 1px; }
+    .splash-reticle-core {
+      width: 68%;
+      height: 68%;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 255, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(227,27,35,0.28) 0%, transparent 72%);
+      color: #fff;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      text-shadow: 0 0 12px #ff2b34;
+    }
+    .splash-bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      z-index: 2;
+    }
+    .splash-badges {
+      display: flex;
+      gap: 6px;
+      border: 1px solid rgba(227, 27, 35, 0.35);
+      background: rgba(8, 10, 14, 0.75);
+      padding: 5px 8px;
+      border-radius: 6px;
+    }
+    .splash-badge-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 52px;
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #cbd5e1;
+      text-align: center;
+    }
+    .splash-badge-item span:first-child { font-size: 0.9rem; color: #f8fafc; }
+    .splash-copyright {
+      text-align: right;
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    #screen-home.active {
+      padding: 10px 14px;
+      gap: 8px;
+      overflow: hidden;
+      background: var(--bg-home);
+    }
+    .home-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 40px;
+    }
+    .home-brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+    .home-brand-mini span { color: #f59e0b; font-size: 0.88rem; letter-spacing: 0.14em; }
+    .home-top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .home-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 126px 1fr minmax(270px, 44%);
+      gap: 12px;
+      align-items: stretch;
+    }
+    .home-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      justify-content: flex-start;
+      padding-top: 4px;
+    }
+    .home-nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 3px solid transparent;
+      background: rgba(14, 17, 25, 0.72);
+      color: #94a3b8;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-align: left;
+      cursor: pointer;
+    }
+    .home-nav-btn.active {
+      border-left-color: #f59e0b;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(14, 17, 25, 0.72));
+      color: #fff;
+    }
+    .home-nav-btn span:first-child { font-size: 0.95rem; }
+    .home-center-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: var(--bg-home-stage);
+      overflow: hidden;
+    }
+    .home-stage-ring {
+      width: clamp(110px, 22vh, 170px);
+      height: clamp(110px, 22vh, 170px);
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 0 36px rgba(227, 27, 35, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+    }
+    .home-stage-ring strong {
+      font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+      font-weight: 900;
+      font-style: italic;
+      color: #fff;
+    }
+    .home-stage-ring small {
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      color: #ff4d55;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .home-stage-footer {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #94a3b8;
+    }
+    .home-profile-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-home-profile);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 14px;
+      overflow-y: auto;
+    }
+    .home-panel-head {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #94a3b8;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 4px;
+    }
+    .home-profile-panel .input {
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      min-height: 36px;
+    }
+    .home-profile-panel .color-row { gap: 6px; }
+    .home-profile-panel .color-swatch { height: 26px; border-radius: 999px; }
+    .home-actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .home-actions-col .btn-tac {
+      min-height: 44px;
+      padding: 0 14px;
+      font-size: 0.86rem;
+    }
+    .home-actions-col .tac-icon-box {
+      width: 26px;
+      height: 26px;
+      font-size: 0.9rem;
+    }
+    .home-panel-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #86efac;
+    }
   </style>
 </head>
 <body>
   <div id="app" class="app-shell">
     <!-- SPLASH -->
     <section id="screen-splash" class="screen active" aria-label="Splash">
-      <div class="brand-hero" style="margin: auto 0;">
-        <h1 class="shot-title">SH<span class="shot-crosshair">⌖</span>T</h1>
-        <div class="arena-sub">ARENA</div>
-        <p class="subtitle">MOBILE AR • NO INTERNET • P2P QR</p>
-        <div style="width:100%; max-width:290px; margin-top:26px;">
-          <button id="btn-splash-start" class="btn-tac btn-tac-red" style="width:100%;" type="button">
-            <span>TAP TO START</span>
-            <span class="tac-icon-box">▶</span>
-          </button>
+      <div class="splash-hud-frame">
+        <div class="splash-top-bar">
+          <div>⌖ v3.5 &nbsp;|&nbsp; BUILD P2P</div>
+          <div class="splash-status-right">
+            <span class="splash-offline-tag">● OFFLINE</span>
+            <span>AR READY</span>
+          </div>
+        </div>
+
+        <div class="splash-body">
+          <div class="splash-left">
+            <h1 class="splash-logo-main">SHOT</h1>
+            <div class="splash-logo-arena">ARENA</div>
+            <div class="splash-tagline">MOBILE AR P2P <span>NO INTERNET</span></div>
+            <button id="btn-splash-start" class="btn-splash-neon" type="button">
+              <span>▶ TAP TO START</span>
+              <span>»</span>
+            </button>
+            <div class="splash-hint">Press or tap to enter the arena</div>
+          </div>
+
+          <div class="splash-right-art" aria-hidden="true">
+            <div class="splash-reticle-bg">
+              <div class="splash-reticle-core">
+                <span style="font-size:1.8rem;">⌖</span>
+                <span>READY</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="splash-bottom-bar">
+          <div class="splash-badges">
+            <div class="splash-badge-item"><span>📶</span><span>P2P</span></div>
+            <div class="splash-badge-item"><span>🎮</span><span>AR READY</span></div>
+            <div class="splash-badge-item"><span>🌐</span><span>NO NET</span></div>
+          </div>
+          <div class="splash-copyright">
+            © SHOT ARENA STUDIO<br/>LOCAL MULTIPLAYER • 1–5 PLAYERS
+          </div>
         </div>
       </div>
     </section>
 
     <!-- HOME -->
     <section id="screen-home" class="screen" aria-label="Home">
-      <div class="top-bar">
-        <button id="btn-home-settings" class="btn btn-icon" type="button">⚙</button>
-        <div class="chip-user">👤 <span id="chip-player-name">Player_01</span></div>
+      <div class="home-topbar">
+        <div class="home-brand-mini">SH⌖T <span>ARENA</span></div>
+        <div class="home-top-right">
+          <div class="chip-user">👤 <span id="chip-player-name">Player_01</span></div>
+          <button id="btn-home-settings" class="btn btn-icon" style="width:36px;min-height:36px;" type="button">⚙</button>
+        </div>
       </div>
 
-      <div class="brand-hero">
-        <h1 class="shot-title">SH<span class="shot-crosshair">⌖</span>T</h1>
-        <div class="arena-sub">ARENA</div>
-        <p class="subtitle">Play in Real Life • 1–5 Players</p>
-      </div>
+      <div class="home-grid">
+        <nav class="home-sidebar" aria-label="Main Menu">
+          <button class="home-nav-btn active" type="button"><span>🏠</span><span>HOME</span></button>
+          <button id="btn-ranked-info" class="home-nav-btn" type="button"><span>🏆</span><span>RANKED</span></button>
+          <button id="btn-how-to-play" class="home-nav-btn" type="button"><span>📊</span><span>HOW TO</span></button>
+          <button id="btn-about-info" class="home-nav-btn" type="button"><span>ⓘ</span><span>ABOUT</span></button>
+        </nav>
 
-      <div class="card">
-        <label class="field-label" for="input-name">Player Name / الاسم</label>
-        <input id="input-name" class="input" type="text" maxlength="12" placeholder="Your Name" autocomplete="off" />
-        <label class="field-label">Avatar Color</label>
-        <div id="color-picker" class="color-row"></div>
-      </div>
+        <div class="home-center-stage">
+          <div class="home-stage-ring">
+            <strong>SH⌖T</strong>
+            <small>PLAY IN REAL LIFE</small>
+          </div>
+          <div class="home-stage-footer">
+            <span>● P2P QR LINK</span>
+            <span>1–5 PLAYERS</span>
+          </div>
+        </div>
 
-      <button id="btn-go-solo" class="btn-tac btn-tac-green" type="button">
-        <span>SOLO PRACTICE (NO RTC)</span>
-        <span class="tac-icon-box">⌖</span>
-      </button>
-      <button id="btn-go-create" class="btn-tac btn-tac-red" type="button">
-        <span>CREATE ROOM</span>
-        <span class="tac-icon-box">+</span>
-      </button>
-      <button id="btn-go-join" class="btn-tac btn-tac-dark" type="button">
-        <span>JOIN ROOM</span>
-        <span class="tac-icon-box">→</span>
-      </button>
+        <div class="home-profile-panel">
+          <div class="home-panel-head">PLAYER PROFILE</div>
 
-      <div class="home-footer-grid">
-        <button id="btn-ranked-info" class="tile-btn" type="button"><span>🏆</span><span>RANKED</span></button>
-        <button id="btn-how-to-play" class="tile-btn" type="button"><span>📊</span><span>HOW TO PLAY</span></button>
-        <button id="btn-about-info" class="tile-btn" type="button"><span>ⓘ</span><span>ABOUT</span></button>
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <label class="field-label" for="input-name">Player Name / الاسم</label>
+            <input id="input-name" class="input" type="text" maxlength="12" placeholder="Your Name" autocomplete="off" />
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <label class="field-label">Avatar Color</label>
+            <div id="color-picker" class="color-row"></div>
+          </div>
+
+          <div class="home-actions-col">
+            <button id="btn-go-solo" class="btn-tac btn-tac-green" type="button">
+              <span>SOLO PRACTICE (NO RTC)</span>
+              <span class="tac-icon-box">⌖</span>
+            </button>
+            <button id="btn-go-create" class="btn-tac btn-tac-red" type="button">
+              <span>CREATE ROOM</span>
+              <span class="tac-icon-box">+</span>
+            </button>
+            <button id="btn-go-join" class="btn-tac btn-tac-dark" type="button">
+              <span>JOIN ROOM</span>
+              <span class="tac-icon-box">→</span>
+            </button>
+          </div>
+
+          <div class="home-panel-meta">
+            <span>● READY OFFLINE</span>
+            <span style="color:#94a3b8;">v3.5</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- CREATE ROOM -->
+    <!-- CREATE ROOM (Landscape Tactical Redesign) -->
     <section id="screen-create" class="screen" aria-label="Create Room">
-      <div class="top-bar">
-        <button class="btn btn-icon" data-back="screen-home" type="button">←</button>
-        <h2>CREATE ROOM</h2>
-        <span class="badge-room"><span class="dot-live"></span>HOST</span>
+      <div class="tac-screen-topbar">
+        <button class="tac-back-btn" data-back="screen-home" type="button">‹ BACK</button>
+        <div class="home-brand-mini">CREATE <span>ROOM</span></div>
+        <span class="badge-room"><span class="dot-live"></span>HOST • PRIVATE</span>
       </div>
 
-      <div class="card card-red">
-        <span class="field-label">Room Code</span>
-        <div id="create-room-code" class="room-code-big">SHOT<span class="dash">-</span>4821</div>
+      <div class="tac-grid-2">
+        <div class="tac-panel">
+          <div class="tac-panel-title">
+            <span>ROOM IDENTITY</span>
+            <small>READY</small>
+          </div>
+
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center;">
+            <span class="field-label">Room Code</span>
+            <div id="create-room-code" class="room-code-big">SHOT<span class="dash">-</span>4821</div>
+            <p style="margin:0; font-size:0.72rem; color:var(--muted); max-width:220px;">
+              Configure match settings on the right, then open the room to generate the QR code.
+            </p>
+          </div>
+
+          <button id="btn-create-enter-lobby" class="btn-tac btn-tac-red" style="width:100%;" type="button">
+            <span>OPEN ROOM &amp; QR</span>
+            <span>»</span>
+          </button>
+        </div>
+
+        <div class="tac-panel">
+          <div class="tac-panel-title">
+            <span>MATCH SETTINGS</span>
+            <small>OFFLINE P2P</small>
+          </div>
+
+          <div class="create-settings-grid">
+            <div class="create-setting-box">
+              <label class="field-label">Max Players</label>
+              <div id="create-player-count" class="count-grid">
+                <button class="count-btn" data-val="2" type="button">2</button>
+                <button class="count-btn" data-val="3" type="button">3</button>
+                <button class="count-btn active" data-val="4" type="button">4</button>
+                <button class="count-btn" data-val="5" type="button">5</button>
+              </div>
+            </div>
+
+            <div class="create-setting-box">
+              <label class="field-label">Game Mode</label>
+              <div id="create-mode" class="pill-group">
+                <button class="pill active" data-val="ffa" type="button">Free For All</button>
+                <button class="pill" data-val="teams" type="button">Teams</button>
+              </div>
+            </div>
+
+            <div class="create-setting-box">
+              <label class="field-label">Round Time</label>
+              <div id="create-time" class="pill-group">
+                <button class="pill active" data-val="180" type="button">03:00</button>
+                <button class="pill" data-val="300" type="button">05:00</button>
+                <button class="pill" data-val="600" type="button">10:00</button>
+              </div>
+            </div>
+
+            <div class="create-setting-box">
+              <label class="field-label">HP</label>
+              <div id="create-hp" class="pill-group">
+                <button class="pill active" data-val="100" type="button">100</button>
+                <button class="pill" data-val="150" type="button">150</button>
+                <button class="pill" data-val="200" type="button">200</button>
+              </div>
+            </div>
+
+            <div class="create-setting-box" style="grid-column: 1 / -1;">
+              <label class="field-label">Map</label>
+              <div id="create-map" class="pill-group">
+                <button class="pill active" data-val="Dust Yard" type="button">Dust Yard</button>
+                <button class="pill" data-val="Park" type="button">Park</button>
+                <button class="pill" data-val="Indoor" type="button">Indoor</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <div class="card">
-        <label class="field-label">Max Players</label>
-        <div id="create-player-count" class="count-grid">
-          <button class="count-btn" data-val="2" type="button">2</button>
-          <button class="count-btn" data-val="3" type="button">3</button>
-          <button class="count-btn active" data-val="4" type="button">4</button>
-          <button class="count-btn" data-val="5" type="button">5</button>
-        </div>
-
-        <label class="field-label">Game Mode</label>
-        <div id="create-mode" class="pill-group">
-          <button class="pill active" data-val="ffa" type="button">Free For All</button>
-          <button class="pill" data-val="teams" type="button">Team Deathmatch</button>
-        </div>
-
-        <label class="field-label">Round Time</label>
-        <div id="create-time" class="pill-group">
-          <button class="pill active" data-val="180" type="button">03:00</button>
-          <button class="pill" data-val="300" type="button">05:00</button>
-          <button class="pill" data-val="600" type="button">10:00</button>
-        </div>
-
-        <label class="field-label">HP</label>
-        <div id="create-hp" class="pill-group">
-          <button class="pill active" data-val="100" type="button">100</button>
-          <button class="pill" data-val="150" type="button">150</button>
-          <button class="pill" data-val="200" type="button">200</button>
-        </div>
-
-        <label class="field-label">Map</label>
-        <div id="create-map" class="pill-group">
-          <button class="pill active" data-val="Dust Yard" type="button">Dust Yard</button>
-          <button class="pill" data-val="Park" type="button">Park</button>
-          <button class="pill" data-val="Indoor" type="button">Indoor</button>
-        </div>
-      </div>
-
-      <button id="btn-create-enter-lobby" class="btn-tac btn-tac-red" type="button">
-        <span>OPEN ROOM &amp; QR</span>
-        <span>→</span>
-      </button>
     </section>
 
-    <!-- JOIN ROOM (QR ONLY) -->
+    <!-- JOIN ROOM (Enhanced Landscape Tactical Redesign, QR ONLY) -->
     <section id="screen-join" class="screen" aria-label="Join Room">
-      <div class="top-bar">
-        <button class="btn btn-icon" data-back="screen-home" type="button">←</button>
-        <h2>JOIN ROOM</h2>
-        <span style="width:44px;"></span>
+      <div class="tac-screen-topbar">
+        <button class="tac-back-btn" data-back="screen-home" type="button">‹ BACK</button>
+        <div class="home-brand-mini">JOIN <span>ROOM</span></div>
+        <span class="badge-room"><span class="dot-live"></span>P2P QR LINK</span>
       </div>
 
-      <div id="join-step-1" class="card card-red qr-wrap">
-        <span class="field-label">Step 1 • Scan Host QR</span>
-        <p style="margin:0; font-size:0.86rem; color:var(--muted); text-align:center;">
-          Connect to Host Hotspot <code>SHOT-GAME</code>, then scan the QR code on the Host's screen.
-        </p>
-        <button id="btn-join-scan-host" class="btn-tac btn-tac-red" style="width:100%;" type="button">
-          <span>SCAN HOST QR</span>
-          <span>⌖</span>
-        </button>
-        <div id="join-scanner-wrap" class="scanner-wrap hidden" style="width:100%;">
-          <video id="joinScanVideo" class="scanner-video" playsinline autoplay muted></video>
-          <button id="btn-join-stop-scan" class="btn btn-sm" type="button">Close Camera</button>
-        </div>
-        <p id="join-status" class="status-line"></p>
-      </div>
+      <div class="tac-grid-2">
+        <div class="tac-panel">
+          <div class="tac-panel-title">
+            <span>CONNECTION PROTOCOL</span>
+            <small>2 STEPS</small>
+          </div>
 
-      <div id="join-step-2" class="card card-red qr-wrap hidden">
-        <span class="field-label">Step 2 • Show Your QR to Host</span>
-        <p style="margin:0; font-size:0.85rem; color:#86efac; text-align:center;">
-          Ask the Host to tap <strong>SCAN FRIEND QR</strong> and scan this code.
-        </p>
-        <div class="qr-box">
-          <canvas id="client-qr-canvas" width="240" height="240"></canvas>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            <div class="join-step-card">
+              <span class="join-step-num">1</span>
+              <span>Connect your phone to Host Hotspot <strong style="color:#ff4d55;">SHOT-GAME</strong>.</span>
+            </div>
+            <div class="join-step-card">
+              <span class="join-step-num">2</span>
+              <span>Scan the Host QR code, then show your reply QR back to Host.</span>
+            </div>
+          </div>
+
+          <div id="join-status" class="join-status-pill">Ready to scan Host QR</div>
+
+          <button id="btn-join-scan-host" class="btn-tac btn-tac-red" style="width:100%;" type="button">
+            <span>SCAN HOST QR</span>
+            <span>⌖</span>
+          </button>
         </div>
-        <p id="join-wait-status" class="status-line">Waiting for Host to scan your QR...</p>
+
+        <div class="tac-panel">
+          <div id="join-step-1" style="display:flex; flex-direction:column; flex:1; gap:8px;">
+            <div class="tac-panel-title">
+              <span>OPTICAL QR SCANNER</span>
+              <small>● STANDBY</small>
+            </div>
+
+            <div class="scanner-frame-box">
+              <div class="qr-square-frame" style="width:196px;height:196px;">
+                <span class="join-corner-bracket tl"></span>
+                <span class="join-corner-bracket tr"></span>
+                <span class="join-corner-bracket bl"></span>
+                <span class="join-corner-bracket br"></span>
+                <div class="scanner-laser"></div>
+                <span style="font-size:0.72rem; font-weight:800; letter-spacing:0.12em; color:#e2e8f0; text-align:center; padding:0 10px;">
+                  POINT CAMERA AT HOST QR CODE
+                </span>
+              </div>
+              <div id="join-scanner-wrap" class="scanner-wrap hidden" style="position:absolute; inset:0; background:rgba(6,8,12,0.96); justify-content:center; z-index:3;">
+                <video id="joinScanVideo" class="scanner-video" playsinline autoplay muted></video>
+                <button id="btn-join-stop-scan" class="btn btn-sm btn-secondary" type="button">Close Camera</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="join-step-2" class="qr-wrap hidden" style="flex:1; justify-content:center;">
+            <div class="tac-panel-title" style="width:100%;">
+              <span>REPLY QR CODE</span>
+              <small style="color:#4ade80;">● READY</small>
+            </div>
+            <p style="margin:0; font-size:0.74rem; color:#86efac; text-align:center;">
+              Ask the Host to tap <strong>SCAN FRIEND QR</strong> and scan this code.
+            </p>
+            <div class="qr-square-frame">
+              <span class="join-corner-bracket tl"></span>
+              <span class="join-corner-bracket tr"></span>
+              <span class="join-corner-bracket bl"></span>
+              <span class="join-corner-bracket br"></span>
+              <div class="qr-box">
+                <canvas id="client-qr-canvas" width="220" height="220"></canvas>
+              </div>
+            </div>
+            <p id="join-wait-status" class="join-status-pill" style="width:100%;">Waiting for Host to scan your QR...</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- LOBBY -->
+    <!-- LOBBY / OPEN ROOM (Landscape Tactical Redesign) -->
     <section id="screen-lobby" class="screen" aria-label="Lobby">
-      <div class="top-bar">
-        <button id="btn-leave-room" class="btn btn-icon" type="button">←</button>
-        <h2>LOBBY</h2>
+      <div class="tac-screen-topbar">
+        <button id="btn-leave-room" class="tac-back-btn" type="button">‹ LEAVE</button>
+        <div class="home-brand-mini">OPEN <span>ROOM</span></div>
         <span class="badge-room"><span class="dot-live"></span><span id="lobby-room-code">SHOT-4821</span></span>
       </div>
 
-      <div id="host-qr-panel" class="card card-red hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="field-label">1. Invite Player (QR)</span>
-          <button id="btn-new-invite-qr" class="btn btn-xs btn-secondary" type="button">↻ New Offer</button>
-        </div>
-        <div class="qr-wrap">
-          <div class="qr-box">
-            <canvas id="host-qr-canvas" width="220" height="220"></canvas>
+      <div class="lobby-grid-2">
+        <!-- Left: Square QR & Scanner Panel (Host) / Room Status (Client) -->
+        <div id="host-qr-panel" class="tac-panel hidden">
+          <div class="tac-panel-title">
+            <span>INVITE QR</span>
+            <button id="btn-new-invite-qr" class="btn btn-xs btn-secondary" type="button">↻ New Offer</button>
           </div>
-          <p id="host-rtc-status" class="status-line">Generating QR...</p>
-        </div>
-        <button id="btn-host-scan-friend" class="btn btn-primary" type="button">📷 SCAN FRIEND QR (2)</button>
-        <div id="host-scanner-wrap" class="scanner-wrap hidden">
-          <video id="hostScanVideo" class="scanner-video" playsinline autoplay muted></video>
-          <button id="btn-host-stop-scan" class="btn btn-sm" type="button">Close Camera</button>
-        </div>
-      </div>
 
-      <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800; color:var(--muted);">
-        <span>CONNECTED PLAYERS</span>
-        <span id="lobby-player-count">1 / 4</span>
-      </div>
+          <div class="qr-wrap" style="flex:1; justify-content:center;">
+            <div class="qr-square-frame">
+              <span class="join-corner-bracket tl"></span>
+              <span class="join-corner-bracket tr"></span>
+              <span class="join-corner-bracket bl"></span>
+              <span class="join-corner-bracket br"></span>
+              <div class="qr-box">
+                <canvas id="host-qr-canvas" width="220" height="220"></canvas>
+              </div>
+              <div id="host-scanner-wrap" class="scanner-wrap hidden" style="position:absolute; inset:0; background:rgba(6,8,12,0.96); border-radius:10px; justify-content:center; z-index:3;">
+                <video id="hostScanVideo" class="scanner-video" playsinline autoplay muted></video>
+                <button id="btn-host-stop-scan" class="btn btn-xs btn-secondary" type="button">Close</button>
+              </div>
+            </div>
+            <p id="host-rtc-status" class="status-line">Generating QR...</p>
+          </div>
 
-      <ul id="lobby-slots" class="slots-list"></ul>
-
-      <div class="card">
-        <label class="field-label">Weapon Loadout</label>
-        <div id="weapon-cards" class="weapon-grid">
-          <button class="weapon-card active" data-weapon="pistol" type="button">
-            <strong>Deagle</strong><span>25 dmg • 12</span>
-          </button>
-          <button class="weapon-card" data-weapon="rifle" type="button">
-            <strong>MP5</strong><span>15 dmg • 30</span>
-          </button>
-          <button class="weapon-card" data-weapon="sniper" type="button">
-            <strong>Sniper</strong><span>80 dmg • 5</span>
-          </button>
+          <button id="btn-host-scan-friend" class="btn btn-primary btn-sm" type="button">📷 SCAN FRIEND QR (2)</button>
         </div>
 
-        <div id="team-selector-wrap" class="hidden">
-          <label class="field-label">Team</label>
-          <div class="pill-group">
-            <button id="btn-team-red" class="pill team-red active" data-team="red" type="button">RED</button>
-            <button id="btn-team-blue" class="pill team-blue" data-team="blue" type="button">BLUE</button>
+        <!-- Right: Players + Loadout + Ready/Start -->
+        <div class="tac-panel" style="grid-column: span 1;">
+          <div class="tac-panel-title">
+            <span>CONNECTED PLAYERS</span>
+            <small id="lobby-player-count">1 / 4</small>
+          </div>
+
+          <ul id="lobby-slots" class="slots-list"></ul>
+
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <label class="field-label">Weapon Loadout</label>
+            <div id="weapon-cards" class="weapon-grid">
+              <button class="weapon-card active" data-weapon="pistol" type="button">
+                <strong>Deagle</strong><span>25 dmg • 12</span>
+              </button>
+              <button class="weapon-card" data-weapon="rifle" type="button">
+                <strong>MP5</strong><span>15 dmg • 30</span>
+              </button>
+              <button class="weapon-card" data-weapon="sniper" type="button">
+                <strong>Sniper</strong><span>80 dmg • 5</span>
+              </button>
+            </div>
+
+            <div id="team-selector-wrap" class="hidden">
+              <div class="pill-group">
+                <button id="btn-team-red" class="pill team-red active" data-team="red" type="button">RED</button>
+                <button id="btn-team-blue" class="pill team-blue" data-team="blue" type="button">BLUE</button>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:var(--muted);">
+              <span id="lobby-map-meta">MAP: DUST YARD</span>
+              <span id="lobby-mode-meta">MODE: FFA</span>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div class="quick-chat-row">
+                <button class="btn btn-xs quick-chat" data-msg="Ready!" type="button">Ready!</button>
+                <button class="btn btn-xs quick-chat" data-msg="Wait" type="button">Wait</button>
+                <button class="btn btn-xs quick-chat" data-msg="Go!" type="button">Go!</button>
+              </div>
+              <div id="lobby-chat-feed" class="chat-feed"></div>
+            </div>
+          </div>
+
+          <div class="lobby-actions-row">
+            <button id="btn-toggle-ready" class="btn btn-secondary" type="button">READY</button>
+            <button id="btn-start-match" class="btn-tac btn-tac-red hidden" type="button" disabled>
+              <span>START MATCH</span>
+              <span>▷</span>
+            </button>
           </div>
         </div>
-
-        <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:var(--muted); margin-top:4px;">
-          <span id="lobby-map-meta">MAP: DUST YARD</span>
-          <span id="lobby-mode-meta">MODE: FFA</span>
-        </div>
-
-        <div class="quick-chat-row">
-          <button class="btn btn-xs quick-chat" data-msg="Ready!" type="button">Ready!</button>
-          <button class="btn btn-xs quick-chat" data-msg="Wait" type="button">Wait</button>
-          <button class="btn btn-xs quick-chat" data-msg="Go!" type="button">Go!</button>
-        </div>
-        <div id="lobby-chat-feed" class="chat-feed"></div>
       </div>
-
-      <button id="btn-toggle-ready" class="btn btn-secondary" type="button">READY</button>
-      <button id="btn-start-match" class="btn-tac btn-tac-red hidden" type="button" disabled>
-        <span>START MATCH</span>
-        <span>▷</span>
-      </button>
     </section>
 
     <!-- GAMEPLAY -->
     <section id="screen-game" class="screen screen--landscape" aria-label="Gameplay">
       <canvas id="gameCanvas"></canvas>
-      <div id="scope-vignette" class="scope-vignette" aria-hidden="true"></div>
+      <div id="scope-vignette" class="scope-vignette" aria-hidden="true">
+        <div class="scope-zoom-controls">
+          <button id="btn-zoom-in" class="scope-zoom-btn" type="button" aria-label="Zoom in">+</button>
+          <input id="scope-zoom-range" class="scope-zoom-range" type="range" min="1.5" max="4.5" step="0.1" value="2.0" aria-label="Zoom level" />
+          <span id="scope-zoom-val" class="scope-zoom-val">2.0x</span>
+          <button id="btn-zoom-out" class="scope-zoom-btn" type="button" aria-label="Zoom out">−</button>
+        </div>
+        <div id="scope-ring" class="scope-ring">
+          <div class="scope-red-dot"></div>
+          <div id="scope-hud-info" class="scope-hud-info">
+            <span class="target-name">NO TARGET</span>
+            <span class="dist">--m</span>
+            <span class="dir">--</span>
+          </div>
+        </div>
+      </div>
 
       <div class="hud-layer">
         <div class="hud-top-left">
-          <div id="hud-avatar" class="hud-avatar">Y</div>
-          <div>
-            <div id="hud-name" class="hud-name">You</div>
-            <div class="hp-bar-track"><div id="hud-hp-fill" class="hp-bar-fill"></div></div>
-            <div id="hud-hp-text" class="hud-hp-text">100/100</div>
+          <div class="hud-profile-card">
+            <div id="hud-avatar" class="hud-avatar">Y</div>
+            <div>
+              <div id="hud-name" class="hud-name">You</div>
+              <div class="hp-bar-track"><div id="hud-hp-fill" class="hp-bar-fill"></div></div>
+              <div id="hud-hp-text" class="hud-hp-text">100/100</div>
+            </div>
           </div>
+          <div id="hud-voice-roster" class="voice-roster hidden" aria-label="Voice chat players"></div>
         </div>
 
         <div class="hud-top-center">
           <div id="hud-zone-tag" class="ar-live-tag">AR LIVE • DUST YARD</div>
           <div id="hud-compass" class="compass-bar">N • 000°</div>
-          <div id="hud-nearest" class="nearest-bar">RADAR: 50m • Searching GPS...</div>
+          <div id="hud-nearest" class="nearest-info">NO NEARBY (≤50m)</div>
         </div>
 
         <div class="hud-top-right">
@@ -1357,6 +1882,7 @@
 
         <div class="hud-right-tools">
           <button id="btn-ptt" class="btn-hud-round" type="button" title="Push To Talk">🎙</button>
+          <button id="btn-zero-north" class="btn-hud-round" type="button" title="Calibrate North" style="font-size:0.65rem;font-weight:900;">ZERO<br/>N</button>
           <button id="btn-settings" class="btn-hud-round" type="button" title="Settings">⚙</button>
           <button id="btn-exit-match" class="btn-hud-round" type="button" title="Exit">✕</button>
         </div>
@@ -1365,7 +1891,6 @@
           <div class="move-toggles">
             <button id="btn-move-mode" class="btn-hud-pill" type="button">RUN</button>
             <button id="btn-crouch" class="btn-hud-pill" type="button">CROUCH</button>
-            <button id="btn-test-hit" class="btn-hud-pill test-hit hidden" type="button">TEST HIT</button>
           </div>
         </div>
 
@@ -1413,10 +1938,10 @@
       <div class="modal-card">
         <h3>HOW TO PLAY • كيف تلعب</h3>
         <ol class="steps-list">
-          <li><strong>SOLO:</strong> Play alone without WebRTC to test weapons, sound, mic &amp; radar.</li>
+          <li><strong>SOLO:</strong> Play alone without WebRTC to test weapons, sound, mic &amp; hit FX.</li>
           <li><strong>MULTIPLAYER:</strong> Host opens room and shows QR code.</li>
           <li>Players scan Host QR, then Host taps <strong>SCAN FRIEND QR</strong>.</li>
-          <li>Radar shows nearby players within <strong>50m</strong> with distance &amp; direction.</li>
+          <li>Rotate phone horizontal, aim camera, switch weapons, hold 🎙 to talk, and shoot!</li>
         </ol>
         <button id="btn-close-how" class="btn btn-danger" style="width:100%;" type="button">GOT IT</button>
       </div>
@@ -1829,8 +2354,11 @@
     (() => {
       'use strict';
 
-      const RADAR_MAX_METERS = 50; // فقط اللاعبون ضمن 50 متر يظهرون على الخريطة
       const AVATAR_COLORS = ['#e31b23', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#f97316'];
+      const RADAR_MAX_METERS = 50;
+      const MIN_ZOOM = 1.5;
+      const MAX_ZOOM = 4.5;
+      const ZOOM_STEP = 0.5;
       const WEAPONS = {
         pistol: { name: 'DEAGLE', dmg: 25, ammo: 12, cooldown: 480, auto: false, reloadMs: 1400 },
         rifle:  { name: 'MP5',    dmg: 15, ammo: 30, cooldown: 125, auto: true,  reloadMs: 1800 },
@@ -1859,16 +2387,19 @@
         myReady: false,
         ammoByWeapon: { pistol: 12, rifle: 30, sniper: 5 },
         adsActive: false,
+        zoomLevel: 2.0,
         reloading: false,
         reloadTimer: null,
         autoFireToggle: false,
         moveMode: 'RUN',
         crouching: false,
+        rawHeading: 0,
+        headingOffset: 0,
         heading: 0,
         pitch: 0,
         lat: null,
-        lon: null,
-        geoWatchId: null,
+        lng: null,
+        gpsWatchId: null,
         lastShotAt: 0,
         lastPosSentAt: 0,
         firingHeld: false,
@@ -1884,9 +2415,13 @@
         currentOfferId: null,
         localAudioStream: null,
         micLive: false,
+        speakingPlayers: new Set(),
         cameraStream: null,
         stopJoinScanner: null,
         stopHostScanner: null,
+        permissions: { camera: 'unknown', mic: 'unknown', gps: 'unknown' },
+        permissionPromptActive: false,
+        permissionGuardUntil: 0,
         audioCtx: null,
         renderRaf: null,
         autoFireTimer: null
@@ -1902,73 +2437,25 @@
         state.ammoByWeapon[state.myWeapon] = Math.max(0, Math.min(WEAPONS[state.myWeapon].ammo, val));
       }
 
-      // حساب المسافة بالمتر بين نقطتين GPS (Haversine)
-      function calcDistanceMeters(lat1, lon1, lat2, lon2) {
-        const R = 6371000;
-        const toRad = (d) => (d * Math.PI) / 180;
-        const dLat = toRad(lat2 - lat1);
-        const dLon = toRad(lon2 - lon1);
-        const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      }
-
-      // حساب الاتجاه بالدرجات (0-360) من موقعي إلى موقع اللاعب الآخر
-      function calcBearing(lat1, lon1, lat2, lon2) {
-        const toRad = (d) => (d * Math.PI) / 180;
-        const toDeg = (r) => (r * 180) / Math.PI;
-        const dLon = toRad(lon2 - lon1);
-        const y = Math.sin(dLon) * Math.cos(toRad(lat2));
-        const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(dLon);
-        return (toDeg(Math.atan2(y, x)) + 360) % 360;
-      }
-
-      function directionName(deg) {
-        const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-        return dirs[Math.round(deg / 45) % 8];
-      }
-
-      function startGPS() {
-        if (!navigator.geolocation || state.geoWatchId != null) return;
-        state.geoWatchId = navigator.geolocation.watchPosition(
-          (pos) => {
-            state.lat = pos.coords.latitude;
-            state.lon = pos.coords.longitude;
-            const me = getMe();
-            if (me) { me.lat = state.lat; me.lon = state.lon; }
-            const now = Date.now();
-            if (!state.isSolo && state.screen === 'screen-game' && now - state.lastPosSentAt > 150) {
-              state.lastPosSentAt = now;
-              sendToHost(makePacket('position', { heading: state.heading, pitch: state.pitch, lat: state.lat, lon: state.lon }));
-            }
-          },
-          () => {},
-          { enableHighAccuracy: true, maximumAge: 1000, timeout: 5000 }
-        );
-      }
-
-      function stopGPS() {
-        if (navigator.geolocation && state.geoWatchId != null) {
-          navigator.geolocation.clearWatch(state.geoWatchId);
-          state.geoWatchId = null;
+      function setZoomLevel(nextZoom) {
+        state.zoomLevel = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number(nextZoom.toFixed(1))));
+        const valEl = $('scope-zoom-val');
+        if (valEl) valEl.textContent = `${state.zoomLevel.toFixed(1)}x`;
+        const rangeEl = $('scope-zoom-range');
+        if (rangeEl && Number(rangeEl.value) !== state.zoomLevel) {
+          rangeEl.value = String(state.zoomLevel);
+        }
+        const ringEl = $('scope-ring');
+        if (ringEl) {
+          const ringScale = 1 + (state.zoomLevel - MIN_ZOOM) * 0.08;
+          ringEl.style.transform = `scale(${Math.min(1.22, ringScale)})`;
         }
       }
 
-      function getEntityGeoInfo(p) {
-        if (state.isSolo) {
-          return { dist: p.dist ?? 15, bearing: p.heading };
-        }
-        if (state.lat != null && state.lon != null && p.lat != null && p.lon != null) {
-          return {
-            dist: calcDistanceMeters(state.lat, state.lon, p.lat, p.lon),
-            bearing: calcBearing(state.lat, state.lon, p.lat, p.lon)
-          };
-        }
-        return { dist: null, bearing: p.heading };
-      }
-
-      function updateAdsVisual() {
+      function updateAdsVignette() {
         const vig = $('scope-vignette');
         if (vig) vig.classList.toggle('active', state.adsActive);
+        setZoomLevel(state.zoomLevel);
       }
 
       async function enterFullscreen() {
@@ -1981,25 +2468,26 @@
       }
 
       async function syncOrientationLock() {
-        const wantsLandscape = state.screen === 'screen-game';
         try {
           if (screen.orientation && screen.orientation.lock) {
-            await screen.orientation.lock(wantsLandscape ? 'landscape' : 'portrait');
+            await screen.orientation.lock('landscape');
           }
         } catch (_) {}
         checkOrientationGuard();
       }
 
       function checkOrientationGuard() {
-        const isLandscape = window.innerWidth > window.innerHeight;
-        const needsLandscape = state.screen === 'screen-game';
-        const wrong = needsLandscape ? !isLandscape : isLandscape && window.innerHeight < 520;
-        $('rotate-guard').classList.toggle('hidden', !wrong);
-        $('rotate-message').textContent = needsLandscape ? 'Rotate your phone (Landscape)' : 'Rotate your phone (Portrait)';
+        if (state.permissionPromptActive || Date.now() < state.permissionGuardUntil) return;
+        $('rotate-guard').classList.add('hidden');
         resizeGameCanvas();
       }
 
+      function isPermissionLocked() {
+        return state.permissionPromptActive || Date.now() < state.permissionGuardUntil;
+      }
+
       function showScreen(id) {
+        if (isPermissionLocked() && id === 'screen-splash') return;
         if (state.stopJoinScanner) { state.stopJoinScanner(); state.stopJoinScanner = null; }
         if (state.stopHostScanner) { state.stopHostScanner(); state.stopHostScanner = null; }
         document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
@@ -2009,11 +2497,12 @@
         state.screen = id;
         syncOrientationLock();
         if (id === 'screen-game') {
-          updateAdsVisual();
+          updateAdsVignette();
           startCamera();
           startSensors();
           startGPS();
           startRenderLoop();
+          renderVoiceRoster();
         } else {
           stopCamera();
           stopGPS();
@@ -2167,13 +2656,47 @@
           heading: state.heading,
           pitch: state.pitch,
           lat: state.lat,
-          lon: state.lon,
+          lng: state.lng,
           hp: me ? me.hp : state.settings.hp,
           ammo: getCurrentAmmo(),
           kills: me ? me.kills : 0,
           deaths: me ? me.deaths : 0,
           ...extra
         };
+      }
+
+      function renderVoiceRoster() {
+        const el = $('hud-voice-roster');
+        if (!el) return;
+        const list = state.isSolo ? [] : state.players;
+        if (list.length === 0) {
+          el.classList.add('hidden');
+          return;
+        }
+        el.classList.remove('hidden');
+        el.innerHTML = list.map((p) => {
+          const isSpeaking = state.speakingPlayers.has(p.id);
+          const isMe = p.id === state.playerId;
+          const label = escapeHtml(p.name) + (isMe ? ' (You)' : '');
+          return `<div class="voice-item${isSpeaking ? ' speaking' : ''}">
+            <span class="voice-item-left"><span class="voice-dot" style="background:${p.color}"></span>${label}</span>
+            <span class="voice-badge">${isSpeaking ? '🔊' : '🔇'}</span>
+          </div>`;
+        }).join('');
+      }
+
+      function setPlayerSpeaking(playerId, speaking) {
+        if (!playerId) return;
+        const had = state.speakingPlayers.has(playerId);
+        if (speaking && !had) {
+          state.speakingPlayers.add(playerId);
+          renderVoiceRoster();
+          if (state.screen === 'screen-lobby') renderLobby();
+        } else if (!speaking && had) {
+          state.speakingPlayers.delete(playerId);
+          renderVoiceRoster();
+          if (state.screen === 'screen-lobby') renderLobby();
+        }
       }
 
       function attachRemoteAudio(stream, peerId) {
@@ -2185,34 +2708,48 @@
           audioEl.id = 'remote-audio-' + peerId;
           audioEl.autoplay = true;
           audioEl.playsInline = true;
+          audioEl.volume = 1.0;
           container.appendChild(audioEl);
         }
         audioEl.srcObject = stream;
         audioEl.play().catch(() => {});
       }
 
+      function attachLocalAudioToPeer(pc) {
+        if (!pc || !state.localAudioStream) return;
+        const senders = pc.getSenders();
+        state.localAudioStream.getAudioTracks().forEach((track) => {
+          if (!senders.some((s) => s.track && s.track.kind === 'audio')) {
+            try { pc.addTrack(track, state.localAudioStream); } catch (_) {}
+          }
+        });
+      }
+
       async function ensureMicStream() {
-        if (state.localAudioStream) return state.localAudioStream;
+        if (state.localAudioStream) {
+          state.peers.forEach(({ pc }) => attachLocalAudioToPeer(pc));
+          return state.localAudioStream;
+        }
         if (!navigator.mediaDevices?.getUserMedia) return null;
+        if (state.permissions.mic === 'denied') return null;
+        state.permissionPromptActive = true;
+        state.permissionGuardUntil = Date.now() + 8000;
         try {
           state.localAudioStream = await navigator.mediaDevices.getUserMedia({
             audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
             video: false
           });
+          state.permissions.mic = 'granted';
           state.localAudioStream.getAudioTracks().forEach((t) => (t.enabled = false));
-          state.peers.forEach(({ pc }) => {
-            if (!pc) return;
-            const senders = pc.getSenders();
-            state.localAudioStream.getTracks().forEach((track) => {
-              if (!senders.some((s) => s.track && s.track.kind === 'audio')) {
-                pc.addTrack(track, state.localAudioStream);
-              }
-            });
-          });
+          state.peers.forEach(({ pc }) => attachLocalAudioToPeer(pc));
           return state.localAudioStream;
         } catch (_) {
+          state.permissions.mic = 'denied';
           showToast('Mic permission denied', 1400);
           return null;
+        } finally {
+          state.permissionPromptActive = false;
+          state.permissionGuardUntil = Date.now() + 1500;
         }
       }
 
@@ -2267,7 +2804,7 @@
             heading: 0,
             pitch: 0,
             lat: pkt.lat ?? null,
-            lon: pkt.lon ?? null,
+            lng: pkt.lng ?? null,
             shieldUntil: 0,
             connected: true
           };
@@ -2315,12 +2852,14 @@
           dc.onclose = () => {
             const p = state.players.find((x) => x.id === peerId);
             if (p) { p.connected = false; renderLobby(); }
+            setPlayerSpeaking(peerId, false);
           };
         }
         pc.onconnectionstatechange = () => {
           if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed' || pc.connectionState === 'closed') {
             const p = state.players.find((x) => x.id === peerId);
             if (p) { p.connected = false; renderLobby(); }
+            setPlayerSpeaking(peerId, false);
             if (state.isHost) syncLobbyState();
           }
         };
@@ -2329,6 +2868,7 @@
       async function createHostOffer() {
         $('host-rtc-status').textContent = 'Generating fresh Offer QR...';
         try {
+          await ensureMicStream();
           const oid = 'o_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
           const pc = new RTCPeerConnection({ iceServers: [] });
           if (state.localAudioStream) {
@@ -2375,6 +2915,7 @@
       async function createClientAnswerQR(rawOffer) {
         $('join-status').textContent = 'Offer scanned! Creating your QR...';
         try {
+          await ensureMicStream();
           const desc = await QRCodeEngine.decompressSDP(rawOffer);
           const oid = desc.oid || '';
           const pc = new RTCPeerConnection({ iceServers: [] });
@@ -2392,7 +2933,7 @@
           await QRCodeEngine.waitForIceComplete(pc);
 
           const payload = await QRCodeEngine.compressSDP(pc.localDescription, oid);
-          QRCodeEngine.generate(payload, { ecl: 'L', size: 240, quietZone: 4, canvas: $('client-qr-canvas') });
+          QRCodeEngine.generate(payload, { ecl: 'L', size: 220, quietZone: 4, canvas: $('client-qr-canvas') });
           state.peers.set('host', { pc, dc: null });
 
           $('join-step-1').classList.add('hidden');
@@ -2414,13 +2955,19 @@
             if (pkt.team) p.team = pkt.team;
           }
           syncLobbyState();
+        } else if (pkt.type === 'speaking') {
+          const id = pkt.playerId || peerId;
+          setPlayerSpeaking(id, !!pkt.speaking);
+          broadcast({ type: 'speaking', playerId: id, speaking: !!pkt.speaking });
         } else if (pkt.type === 'position') {
           const p = ensurePlayerInHostList(pkt, peerId);
           if (p) {
             p.heading = pkt.heading;
             p.pitch = pkt.pitch;
-            if (pkt.lat != null) p.lat = pkt.lat;
-            if (pkt.lon != null) p.lon = pkt.lon;
+            if (pkt.lat != null && pkt.lng != null) {
+              p.lat = pkt.lat;
+              p.lng = pkt.lng;
+            }
           }
           if (pkt.chat) $('lobby-chat-feed').textContent = pkt.chat;
           broadcast(pkt);
@@ -2433,10 +2980,8 @@
           for (const target of state.players) {
             if (target.id === shooter.id || !target.alive || now < target.shieldUntil) continue;
             if (state.settings.mode === 'teams' && target.team === shooter.team) continue;
-            const aimAngle = (shooter.lat != null && target.lat != null)
-              ? calcBearing(shooter.lat, shooter.lon, target.lat, target.lon)
-              : target.heading;
-            if (angleDiff(pkt.heading, aimAngle) <= 15) {
+            const tBearing = getTargetBearing(target, shooter);
+            if (angleDiff(pkt.heading, tBearing) <= 15) {
               shooter.hits += 1;
               target.hp = Math.max(0, target.hp - dmg);
               broadcast(makePacket('hit', { shooterId: shooter.id, targetId: target.id, dmg }));
@@ -2459,13 +3004,18 @@
           state.players = pkt.players;
           state.settings = pkt.settings;
           renderLobby();
+          renderVoiceRoster();
+        } else if (pkt.type === 'speaking') {
+          setPlayerSpeaking(pkt.playerId, !!pkt.speaking);
         } else if (pkt.type === 'position') {
           const p = state.players.find((x) => x.id === pkt.playerId);
           if (p) {
             p.heading = pkt.heading;
             p.pitch = pkt.pitch;
-            if (pkt.lat != null) p.lat = pkt.lat;
-            if (pkt.lon != null) p.lon = pkt.lon;
+            if (pkt.lat != null && pkt.lng != null) {
+              p.lat = pkt.lat;
+              p.lng = pkt.lng;
+            }
           }
           if (pkt.chat) $('lobby-chat-feed').textContent = pkt.chat;
         } else if (pkt.type === 'start') {
@@ -2489,6 +3039,7 @@
 
       function syncLobbyState() {
         renderLobby();
+        renderVoiceRoster();
         if (state.isHost && !state.isSolo) broadcast({ type: 'lobbySync', players: state.players, settings: state.settings });
       }
 
@@ -2543,7 +3094,11 @@
         $('lobby-map-meta').textContent = `MAP: ${state.settings.map.toUpperCase()}`;
         $('lobby-mode-meta').textContent = `MODE: ${state.settings.mode === 'teams' ? 'TEAM DEATHMATCH' : 'FREE FOR ALL'}`;
         $('team-selector-wrap').classList.toggle('hidden', state.settings.mode !== 'teams');
-        $('host-qr-panel').classList.toggle('hidden', !state.isHost);
+        const isHost = !!state.isHost;
+        $('host-qr-panel').classList.toggle('hidden', !isHost);
+        const lobbyGrid = document.querySelector('.lobby-grid-2');
+        const rightPanel = lobbyGrid ? lobbyGrid.lastElementChild : null;
+        if (rightPanel) rightPanel.style.gridColumn = isHost ? 'span 1' : '1 / -1';
 
         const ul = $('lobby-slots');
         ul.innerHTML = '';
@@ -2555,26 +3110,28 @@
             li.innerHTML = `<div class="slot-left"><span class="slot-avatar" style="background:transparent;border-style:dashed;"></span><span class="status-empty">Empty Slot</span></div><span class="status-empty">⋯</span>`;
           } else {
             const isMe = p.id === state.playerId;
+            const isSpeaking = state.speakingPlayers.has(p.id);
             li.className = 'slot-item' + (isMe ? ' is-me' : '');
             const hostTag = p.isHost ? '<span class="host-tag">HOST 👑</span>' : '';
+            const spkIcon = isSpeaking ? '<span class="voice-speaker-icon" title="Speaking">🔊</span>' : '';
             const statusHtml = p.connected === false
               ? '<span class="status-wait" style="color:#f87171;">Offline</span>'
               : (p.ready ? '<span class="status-pill-ready">● READY</span>' : '<span class="status-wait">Waiting...</span>');
-            li.innerHTML = `<div class="slot-left"><span class="slot-avatar" style="background:${p.color}">${escapeHtml(p.name.charAt(0).toUpperCase())}</span><strong>${escapeHtml(p.name)}${hostTag}</strong></div>${statusHtml}`;
+            li.innerHTML = `<div class="slot-left"><span class="slot-avatar" style="background:${p.color}">${escapeHtml(p.name.charAt(0).toUpperCase())}</span><strong>${escapeHtml(p.name)}${hostTag}${spkIcon}</strong></div>${statusHtml}`;
           }
           ul.appendChild(li);
         }
 
         const startBtn = $('btn-start-match');
-        startBtn.classList.toggle('hidden', !state.isHost);
+        startBtn.classList.toggle('hidden', !isHost);
         startBtn.disabled = !(state.players.length >= 2 && state.players.every((p) => p.ready));
       }
 
       function spawnSoloTargets() {
         state.soloTargets = [
-          { id: 'bot_1', name: 'TARGET-A', color: '#f59e0b', heading: 0, dist: 14, hp: 100, maxHp: 100, alive: true, speed: 0.25 },
-          { id: 'bot_2', name: 'TARGET-B', color: '#ff2b34', heading: 90, dist: 34, hp: 100, maxHp: 100, alive: true, speed: -0.18 },
-          { id: 'bot_3', name: 'TARGET-C', color: '#a855f7', heading: 210, dist: 72, hp: 100, maxHp: 100, alive: true, speed: 0.3 }
+          { id: 'bot_1', name: 'TARGET-A', color: '#f59e0b', heading: 0,   distMeters: 18, hp: 100, maxHp: 100, alive: true, speed: 0.25 },
+          { id: 'bot_2', name: 'TARGET-B', color: '#ff2b34', heading: 90,  distMeters: 35, hp: 100, maxHp: 100, alive: true, speed: -0.18 },
+          { id: 'bot_3', name: 'TARGET-C', color: '#a855f7', heading: 210, distMeters: 68, hp: 100, maxHp: 100, alive: true, speed: 0.3 }
         ];
       }
 
@@ -2600,13 +3157,12 @@
           hits: 0,
           heading: 0,
           pitch: 0,
-          lat: state.lat,
-          lon: state.lon,
+          lat: null,
+          lng: null,
           shieldUntil: 0,
           connected: true
         }];
         spawnSoloTargets();
-        $('btn-test-hit').classList.remove('hidden');
         startCountdownAndMatch(300);
         clearInterval(state.soloAiInterval);
         state.soloAiInterval = setInterval(() => {
@@ -2621,27 +3177,119 @@
       async function startCamera() {
         const video = $('cameraVideo');
         if (!navigator.mediaDevices?.getUserMedia) return;
+        if (state.cameraStream && state.cameraStream.active) {
+          if (video.srcObject !== state.cameraStream) video.srcObject = state.cameraStream;
+          video.play().catch(() => {});
+          return;
+        }
+        if (state.permissions.camera === 'denied') {
+          showToast('Tactical view active', 1800);
+          return;
+        }
+        state.permissionPromptActive = true;
+        state.permissionGuardUntil = Date.now() + 8000;
         try {
           state.cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+          state.permissions.camera = 'granted';
           video.srcObject = state.cameraStream;
           await video.play();
         } catch (_) {
+          state.permissions.camera = 'denied';
           showToast('Tactical view active', 1800);
+        } finally {
+          state.permissionPromptActive = false;
+          state.permissionGuardUntil = Date.now() + 1500;
         }
       }
 
       function stopCamera() {
+        if (isPermissionLocked()) return;
         if (state.cameraStream) { state.cameraStream.getTracks().forEach((t) => t.stop()); state.cameraStream = null; }
       }
 
+      function startGPS() {
+        if (!navigator.geolocation) return;
+        if (state.gpsWatchId !== null || state.permissions.gps === 'denied') return;
+        state.permissionPromptActive = true;
+        state.permissionGuardUntil = Date.now() + 8000;
+        state.gpsWatchId = navigator.geolocation.watchPosition(
+          (pos) => {
+            state.permissionPromptActive = false;
+            state.permissionGuardUntil = Date.now() + 1200;
+            state.lat = pos.coords.latitude;
+            state.lng = pos.coords.longitude;
+            const me = getMe();
+            if (me) {
+              me.lat = state.lat;
+              me.lng = state.lng;
+            }
+          },
+          () => {
+            state.permissionPromptActive = false;
+            state.permissionGuardUntil = Date.now() + 1200;
+            state.permissions.gps = 'denied';
+          },
+          { enableHighAccuracy: true, maximumAge: 1000, timeout: 8000 }
+        );
+      }
+
+      function stopGPS() {
+        if (state.gpsWatchId !== null && navigator.geolocation) {
+          navigator.geolocation.clearWatch(state.gpsWatchId);
+          state.gpsWatchId = null;
+        }
+      }
+
+      function haversineMeters(lat1, lon1, lat2, lon2) {
+        const R = 6371000;
+        const toRad = (d) => (d * Math.PI) / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a = Math.sin(dLat / 2) ** 2 +
+                  Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function calcBearing(lat1, lon1, lat2, lon2) {
+        const toRad = (d) => (d * Math.PI) / 180;
+        const y = Math.sin(toRad(lon2 - lon1)) * Math.cos(toRad(lat2));
+        const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) -
+                  Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(toRad(lon2 - lon1));
+        return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+      }
+
+      function getTargetDistance(target, fromPlayer) {
+        if (state.isSolo) return typeof target.distMeters === 'number' ? target.distMeters : 25;
+        const ref = fromPlayer || { lat: state.lat, lng: state.lng };
+        if (ref.lat != null && ref.lng != null && target.lat != null && target.lng != null) {
+          return haversineMeters(ref.lat, ref.lng, target.lat, target.lng);
+        }
+        return null;
+      }
+
+      function getTargetBearing(target, fromPlayer) {
+        if (state.isSolo) return target.heading;
+        const ref = fromPlayer || { lat: state.lat, lng: state.lng };
+        if (ref.lat != null && ref.lng != null && target.lat != null && target.lng != null) {
+          return calcBearing(ref.lat, ref.lng, target.lat, target.lng);
+        }
+        return target.heading;
+      }
+
       function onDeviceOrientation(e) {
-        const heading = typeof e.webkitCompassHeading === 'number' ? e.webkitCompassHeading : (e.alpha != null ? (360 - e.alpha) % 360 : state.heading);
-        state.heading = ((heading % 360) + 360) % 360;
+        let raw = state.rawHeading;
+        if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) {
+          raw = e.webkitCompassHeading;
+        } else if (e.alpha != null) {
+          raw = (360 - e.alpha) % 360;
+        }
+        state.rawHeading = ((raw % 360) + 360) % 360;
+        state.heading = ((state.rawHeading - state.headingOffset) % 360 + 360) % 360;
         state.pitch = e.beta || 0;
         const now = Date.now();
         if (!state.isSolo && state.screen === 'screen-game' && now - state.lastPosSentAt > 120) {
           state.lastPosSentAt = now;
-          sendToHost(makePacket('position', { heading: state.heading, pitch: state.pitch, lat: state.lat, lon: state.lon }));
+          sendToHost(makePacket('position', { heading: state.heading, pitch: state.pitch, lat: state.lat, lng: state.lng }));
         }
       }
 
@@ -2656,18 +3304,30 @@
       function resizeGameCanvas() {
         const canvas = $('gameCanvas');
         if (!canvas) return;
+        const isPortrait = window.innerHeight > window.innerWidth;
+        const viewW = isPortrait ? window.innerHeight : window.innerWidth;
+        const viewH = isPortrait ? window.innerWidth : window.innerHeight;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
-        canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+        canvas.width = Math.max(1, Math.floor(viewW * dpr));
+        canvas.height = Math.max(1, Math.floor(viewH * dpr));
+      }
+
+      function signedAngleDiff(targetDeg, myHeadingDeg) {
+        return ((targetDeg - myHeadingDeg + 540) % 360) - 180;
       }
 
       function angleDiff(a, b) {
-        const d = Math.abs(a - b) % 360;
-        return d > 180 ? 360 - d : d;
+        return Math.abs(signedAngleDiff(a, b));
       }
 
       function compassLabel(deg) {
-        return `${directionName(deg)} • ${String(Math.round(deg)).padStart(3, '0')}°`;
+        const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+        return `${dirs[Math.round(deg / 45) % 8]} • ${String(Math.round(deg)).padStart(3, '0')}°`;
+      }
+
+      function shortDir(deg) {
+        const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+        return dirs[Math.round(deg / 45) % 8];
       }
 
       function startRenderLoop() {
@@ -2687,6 +3347,15 @@
         const w = canvas.width, h = canvas.height;
         const video = $('cameraVideo');
         const now = Date.now();
+        const zoomScale = state.adsActive ? state.zoomLevel : 1;
+        const fovHalfDeg = state.adsActive ? Math.max(6, 22 / (state.zoomLevel * 0.65)) : 22;
+
+        ctx.save();
+        if (zoomScale > 1) {
+          ctx.translate(w * 0.5, h * 0.5);
+          ctx.scale(zoomScale, zoomScale);
+          ctx.translate(-w * 0.5, -h * 0.5);
+        }
 
         if (video && video.readyState >= 2) {
           ctx.drawImage(video, 0, 0, w, h);
@@ -2698,66 +3367,98 @@
         const me = getMe();
         const entities = state.isSolo ? state.soloTargets : state.players;
         let nearest = null;
+        let scopeTarget = null;
 
         for (const p of entities) {
           if ((!state.isSolo && (!me || p.id === me.id)) || !p.alive) continue;
-          const info = getEntityGeoInfo(p);
+          const dist = getTargetDistance(p, me);
+          const bearing = getTargetBearing(p, me);
 
-          if (info.dist != null && (!nearest || info.dist < nearest.dist)) {
-            nearest = { name: p.name, dist: info.dist, bearing: info.bearing };
+          if (dist !== null && (!nearest || dist < nearest.dist)) {
+            nearest = { name: p.name, dist, bearing };
           }
 
-          if (angleDiff(state.heading, info.bearing) <= 22) {
-            const rel = ((info.bearing - state.heading + 540) % 360) - 180;
-            const cx = w * 0.5 + (rel / 22) * (w * 0.36);
+          if (dist !== null && dist > RADAR_MAX_METERS) continue;
+
+          const rel = signedAngleDiff(bearing, state.heading);
+          if (Math.abs(rel) <= fovHalfDeg) {
+            if (!scopeTarget || Math.abs(rel) < scopeTarget.absRel) {
+              scopeTarget = { name: p.name, dist, bearing, absRel: Math.abs(rel) };
+            }
+            const cx = w * 0.5 + (rel / fovHalfDeg) * (w * 0.36);
             const cy = h * 0.48;
             const boxW = w * 0.14;
             const boxH = h * 0.36;
             const maxHp = p.maxHp || state.settings.hp;
             const col = state.isSolo ? p.color : ((state.settings.mode === 'teams' && p.team === me.team) ? '#3b82f6' : '#ff2b34');
-            const distText = info.dist != null ? ` ${Math.round(info.dist)}m` : '';
 
             ctx.strokeStyle = col;
-            ctx.lineWidth = 4;
+            ctx.lineWidth = 4 / zoomScale;
             ctx.strokeRect(cx - boxW / 2, cy - boxH / 2, boxW, boxH);
             ctx.fillStyle = 'rgba(0,0,0,0.78)';
             ctx.fillRect(cx - boxW / 2, cy - boxH / 2 - 42, boxW, 38);
             ctx.fillStyle = col;
             ctx.font = 'bold 18px sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(p.name + distText, cx, cy - boxH / 2 - 22);
+            const distTag = dist !== null ? ` • ${Math.round(dist)}m` : '';
+            ctx.fillText(p.name + distTag, cx, cy - boxH / 2 - 22);
             ctx.fillStyle = '#1f2937';
             ctx.fillRect(cx - boxW / 2 + 8, cy - boxH / 2 - 14, boxW - 16, 7);
             ctx.fillStyle = col;
             ctx.fillRect(cx - boxW / 2 + 8, cy - boxH / 2 - 14, (boxW - 16) * Math.max(0, p.hp / maxHp), 7);
           }
         }
+        ctx.restore();
+
+        const scopeInfoEl = $('scope-hud-info');
+        if (scopeInfoEl && state.adsActive) {
+          const infoTarget = scopeTarget || (nearest && nearest.dist <= RADAR_MAX_METERS ? nearest : null);
+          if (infoTarget) {
+            scopeInfoEl.innerHTML = `<span class="target-name">${escapeHtml(infoTarget.name)}</span><span class="dist">${Math.round(infoTarget.dist)}m</span><span class="dir">${shortDir(infoTarget.bearing)}</span>`;
+          } else {
+            scopeInfoEl.innerHTML = `<span class="target-name">NO TARGET</span><span class="dist">--m</span><span class="dir">--</span>`;
+          }
+        }
+
+        const nearestEl = $('hud-nearest');
+        if (nearestEl) {
+          if (nearest && nearest.dist <= RADAR_MAX_METERS) {
+            nearestEl.textContent = `NEAREST: ${nearest.name} • ${Math.round(nearest.dist)}m • ${shortDir(nearest.bearing)}`;
+            nearestEl.style.color = '#86efac';
+          } else {
+            nearestEl.textContent = `NO NEARBY (≤${RADAR_MAX_METERS}m)`;
+            nearestEl.style.color = '#94a3b8';
+          }
+        }
 
         if (now < state.muzzleUntil) {
-          const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, w * 0.18);
-          grad.addColorStop(0, 'rgba(254, 240, 138, 0.7)');
-          grad.addColorStop(0.5, 'rgba(249, 115, 22, 0.35)');
+          const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, w * 0.16);
+          grad.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
+          grad.addColorStop(0.5, 'rgba(249, 115, 22, 0.45)');
           grad.addColorStop(1, 'rgba(227, 27, 35, 0)');
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, w, h);
         }
 
-        const kick = now < state.muzzleUntil ? 16 : 0;
-        const cx = w * 0.5, cy = h * 0.5;
-        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(cx, cy, 48 + kick, 0, Math.PI * 2); ctx.stroke();
+        if (!state.adsActive) {
+          const kick = now < state.muzzleUntil ? 16 : 0;
+          const cx = w * 0.5, cy = h * 0.5;
+          ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(cx, cy, 48 + kick, 0, Math.PI * 2); ctx.stroke();
 
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(cx - 24 - kick, cy); ctx.lineTo(cx - 7 - kick, cy);
-        ctx.moveTo(cx + 7 + kick, cy);  ctx.lineTo(cx + 24 + kick, cy);
-        ctx.moveTo(cx, cy - 24 - kick); ctx.lineTo(cx, cy - 7 - kick);
-        ctx.moveTo(cx, cy + 7 + kick);  ctx.lineTo(cx, cy + 24 + kick);
-        ctx.stroke();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(cx - 24 - kick, cy); ctx.lineTo(cx - 7 - kick, cy);
+          ctx.moveTo(cx + 7 + kick, cy);  ctx.lineTo(cx + 24 + kick, cy);
+          ctx.moveTo(cx, cy - 24 - kick); ctx.lineTo(cx, cy - 7 - kick);
+          ctx.moveTo(cx, cy + 7 + kick);  ctx.lineTo(cx, cy + 24 + kick);
+          ctx.stroke();
+        }
 
         if (now < state.hitMarkerUntil) {
+          const cx = w * 0.5, cy = h * 0.5;
           ctx.strokeStyle = '#ff2b34';
           ctx.lineWidth = 5;
           ctx.beginPath();
@@ -2779,7 +3480,6 @@
           ctx.fillRect(0, 0, w, h);
         }
 
-        // الرادار: يظهر اللاعبون القريبون فقط (<= 50 متر)
         const r = Math.min(w, h) * 0.16;
         const rx = 28 + r, ry = h - 24 - r;
         ctx.save();
@@ -2789,7 +3489,7 @@
         ctx.lineWidth = 2.5; ctx.stroke();
 
         ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1;
         ctx.beginPath(); ctx.arc(rx, ry, r * 0.5, 0, Math.PI * 2); ctx.stroke();
 
         const nRad = (-state.heading * Math.PI) / 180;
@@ -2805,34 +3505,32 @@
 
         for (const p of entities) {
           if ((!state.isSolo && (!me || p.id === me.id)) || !p.alive) continue;
-          const info = getEntityGeoInfo(p);
-          if (info.dist == null || info.dist > RADAR_MAX_METERS) continue;
+          const dist = getTargetDistance(p, me);
+          if (dist === null || dist > RADAR_MAX_METERS) continue;
 
-          const relRad = ((info.bearing - state.heading) * Math.PI) / 180;
-          const scale = Math.min(1, info.dist / RADAR_MAX_METERS);
-          const dx = rx + Math.sin(relRad) * (r * 0.85 * scale);
-          const dy = ry - Math.cos(relRad) * (r * 0.85 * scale);
-          const dotColor = state.isSolo ? p.color : ((state.settings.mode === 'teams' && p.team === me.team) ? '#3b82f6' : '#ff2b34');
+          const bearing = getTargetBearing(p, me);
+          const relRad = (signedAngleDiff(bearing, state.heading) * Math.PI) / 180;
+          const normDist = Math.min(1, dist / RADAR_MAX_METERS) * (r * 0.85);
+          const dx = rx + Math.sin(relRad) * normDist;
+          const dy = ry - Math.cos(relRad) * normDist;
 
-          ctx.fillStyle = dotColor;
-          ctx.beginPath(); ctx.arc(dx, dy, 5, 0, Math.PI * 2); ctx.fill();
+          const col = state.isSolo ? p.color : ((state.settings.mode === 'teams' && p.team === me.team) ? '#3b82f6' : '#ff2b34');
+          ctx.fillStyle = col;
+          ctx.beginPath(); ctx.arc(dx, dy, 6, 0, Math.PI * 2); ctx.fill();
+
           ctx.fillStyle = '#ffffff';
           ctx.font = 'bold 11px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText(`${Math.round(info.dist)}m`, dx, dy - 8);
+          ctx.fillText(`${Math.round(dist)}m`, dx, dy - 9);
         }
+
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${RADAR_MAX_METERS}m`, rx, ry + r - 6);
         ctx.restore();
 
         $('hud-compass').textContent = compassLabel(state.heading);
-        if (nearest) {
-          const inRange = nearest.dist <= RADAR_MAX_METERS;
-          $('hud-nearest').textContent = `NEAREST: ${nearest.name} • ${Math.round(nearest.dist)}m • ${directionName(nearest.bearing)}${inRange ? '' : ' (FAR)'}`;
-          $('hud-nearest').style.color = inRange ? '#86efac' : '#f59e0b';
-        } else {
-          $('hud-nearest').textContent = `RADAR: ${RADAR_MAX_METERS}m • No players`;
-          $('hud-nearest').style.color = '#94a3b8';
-        }
-
         $('hud-zone-tag').textContent = state.isSolo ? 'SOLO RANGE • NO RTC' : `AR LIVE • ${state.settings.map.toUpperCase()}`;
         if (me) {
           const pct = Math.max(0, Math.min(100, (me.hp / state.settings.hp) * 100));
@@ -2952,6 +3650,7 @@
       }
 
       function initUI() {
+        syncOrientationLock();
         $('input-name').value = state.name;
         $('chip-player-name').textContent = state.name || 'Player_01';
         $('input-name').addEventListener('input', () => {
@@ -2976,7 +3675,7 @@
         $('btn-how-to-play').addEventListener('click', () => $('modal-how').classList.remove('hidden'));
         $('btn-close-how').addEventListener('click', () => $('modal-how').classList.add('hidden'));
         $('btn-ranked-info').addEventListener('click', () => showToast('Ranked mode coming in v2'));
-        $('btn-about-info').addEventListener('click', () => showToast('SHOT ARENA v3.3 • GPS Radar'));
+        $('btn-about-info').addEventListener('click', () => showToast('SHOT ARENA v3.5 • Multi-Voice + Radar'));
         $('btn-home-settings').addEventListener('click', () => showToast('Hotspot: SHOT-GAME / 12345678'));
         document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => showScreen(b.dataset.back)));
 
@@ -2999,7 +3698,6 @@
           await enterFullscreen();
           if (!requireName()) return;
           state.isSolo = false;
-          $('btn-test-hit').classList.add('hidden');
           state.roomCode = genRoomCode();
           const [p1, p2] = state.roomCode.split('-');
           $('create-room-code').innerHTML = `${p1}<span class="dash">-</span>${p2}`;
@@ -3010,10 +3708,9 @@
           await enterFullscreen();
           if (!requireName()) return;
           state.isSolo = false;
-          $('btn-test-hit').classList.add('hidden');
           $('join-step-1').classList.remove('hidden');
           $('join-step-2').classList.add('hidden');
-          $('join-status').textContent = '';
+          $('join-status').textContent = 'Ready to scan Host QR';
           showScreen('screen-join');
         });
 
@@ -3048,7 +3745,7 @@
             team: state.settings.mode === 'teams' ? 'red' : 'none',
             weapon: state.myWeapon, ready: true, isHost: true, alive: true,
             hp: state.settings.hp, kills: 0, deaths: 0, shots: 0, hits: 0,
-            heading: 0, pitch: 0, lat: state.lat, lon: state.lon, shieldUntil: 0, connected: true
+            heading: 0, pitch: 0, lat: state.lat, lng: state.lng, shieldUntil: 0, connected: true
           }];
           $('btn-toggle-ready').textContent = 'NOT READY';
           renderLobby();
@@ -3165,9 +3862,29 @@
         $('btn-ads').addEventListener('click', () => {
           state.adsActive = !state.adsActive;
           $('btn-ads').classList.toggle('active', state.adsActive);
-          $('btn-ads').textContent = state.adsActive ? 'ADS ON' : 'ZOOM';
-          updateAdsVisual();
+          $('btn-ads').textContent = state.adsActive ? `${state.zoomLevel.toFixed(1)}x` : 'ZOOM';
+          updateAdsVignette();
         });
+        $('btn-zoom-in').addEventListener('click', () => {
+          setZoomLevel(state.zoomLevel + ZOOM_STEP);
+          if (state.adsActive) $('btn-ads').textContent = `${state.zoomLevel.toFixed(1)}x`;
+          playTone('switch');
+        });
+        $('btn-zoom-out').addEventListener('click', () => {
+          setZoomLevel(state.zoomLevel - ZOOM_STEP);
+          if (state.adsActive) $('btn-ads').textContent = `${state.zoomLevel.toFixed(1)}x`;
+          playTone('switch');
+        });
+        $('scope-zoom-range').addEventListener('input', (e) => {
+          setZoomLevel(Number(e.target.value));
+          if (state.adsActive) $('btn-ads').textContent = `${state.zoomLevel.toFixed(1)}x`;
+        });
+        $('gameCanvas').addEventListener('wheel', (e) => {
+          if (!state.adsActive) return;
+          e.preventDefault();
+          setZoomLevel(state.zoomLevel + (e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP));
+          $('btn-ads').textContent = `${state.zoomLevel.toFixed(1)}x`;
+        }, { passive: false });
         $('btn-reload').addEventListener('click', startReload);
         $('btn-move-mode').addEventListener('click', () => {
           state.moveMode = state.moveMode === 'RUN' ? 'WALK' : 'RUN';
@@ -3178,18 +3895,10 @@
           $('btn-crouch').classList.toggle('active', state.crouching);
         });
 
-        $('btn-test-hit').addEventListener('click', () => {
-          const me = getMe();
-          if (me) {
-            me.hp = Math.max(0, me.hp - 20);
-            triggerDamageEffect(20);
-            if (me.hp === 0) {
-              me.deaths += 1;
-              playTone('death');
-              $('death-title').textContent = 'ELIMINATED (TEST)';
-              scheduleRespawn(me.id);
-            }
-          }
+        $('btn-zero-north').addEventListener('click', () => {
+          state.headingOffset = state.rawHeading;
+          state.heading = 0;
+          showToast('North Calibrated (0°)', 1000);
         });
 
         const pttBtn = $('btn-ptt');
@@ -3199,6 +3908,11 @@
           state.micLive = true;
           pttBtn.classList.add('mic-active');
           if (stream) stream.getAudioTracks().forEach((t) => (t.enabled = true));
+          setPlayerSpeaking(state.playerId, true);
+          if (!state.isSolo) {
+            if (state.isHost) broadcast({ type: 'speaking', playerId: state.playerId, speaking: true });
+            else sendToHost(makePacket('speaking', { speaking: true }));
+          }
           showToast('🎙 Mic LIVE', 800);
         };
         const stopMic = () => {
@@ -3206,6 +3920,11 @@
           pttBtn.classList.remove('mic-active');
           if (state.localAudioStream) {
             state.localAudioStream.getAudioTracks().forEach((t) => (t.enabled = false));
+          }
+          setPlayerSpeaking(state.playerId, false);
+          if (!state.isSolo) {
+            if (state.isHost) broadcast({ type: 'speaking', playerId: state.playerId, speaking: false });
+            else sendToHost(makePacket('speaking', { speaking: false }));
           }
         };
         pttBtn.addEventListener('pointerdown', startMic);
@@ -3228,7 +3947,13 @@
         $('btn-end-home').addEventListener('click', () => showScreen('screen-home'));
 
         window.addEventListener('resize', checkOrientationGuard);
-        document.addEventListener('fullscreenchange', checkOrientationGuard);
+        document.addEventListener('fullscreenchange', () => {
+          if (isPermissionLocked()) return;
+          checkOrientationGuard();
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (isPermissionLocked()) return;
+        });
         if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
         }
