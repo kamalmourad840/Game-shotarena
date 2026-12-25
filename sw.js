@@ -2,6 +2,9 @@ const CACHE_NAME = 'shot-arena-pwa-v3';
 const ASSETS = [
   './',
   './index.html',
+  './rodha_bg.jpg',
+   './room_bg.jpg',
+   './start_bg.jpg'
   './shotarena.html',
   './manifest.json'
 ];
