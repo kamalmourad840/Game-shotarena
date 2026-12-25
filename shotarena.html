@@ -58,7 +58,6 @@
       --bg-home-stage: radial-gradient(circle at 50% 45%, rgba(227, 27, 35, 0.18) 0%, transparent 65%);
       --bg-scope-vignette: radial-gradient(circle at 50% 50%, transparent 28%, rgba(0, 0, 0, 0.92) 48%, rgba(0, 0, 0, 0.98) 100%);
     }
-
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -107,6 +106,9 @@
       padding: 16px;
       gap: 14px;
       flex-direction: column;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
     }
     .screen.active { display: flex; }
     .screen--landscape.active { padding: 0; overflow: hidden; position: relative; }
@@ -289,6 +291,9 @@
 
     .card {
       background: var(--bg-card);
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
@@ -322,6 +327,336 @@
 
     .color-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
     .color-swatch { height: 38px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
+    .color-swatch.active { border-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.4); }
+
+    .btn-tac {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      padding: 0 16px;
+      border: none;
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+      cursor: pointer;
+    }
+    .btn-tac-red {
+      background: linear-gradient(90deg, #e31b23 0%, #c8141c 100%);
+      box-shadow: 0 0 24px rgba(227, 27, 35, 0.35);
+    }
+    .btn-tac-dark {
+      background: linear-gradient(180deg, #1d1f26 0%, #121318 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .btn-tac-green {
+      background: linear-gradient(90deg, #16a34a 0%, #15803d 100%);
+      box-shadow: 0 0 20px rgba(22, 163, 74, 0.35);
+    }
+    .btn-tac:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-tac:active { transform: scale(0.985); }
+    .tac-icon-box {
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .btn {
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.45; }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 0.76rem; }
+    .btn-xs { min-height: 30px; padding: 4px 10px; font-size: 0.72rem; border-radius: 8px; }
+    .btn-icon { width: 40px; min-height: 40px; padding: 0; border-radius: 10px; font-size: 1.05rem; }
+    .btn-primary { background: #2563eb; border-color: #60a5fa; }
+    .btn-danger { background: var(--red); border-color: #ff6b72; }
+    .btn-secondary { background: #1e2129; border-color: #3f4552; }
+
+    .room-code-big {
+      text-align: center;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #fff;
+      margin: 2px 0;
+    }
+    .room-code-big .dash { color: var(--red-bright); }
+    .count-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .count-btn {
+      min-height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #171920;
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .count-btn.active {
+      background: var(--red);
+      border-color: #ff6b72;
+      color: #fff;
+      box-shadow: 0 0 12px var(--red-glow);
+    }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      flex: 1 1 auto;
+      min-height: 34px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #171920;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--red); border-color: #ff6b72; color: #fff; }
+    .pill.team-red.active { background: #dc2626; }
+    .pill.team-blue.active { background: #2563eb; }
+
+    .badge-room {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-red);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--red-bright); box-shadow: 0 0 8px var(--red-bright); }
+
+    .slots-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .slot-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      min-height: 44px;
+    }
+    .slot-item.is-me {
+      border-color: var(--red-bright);
+      box-shadow: inset 0 0 18px rgba(227, 27, 35, 0.16);
+    }
+    .slot-item.is-empty {
+      background: rgba(16, 17, 22, 0.45);
+      border-style: dashed;
+    }
+    .slot-left { display: flex; align-items: center; gap: 8px; }
+    .slot-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    .host-tag {
+      font-size: 0.6rem;
+      font-weight: 900;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.12);
+      color: #fde047;
+      margin-left: 5px;
+    }
+    .status-pill-ready {
+      font-size: 0.68rem;
+      font-weight: 900;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+    .status-wait { color: var(--warn); font-size: 0.72rem; font-weight: 700; }
+    .status-empty { color: #525969; font-size: 0.78rem; }
+
+    .weapon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .weapon-card {
+      min-height: 54px;
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #171920;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .weapon-card strong { font-size: 0.82rem; }
+    .weapon-card span { font-size: 0.62rem; color: var(--muted); }
+    .weapon-card.active { border-color: var(--red-bright); background: rgba(227, 27, 35, 0.18); }
+
+    .qr-wrap, .scanner-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .qr-box {
+      background: #fff;
+      padding: 8px;
+      border-radius: 10px;
+      box-shadow: 0 0 22px rgba(227, 27, 35, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1 / 1;
+    }
+    .qr-box canvas { display: block; width: 156px; height: 156px; max-width: 100%; }
+    .scanner-video {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 210px;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid var(--red-bright);
+      background: #000;
+    }
+    .quick-chat-row { display: flex; gap: 6px; }
+    .chat-feed { min-height: 18px; font-size: 0.78rem; color: #cbd5e1; }
+    .status-line { min-height: 16px; font-size: 0.74rem; color: #93c5fd; margin: 0; text-align: center; }
+
+    /* =====================================================================
+       CREATE ROOM, JOIN ROOM & LOBBY — LANDSCAPE TACTICAL REDESIGN
+       ===================================================================== */
+    #screen-create.active,
+    #screen-join.active,
+    #screen-lobby.active {
+      padding: 10px 14px;
+      gap: 8px;
+      overflow: hidden;
+      background: var(--bg-rooms);
+    }
+    .tac-screen-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 36px;
+    }
+    .tac-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 0 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+      background: rgba(20, 24, 34, 0.85);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+    .tac-grid-2 {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(240px, 40%) 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .lobby-grid-2 {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(230px, 36%) 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .tac-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-tac-panel);
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      border: 1px solid rgba(227, 27, 35, 0.45);
+      box-shadow: inset 0 0 28px rgba(227, 27, 35, 0.08);
+      border-radius: 12px;
+      padding: 10px 12px;
+      overflow-y: auto;
+      min-height: 0;
+    }
+    .tac-panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 5px;
+    }
+    .tac-panel-title small {
+      color: #ff4d55;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+    }
+
+    /* Enhanced JOIN ROOM Tactical Cards */
+    .join-step-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(12, 15, 23, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+    .join-step-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rex; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
     .color-swatch.active { border-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.4); }
 
     .btn-tac {
