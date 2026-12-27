@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shot-arena-pwa-v4';
+const CACHE_NAME = 'shot-arena-pwa-v4.0.1';
 const ASSETS = [
   './',
   './index.html',
