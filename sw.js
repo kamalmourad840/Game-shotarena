@@ -1,5 +1,4 @@
-
-const CACHE_NAME = 'shot-arena-v4.7';
+const CACHE_NAME = 'shot-arena-v4.0.7';
 
 const LOCAL_ASSETS = [
   './',
