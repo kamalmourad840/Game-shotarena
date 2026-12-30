@@ -2,7 +2,7 @@
 const CACHE_NAME = 'shot-arena-v3.7';
 
 const LOCAL_ASSETS = [
-  ./',
+  './',
   './index.html',
   './rodha_bg.jpg',
    './room_bg.jpg',
