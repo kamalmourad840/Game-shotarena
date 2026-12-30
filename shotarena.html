@@ -673,346 +673,6 @@
       pointer-events: none;
     }
     .join-corner-bracket.tl { top: -2px; left: -2px; border-width: 3px 0 0 3px; border-top-left-radius: 6px; }
-    .join-cfont-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #fff;
-      cursor: pointer;
-    }
-    .btn-tac-red {
-      background: linear-gradient(90deg, #e31b23 0%, #c8141c 100%);
-      box-shadow: 0 0 24px rgba(227, 27, 35, 0.35);
-    }
-    .btn-tac-dark {
-      background: linear-gradient(180deg, #1d1f26 0%, #121318 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-    .btn-tac-green {
-      background: linear-gradient(90deg, #0891b2 0%, #0e7490 100%);
-      box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
-    }
-    .btn-tac:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-tac:active { transform: scale(0.985); }
-    .tac-icon-box {
-      width: 30px;
-      height: 30px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      border-radius: 6px;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .btn {
-      min-height: 42px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.86rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-    }
-    .btn:disabled { opacity: 0.45; }
-    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 0.76rem; }
-    .btn-xs { min-height: 30px; padding: 4px 10px; font-size: 0.72rem; border-radius: 8px; }
-    .btn-icon { width: 40px; min-height: 40px; padding: 0; border-radius: 10px; font-size: 1.05rem; }
-    .btn-primary { background: #2563eb; border-color: #60a5fa; }
-    .btn-danger { background: var(--red); border-color: #ff6b72; }
-    .btn-secondary { background: #1e2129; border-color: #3f4552; }
-
-    .room-code-big {
-      text-align: center;
-      font-size: clamp(1.7rem, 4vw, 2.3rem);
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      color: #fff;
-      margin: 2px 0;
-    }
-    .room-code-big .dash { color: var(--red-bright); }
-    .count-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-    .count-btn {
-      min-height: 38px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #171920;
-      color: var(--muted);
-      font-size: 1rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .count-btn.active {
-      background: var(--red);
-      border-color: #ff6b72;
-      color: #fff;
-      box-shadow: 0 0 12px var(--red-glow);
-    }
-
-    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pill {
-      flex: 1 1 auto;
-      min-height: 34px;
-      padding: 4px 8px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: #171920;
-      color: var(--muted);
-      font-weight: 800;
-      font-size: 0.74rem;
-      cursor: pointer;
-    }
-    .pill.active { background: var(--red); border-color: #ff6b72; color: #fff; }
-    .pill.team-red.active { background: #dc2626; }
-    .pill.team-blue.active { background: #2563eb; }
-
-    .badge-room {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border-red);
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: #fff;
-    }
-    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--red-bright); box-shadow: 0 0 8px var(--red-bright); }
-
-    .slots-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-    .slot-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 10px;
-      min-height: 44px;
-    }
-    .slot-item.is-me {
-      border-color: var(--red-bright);
-      box-shadow: inset 0 0 18px rgba(227, 27, 35, 0.16);
-    }
-    .slot-item.is-empty {
-      background: rgba(16, 17, 22, 0.45);
-      border-style: dashed;
-    }
-    .slot-left { display: flex; align-items: center; gap: 8px; }
-    .slot-avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      font-weight: 900;
-      color: #fff;
-      border: 2px solid rgba(255,255,255,0.2);
-    }
-    .host-tag {
-      font-size: 0.6rem;
-      font-weight: 900;
-      padding: 2px 5px;
-      border-radius: 4px;
-      background: rgba(255,255,255,0.12);
-      color: #fde047;
-      margin-left: 5px;
-    }
-    .status-pill-ready {
-      font-size: 0.68rem;
-      font-weight: 900;
-      color: #4ade80;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      padding: 3px 7px;
-      border-radius: 6px;
-    }
-    .status-wait { color: var(--warn); font-size: 0.72rem; font-weight: 700; }
-    .status-empty { color: #525969; font-size: 0.78rem; }
-
-    .weapon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .weapon-card {
-      min-height: 54px;
-      padding: 7px 6px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #171920;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      text-align: center;
-      cursor: pointer;
-    }
-    .weapon-card strong { font-size: 0.82rem; }
-    .weapon-card span { font-size: 0.62rem; color: var(--muted); }
-    .weapon-card.active { border-color: var(--red-bright); background: rgba(227, 27, 35, 0.18); }
-
-    .qr-wrap, .scanner-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .qr-box {
-      background: #fff;
-      padding: 8px;
-      border-radius: 10px;
-      box-shadow: 0 0 22px rgba(227, 27, 35, 0.42);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      aspect-ratio: 1 / 1;
-    }
-    .qr-box canvas { display: block; width: 156px; height: 156px; max-width: 100%; }
-    .scanner-video {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      max-width: 210px;
-      max-height: 210px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 2px solid var(--red-bright);
-      background: #000;
-    }
-    .quick-chat-row { display: flex; gap: 6px; }
-    .chat-feed { min-height: 18px; font-size: 0.78rem; color: #cbd5e1; }
-    .status-line { min-height: 16px; font-size: 0.74rem; color: #93c5fd; margin: 0; text-align: center; }
-
-    /* TACTICAL SCREENS */
-    #screen-create.active,
-    #screen-join.active,
-    #screen-lobby.active {
-      padding: 10px 14px;
-      gap: 8px;
-      overflow: hidden;
-      background: var(--bg-rooms);
-      aspect-ratio: 16 / 9;
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-    .tac-screen-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      min-height: 36px;
-    }
-    .tac-back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 34px;
-      padding: 0 12px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
-      background: rgba(20, 24, 34, 0.85);
-      color: #fff;
-      font-size: 0.74rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-    }
-    .tac-grid-2 {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: minmax(240px, 40%) 1fr;
-      gap: 12px;
-      align-items: stretch;
-    }
-    .lobby-grid-2 {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: minmax(230px, 36%) 1fr;
-      gap: 12px;
-      align-items: stretch;
-    }
-    .tac-panel {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--bg-tac-panel);
-      border: 1px solid rgba(227, 27, 35, 0.45);
-      box-shadow: inset 0 0 28px rgba(227, 27, 35, 0.08);
-      border-radius: 12px;
-      padding: 10px 12px;
-      overflow-y: auto;
-      min-height: 0;
-    }
-    .tac-panel-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      color: #fff;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding-bottom: 5px;
-    }
-    .tac-panel-title small { color: #ff4d55; font-size: 0.62rem; letter-spacing: 0.12em; }
-
-    .join-step-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 9px;
-      background: rgba(12, 15, 23, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.75rem;
-      color: #cbd5e1;
-      line-height: 1.4;
-    }
-    .join-step-num {
-      flex-shrink: 0;
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      font-weight: 900;
-      color: #fff;
-      background: linear-gradient(135deg, #e31b23, #8f0e14);
-      border: 1px solid rgba(255, 107, 114, 0.55);
-    }
-    .join-status-pill {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 28px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      color: #93c5fd;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-    .join-corner-bracket {
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      border-color: #ff2b34;
-      border-style: solid;
-      pointer-events: none;
-    }
-    .join-corner-bracket.tl { top: -2px; left: -2px; border-width: 3px 0 0 3px; border-top-left-radius: 6px; }
     .join-corner-bracket.tr { top: -2px; right: -2px; border-width: 3px 3px 0 0; border-top-right-radius: 6px; }
     .join-corner-bracket.bl { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; border-bottom-left-radius: 6px; }
     .join-corner-bracket.br { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; border-bottom-right-radius: 6px; }
@@ -1463,7 +1123,7 @@
     <section id="screen-splash" class="screen active" aria-label="Splash">
       <div class="splash-hud-frame">
         <div class="splash-top-bar">
-          <div>⌖ v3.7 &nbsp;|&nbsp; UNIFIED MAPS + AI LOS</div>
+          <div>⌖ v3.8 &nbsp;|&nbsp; UNIFIED MAPS + AI LOS</div>
           <div class="splash-status-right">
             <span class="splash-offline-tag">● OFFLINE</span>
             <span>AR READY</span>
@@ -1565,7 +1225,7 @@
 
           <div class="home-panel-meta">
             <span>● UNIFIED MAPS ENGINE</span>
-            <span style="color:#94a3b8;">v3.7</span>
+            <span style="color:#94a3b8;">v3.8</span>
           </div>
         </div>
       </div>
@@ -1941,9 +1601,9 @@
         name: 'اصطياد الأشباح',
         tag: 'GHOST HUNT • SOLO',
         isSolo: true,
-        targetType: 'ghost',     // Renders glowing animated ghosts
-        useAI: false,            // Ghosts are virtual AR entities (no person detector needed)
-        useZone: false,          // No shrinking GPS zone
+        targetType: 'ghost',
+        useAI: false,
+        useZone: false,
         defaultRoundSec: 180,
         defaultZoneRadius: 50,
         randomMotion: true
@@ -1954,8 +1614,8 @@
         tag: 'RANKED • DUST YARD',
         isSolo: false,
         targetType: 'player',
-        useAI: true,             // MediaPipe Person Detection (Line of Sight)
-        useZone: true,           // Active GPS Play Zone
+        useAI: true,
+        useZone: true,
         defaultRoundSec: 180,
         defaultZoneRadius: 50,
         randomMotion: false
@@ -2683,7 +2343,7 @@
         } else if (pkt.type === 'shoot') {
           const shooter = ensurePlayerInHostList(pkt, peerId);
           if (!shooter || !shooter.alive) return;
-          if (currentMap().useAI && pkt.aiLos === false) return; // Server-side anti-wallhack
+          if (currentMap().useAI && pkt.aiLos === false) return;
           shooter.shots += 1;
           const dmg = (WEAPONS[shooter.weapon] || WEAPONS.pistol).dmg;
           const now = Date.now();
@@ -2786,11 +2446,6 @@
         startBtn.disabled = !(state.players.length >= 2 && state.players.every((p) => p.ready));
       }
 
-      /**
-       * =====================================================================
-       * 5. GHOST HUNT (SOLO) — Randomly Moving Animated Ghosts
-       * =====================================================================
-       */
       function spawnGhosts() {
         const names = ['شبح-ألفا', 'طيف-ظل', 'شبح-أزرق', 'روح-ليلية'];
         const colors = ['#22d3ee', '#c084fc', '#f472b6', '#67e8f9'];
@@ -2844,9 +2499,6 @@
         }, 50);
       }
 
-      /**
-       * Draws a glowing animated Ghost/Specter on the canvas
-       */
       function drawGhostSprite(ctx, cx, cy, size, color, phase, hpRatio, name, dist) {
         const bob = Math.sin(phase) * (size * 0.09);
         const y = cy + bob;
@@ -2854,11 +2506,9 @@
         const h = size * 0.92;
 
         ctx.save();
-        // Outer spectral glow
         ctx.shadowColor = color;
         ctx.shadowBlur = 22;
 
-        // Ghost body path with wavy bottom skirt
         ctx.beginPath();
         ctx.arc(cx, y - h * 0.16, w * 0.5, Math.PI, 0, false);
         ctx.lineTo(cx + w * 0.5, y + h * 0.34);
@@ -2880,7 +2530,6 @@
         ctx.fillStyle = grad;
         ctx.fill();
 
-        // Ghost eyes
         ctx.shadowBlur = 0;
         ctx.fillStyle = '#090a0d';
         ctx.beginPath();
@@ -2888,20 +2537,17 @@
         ctx.ellipse(cx + w * 0.17, y - h * 0.16, w * 0.09, h * 0.08, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Glowing eye pupils
         ctx.fillStyle = '#fde047';
         ctx.beginPath();
         ctx.arc(cx - w * 0.17, y - h * 0.16, w * 0.032, 0, Math.PI * 2);
         ctx.arc(cx + w * 0.17, y - h * 0.16, w * 0.032, 0, Math.PI * 2);
         ctx.fill();
 
-        // Ghost mouth
         ctx.fillStyle = '#090a0d';
         ctx.beginPath();
         ctx.ellipse(cx, y + h * 0.02, w * 0.08, h * 0.06, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Label & HP Bar above ghost
         const barW = Math.max(70, w * 1.05);
         const topY = y - h * 0.78;
         ctx.fillStyle = 'rgba(0,0,0,0.75)';
@@ -3030,7 +2676,6 @@
         const fovHalfDeg = state.adsActive ? Math.max(6, 22 / (state.zoomLevel * 0.65)) : 22;
         const zoneRadius = state.settings.zoneRadius || mapCfg.defaultZoneRadius;
 
-        // Run MediaPipe only when the map requires AI Line of Sight
         MediaPipeLOS.detectFrame(video, zoomScale, mapCfg.useAI);
 
         ctx.save();
@@ -3039,7 +2684,6 @@
         if (video && video.readyState >= 2) ctx.drawImage(video, 0, 0, w, h);
         else { ctx.fillStyle = '#0d1016'; ctx.fillRect(0, 0, w, h); }
 
-        // Draw AI Person Bounding Boxes in Multiplayer / Ranked
         if (mapCfg.useAI) {
           for (const d of MediaPipeLOS.getDetections()) {
             const x1 = d.nx1 * w, y1 = d.ny1 * h, bw = (d.nx2 - d.nx1) * w, bh = (d.ny2 - d.ny1) * h;
@@ -3087,7 +2731,6 @@
         }
         ctx.restore();
 
-        // Check Play Zone damage in Multiplayer
         let outsideZone = false;
         if (mapCfg.useZone && state.lat != null && state.lng != null && state.zoneCenter.lat != null && me && me.alive) {
           const distFromZone = haversineMeters(state.lat, state.lng, state.zoneCenter.lat, state.zoneCenter.lng);
@@ -3146,7 +2789,6 @@
           ctx.stroke();
         }
 
-        // Radar
         const r = Math.min(w, h) * 0.16, rx = 28 + r, ry = h - 24 - r;
         ctx.save();
         ctx.fillStyle = 'rgba(10, 14, 18, 0.72)'; ctx.beginPath(); ctx.arc(rx, ry, r, 0, Math.PI * 2); ctx.fill();
@@ -3286,9 +2928,22 @@
         $('btn-how-to-play').addEventListener('click', () => $('modal-how').classList.remove('hidden'));
         $('btn-close-how').addEventListener('click', () => $('modal-how').classList.add('hidden'));
         $('btn-ranked-info').addEventListener('click', () => showToast('Ranked uses AI Person LOS + GPS Zone'));
-        $('btn-about-info').addEventListener('click', () => showToast('SHOT ARENA v3.7 • Unified Maps'));
+        $('btn-about-info').addEventListener('click', () => showToast('SHOT ARENA v3.8 • Unified Maps'));
         $('btn-home-settings').addEventListener('click', () => showToast('Hotspot: SHOT-GAME / 12345678'));
-        $('btn-check-update').addEventListener('click', () => location.reload());
+        $('btn-check-update').addEventListener('click', async () => {
+          showToast('Checking for updates...', 1200);
+          try {
+            if ('caches' in window) {
+              const keys = await caches.keys();
+              await Promise.all(keys.map((k) => caches.delete(k)));
+            }
+            if ('serviceWorker' in navigator) {
+              const regs = await navigator.serviceWorker.getRegistrations();
+              await Promise.all(regs.map((r) => r.update()));
+            }
+          } catch (_) {}
+          location.reload();
+        });
         document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => showScreen(b.dataset.back)));
 
         function requireName() {
@@ -3404,6 +3059,10 @@
 
         window.addEventListener('resize', checkOrientationGuard);
         document.addEventListener('fullscreenchange', () => { if (!isPermissionLocked()) checkOrientationGuard(); });
+
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
       }
 
       initUI();
