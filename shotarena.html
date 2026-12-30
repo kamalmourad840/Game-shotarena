@@ -21,10 +21,11 @@
       --ok: #22c55e;
       --warn: #f59e0b;
       --blue: #3b82f6;
+      --cyan: #22d3ee;
       --border: rgba(255, 255, 255, 0.12);
       --border-red: rgba(227, 27, 35, 0.65);
 
-      /* Interface Backgrounds (CSS Variables) */
+      /* Interface Backgrounds */
       --bg-app-shell:
         linear-gradient(180deg, rgba(8, 9, 13, 0.58), rgba(6, 7, 10, 0.72));
       --bg-splash:
@@ -287,9 +288,6 @@
 
     .card {
       background: var(--bg-card);
-      background-size: 100% 100%;
-      background-position: center center;
-      background-repeat: no-repeat;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
@@ -350,8 +348,8 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
     }
     .btn-tac-green {
-      background: linear-gradient(90deg, #16a34a 0%, #15803d 100%);
-      box-shadow: 0 0 20px rgba(22, 163, 74, 0.35);
+      background: linear-gradient(90deg, #0891b2 0%, #0e7490 100%);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
     }
     .btn-tac:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-tac:active { transform: scale(0.985); }
@@ -549,9 +547,7 @@
     .chat-feed { min-height: 18px; font-size: 0.78rem; color: #cbd5e1; }
     .status-line { min-height: 16px; font-size: 0.74rem; color: #93c5fd; margin: 0; text-align: center; }
 
-    /* =====================================================================
-       CREATE ROOM, JOIN ROOM & LOBBY — LANDSCAPE TACTICAL REDESIGN
-       ===================================================================== */
+    /* TACTICAL SCREENS */
     #screen-create.active,
     #screen-join.active,
     #screen-lobby.active {
@@ -608,9 +604,6 @@
       justify-content: space-between;
       gap: 8px;
       background: var(--bg-tac-panel);
-      background-size: 100% 100%;
-      background-position: center center;
-      background-repeat: no-repeat;
       border: 1px solid rgba(227, 27, 35, 0.45);
       box-shadow: inset 0 0 28px rgba(227, 27, 35, 0.08);
       border-radius: 12px;
@@ -629,13 +622,8 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       padding-bottom: 5px;
     }
-    .tac-panel-title small {
-      color: #ff4d55;
-      font-size: 0.62rem;
-      letter-spacing: 0.12em;
-    }
+    .tac-panel-title small { color: #ff4d55; font-size: 0.62rem; letter-spacing: 0.12em; }
 
-    /* Enhanced JOIN ROOM Tactical Cards */
     .join-step-card {
       display: flex;
       align-items: flex-start;
@@ -689,11 +677,7 @@
     .join-corner-bracket.bl { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; border-bottom-left-radius: 6px; }
     .join-corner-bracket.br { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; border-bottom-right-radius: 6px; }
 
-    .create-settings-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 12px;
-    }
+    .create-settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
     .create-setting-box {
       display: flex;
       flex-direction: column;
@@ -710,9 +694,6 @@
       border: 1.5px solid rgba(227, 27, 35, 0.55);
       border-radius: 12px;
       background: var(--bg-scanner-frame);
-      background-size: 100% 100%;
-      background-position: center center;
-      background-repeat: no-repeat;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -746,16 +727,8 @@
       opacity: 0.9;
       animation: laserSweep 2.4s ease-in-out infinite;
     }
-    .lobby-actions-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      align-items: stretch;
-    }
-    .lobby-actions-row .btn-tac {
-      min-height: 42px;
-      font-size: 0.82rem;
-    }
+    .lobby-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
+    .lobby-actions-row .btn-tac { min-height: 42px; font-size: 0.82rem; }
 
     #gameCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
     .hud-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
@@ -795,6 +768,23 @@
     .hp-bar-fill { height: 100%; width: 100%; background: var(--ok); transition: width 0.12s linear; }
     .hud-hp-text { font-size: 0.72rem; font-weight: 800; color: #e2e8f0; }
 
+    .ai-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(8, 10, 14, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.65rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #fde047;
+    }
+    .ai-status-pill.ready { border-color: rgba(34, 197, 94, 0.65); color: #86efac; }
+    .ai-status-pill.ghost { border-color: rgba(34, 211, 238, 0.7); color: #67e8f9; }
+    .ai-status-pill.locked { border-color: rgba(255, 43, 52, 0.9); color: #ff6b72; background: rgba(120, 12, 18, 0.72); }
+
     .voice-roster {
       display: flex;
       flex-direction: column;
@@ -818,29 +808,12 @@
       padding: 2px 5px;
       border-radius: 5px;
     }
-    .voice-item-left {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+    .voice-item-left { display: flex; align-items: center; gap: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .voice-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
     .voice-badge { font-size: 0.78rem; opacity: 0.35; }
-    .voice-item.speaking {
-      background: rgba(34, 197, 94, 0.24);
-      color: #4ade80;
-      box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.65);
-    }
+    .voice-item.speaking { background: rgba(34, 197, 94, 0.24); color: #4ade80; box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.65); }
     .voice-item.speaking .voice-badge { opacity: 1; transform: scale(1.18); }
-    .voice-speaker-icon {
-      display: inline-block;
-      margin-left: 5px;
-      font-size: 0.85rem;
-      color: #4ade80;
-      filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.9));
-    }
+    .voice-speaker-icon { display: inline-block; margin-left: 5px; font-size: 0.85rem; color: #4ade80; }
 
     .hud-top-center {
       position: absolute;
@@ -928,26 +901,10 @@
       font-size: 1rem;
       cursor: pointer;
     }
-    .btn-hud-round.mic-active {
-      background: rgba(22, 163, 74, 0.9);
-      border-color: #86efac;
-      animation: pulseMic 1s infinite;
-    }
+    .btn-hud-round.mic-active { background: rgba(22, 163, 74, 0.9); border-color: #86efac; animation: pulseMic 1s infinite; }
 
-    .hud-bottom-left {
-      position: absolute;
-      left: 16px;
-      bottom: 12px;
-      display: flex;
-      align-items: flex-end;
-      gap: 10px;
-    }
-    .move-toggles {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 132px;
-    }
+    .hud-bottom-left { position: absolute; left: 16px; bottom: 12px; display: flex; align-items: flex-end; gap: 10px; }
+    .move-toggles { display: flex; flex-direction: column; gap: 6px; margin-bottom: 132px; }
     .btn-hud-pill {
       min-height: 36px;
       padding: 0 12px;
@@ -991,20 +948,9 @@
       letter-spacing: 0.06em;
       cursor: pointer;
     }
-    .btn-wep.active {
-      background: var(--red);
-      color: #fff;
-      box-shadow: 0 0 12px var(--red-glow);
-    }
+    .btn-wep.active { background: var(--red); color: #fff; box-shadow: 0 0 12px var(--red-glow); }
 
-    .hud-bottom-right {
-      position: absolute;
-      right: 18px;
-      bottom: 14px;
-      display: flex;
-      align-items: flex-end;
-      gap: 12px;
-    }
+    .hud-bottom-right { position: absolute; right: 18px; bottom: 14px; display: flex; align-items: flex-end; gap: 12px; }
     .action-orb-col { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
     .ammo-card {
       background: rgba(8,10,14,0.76);
@@ -1026,11 +972,7 @@
       font-weight: 900;
       cursor: pointer;
     }
-    .btn-orb.active {
-      border-color: #ff2b34;
-      background: rgba(227, 27, 35, 0.55);
-      box-shadow: 0 0 16px rgba(227, 27, 35, 0.75);
-    }
+    .btn-orb.active { border-color: #ff2b34; background: rgba(227, 27, 35, 0.55); box-shadow: 0 0 16px rgba(227, 27, 35, 0.75); }
     .btn-fire {
       width: 108px;
       height: 108px;
@@ -1092,9 +1034,7 @@
     .rotate-icon { font-size: 3.5rem; color: var(--red-bright); }
     .steps-list { text-align: left; line-height: 1.8; }
 
-    /* =====================================================================
-       LANDSCAPE SPLASH & HOME REDESIGN
-       ===================================================================== */
+    /* LANDSCAPE SPLASH & HOME */
     #screen-splash.active {
       padding: 0;
       overflow: hidden;
@@ -1117,195 +1057,31 @@
       background-image: var(--bg-splash-grid);
       background-size: 38px 38px;
     }
-    .splash-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      z-index: 2;
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: #94a3b8;
-    }
-    .splash-status-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #e2e8f0;
-    }
-    .splash-offline-tag {
-      color: #ff4d55;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 8px;
-      border: 1px solid rgba(255, 43, 52, 0.45);
-      border-radius: 4px;
-      background: rgba(227, 27, 35, 0.12);
-    }
-    .splash-body {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      z-index: 2;
-      padding: 0 2vw;
-    }
-    .splash-left {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      max-width: 56%;
-    }
-    .splash-logo-main {
-      margin: 0;
-      font-size: clamp(3.1rem, 9.2vw, 5.4rem);
-      font-weight: 900;
-      font-style: italic;
-      line-height: 0.86;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: #f8fafc;
-      transform: skewX(-6deg);
-      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.9), 0 0 18px rgba(255, 255, 255, 0.15);
-    }
-    .splash-logo-arena {
-      margin: -4px 0 8px 6px;
-      font-size: clamp(2.8rem, 8.6vw, 4.9rem);
-      font-weight: 900;
-      font-style: italic;
-      line-height: 0.88;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #e31b23;
-      transform: skewX(-6deg);
-      text-shadow: 0 0 28px rgba(227, 27, 35, 0.7), 0 6px 24px rgba(0, 0, 0, 0.95);
-    }
-    .splash-tagline {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: clamp(0.68rem, 1.6vw, 0.86rem);
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      color: #e2e8f0;
-      margin: 6px 0 16px;
-    }
-    .splash-tagline::before, .splash-tagline::after {
-      content: "";
-      width: 24px;
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent, #e31b23);
-    }
-    .splash-tagline::after { background: linear-gradient(90deg, #e31b23, transparent); }
+    .splash-top-bar { display: flex; justify-content: space-between; align-items: flex-start; z-index: 2; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em; color: #94a3b8; }
+    .splash-status-right { display: flex; align-items: center; gap: 10px; color: #e2e8f0; }
+    .splash-offline-tag { color: #ff4d55; display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border: 1px solid rgba(255, 43, 52, 0.45); border-radius: 4px; background: rgba(227, 27, 35, 0.12); }
+    .splash-body { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 20px; z-index: 2; padding: 0 2vw; }
+    .splash-left { display: flex; flex-direction: column; align-items: flex-start; max-width: 56%; }
+    .splash-logo-main { margin: 0; font-size: clamp(3.1rem, 9.2vw, 5.4rem); font-weight: 900; font-style: italic; line-height: 0.86; letter-spacing: 0.03em; text-transform: uppercase; color: #f8fafc; transform: skewX(-6deg); text-shadow: 0 6px 26px rgba(0, 0, 0, 0.9); }
+    .splash-logo-arena { margin: -4px 0 8px 6px; font-size: clamp(2.8rem, 8.6vw, 4.9rem); font-weight: 900; font-style: italic; line-height: 0.88; letter-spacing: 0.05em; text-transform: uppercase; color: #e31b23; transform: skewX(-6deg); text-shadow: 0 0 28px rgba(227, 27, 35, 0.7), 0 6px 24px rgba(0, 0, 0, 0.95); }
+    .splash-tagline { display: flex; align-items: center; gap: 10px; font-size: clamp(0.68rem, 1.6vw, 0.86rem); font-weight: 800; letter-spacing: 0.18em; color: #e2e8f0; margin: 6px 0 16px; }
     .splash-tagline span { color: #ff3b43; }
     .btn-splash-neon {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      min-width: clamp(230px, 34vw, 320px);
-      height: clamp(50px, 11vh, 62px);
-      padding: 0 26px;
-      border: 2px solid #ff3b43;
-      clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+      position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+      min-width: clamp(230px, 34vw, 320px); height: clamp(50px, 11vh, 62px); padding: 0 26px;
+      border: 2px solid #ff3b43; clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
       background: linear-gradient(90deg, #991016 0%, #e31b23 48%, #9e1117 100%);
-      color: #fff;
-      font-size: clamp(1rem, 2.5vw, 1.35rem);
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      box-shadow: 0 0 26px rgba(227, 27, 35, 0.65), inset 0 0 16px rgba(255, 255, 255, 0.18);
-      cursor: pointer;
+      color: #fff; font-size: clamp(1rem, 2.5vw, 1.35rem); font-weight: 900; font-style: italic; letter-spacing: 0.09em; text-transform: uppercase;
+      box-shadow: 0 0 26px rgba(227, 27, 35, 0.65); cursor: pointer;
     }
-    .btn-splash-neon:active { transform: scale(0.96); }
-    .splash-hint {
-      margin-top: 8px;
-      font-size: 0.62rem;
-      letter-spacing: 0.18em;
-      color: #94a3b8;
-      text-transform: uppercase;
-    }
-    .splash-right-art {
-      position: relative;
-      flex: 1;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-    .splash-reticle-bg {
-      width: clamp(170px, 30vw, 280px);
-      height: clamp(170px, 30vw, 280px);
-      border-radius: 50%;
-      border: 1.5px solid rgba(227, 27, 35, 0.35);
-      box-shadow: inset 0 0 50px rgba(227, 27, 35, 0.25), 0 0 40px rgba(227, 27, 35, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .splash-reticle-bg::before, .splash-reticle-bg::after {
-      content: "";
-      position: absolute;
-      background: rgba(255, 43, 52, 0.35);
-    }
-    .splash-reticle-bg::before { width: 120%; height: 1px; }
-    .splash-reticle-bg::after { height: 120%; width: 1px; }
-    .splash-reticle-core {
-      width: 68%;
-      height: 68%;
-      border-radius: 50%;
-      border: 2px dashed rgba(255, 255, 255, 0.22);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle, rgba(227,27,35,0.28) 0%, transparent 72%);
-      color: #fff;
-      font-weight: 900;
-      letter-spacing: 0.16em;
-      font-size: 0.72rem;
-      text-shadow: 0 0 12px #ff2b34;
-    }
-    .splash-bottom-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      z-index: 2;
-    }
-    .splash-badges {
-      display: flex;
-      gap: 6px;
-      border: 1px solid rgba(227, 27, 35, 0.35);
-      background: rgba(8, 10, 14, 0.75);
-      padding: 5px 8px;
-      border-radius: 6px;
-    }
-    .splash-badge-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      min-width: 52px;
-      font-size: 0.56rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #cbd5e1;
-      text-align: center;
-    }
-    .splash-badge-item span:first-child { font-size: 0.9rem; color: #f8fafc; }
-    .splash-copyright {
-      text-align: right;
-      font-size: 0.58rem;
-      letter-spacing: 0.12em;
-      color: #64748b;
-      line-height: 1.4;
-    }
+    .splash-hint { margin-top: 8px; font-size: 0.62rem; letter-spacing: 0.18em; color: #94a3b8; text-transform: uppercase; }
+    .splash-right-art { position: relative; flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .splash-reticle-bg { width: clamp(170px, 30vw, 280px); height: clamp(170px, 30vw, 280px); border-radius: 50%; border: 1.5px solid rgba(227, 27, 35, 0.35); display: flex; align-items: center; justify-content: center; position: relative; }
+    .splash-reticle-core { width: 68%; height: 68%; border-radius: 50%; border: 2px dashed rgba(255, 255, 255, 0.22); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font-weight: 900; letter-spacing: 0.16em; font-size: 0.72rem; }
+    .splash-bottom-bar { display: flex; justify-content: space-between; align-items: flex-end; z-index: 2; }
+    .splash-badges { display: flex; gap: 6px; border: 1px solid rgba(227, 27, 35, 0.35); background: rgba(8, 10, 14, 0.75); padding: 5px 8px; border-radius: 6px; }
+    .splash-badge-item { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 52px; font-size: 0.56rem; font-weight: 800; letter-spacing: 0.08em; color: #cbd5e1; text-align: center; }
+    .splash-copyright { text-align: right; font-size: 0.58rem; letter-spacing: 0.12em; color: #64748b; line-height: 1.4; }
 
     #screen-home.active {
       padding: 10px 14px;
@@ -1317,169 +1093,28 @@
       background-position: center;
       background-repeat: no-repeat;
     }
-    .home-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      min-height: 40px;
-    }
-    .home-brand-mini {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 900;
-      font-style: italic;
-      font-size: 1.25rem;
-      letter-spacing: 0.04em;
-      color: #fff;
-    }
+    .home-topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; }
+    .home-brand-mini { display: flex; align-items: center; gap: 6px; font-weight: 900; font-style: italic; font-size: 1.25rem; letter-spacing: 0.04em; color: #fff; }
     .home-brand-mini span { color: #f59e0b; font-size: 0.88rem; letter-spacing: 0.14em; }
-    .home-top-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .home-grid {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: 126px 1fr minmax(270px, 44%);
-      gap: 12px;
-      align-items: stretch;
-    }
-    .home-sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      justify-content: flex-start;
-      padding-top: 4px;
-    }
-    .home-nav-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 40px;
-      padding: 0 10px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-left: 3px solid transparent;
-      background: rgba(14, 17, 25, 0.72);
-      color: #94a3b8;
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-align: left;
-      cursor: pointer;
-    }
-    .home-nav-btn.active {
-      border-left-color: #f59e0b;
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(14, 17, 25, 0.72));
-      color: #fff;
-    }
-    .home-nav-btn span:first-child { font-size: 0.95rem; }
-    .home-center-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: var(--bg-home-stage);
-      overflow: hidden;
-    }
-    .home-stage-ring {
-      width: clamp(110px, 22vh, 170px);
-      height: clamp(110px, 22vh, 170px);
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 0 36px rgba(227, 27, 35, 0.28);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 10px;
-    }
-    .home-stage-ring strong {
-      font-size: clamp(1.1rem, 2.6vw, 1.5rem);
-      font-weight: 900;
-      font-style: italic;
-      color: #fff;
-    }
-    .home-stage-ring small {
-      font-size: 0.62rem;
-      letter-spacing: 0.18em;
-      color: #ff4d55;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-    .home-stage-footer {
-      position: absolute;
-      bottom: 8px;
-      left: 10px;
-      right: 10px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.58rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      color: #94a3b8;
-    }
-    .home-profile-panel {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--bg-home-profile);
-      background-size: 100% 100%;
-      background-position: center center;
-      background-repeat: no-repeat;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 12px 14px;
-      overflow-y: auto;
-    }
-    .home-panel-head {
-      font-size: 0.64rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: #94a3b8;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding-bottom: 4px;
-    }
-    .home-profile-panel .input {
-      padding: 8px 10px;
-      font-size: 0.88rem;
-      min-height: 36px;
-    }
+    .home-top-right { display: flex; align-items: center; gap: 8px; }
+    .home-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 126px 1fr minmax(270px, 44%); gap: 12px; align-items: stretch; }
+    .home-sidebar { display: flex; flex-direction: column; gap: 6px; justify-content: flex-start; padding-top: 4px; }
+    .home-nav-btn { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 10px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08); border-left: 3px solid transparent; background: rgba(14, 17, 25, 0.72); color: #94a3b8; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-align: left; cursor: pointer; }
+    .home-nav-btn.active { border-left-color: #f59e0b; background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(14, 17, 25, 0.72)); color: #fff; }
+    .home-center-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08); background: var(--bg-home-stage); overflow: hidden; }
+    .home-stage-ring { width: clamp(110px, 22vh, 170px); height: clamp(110px, 22vh, 170px); border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 36px rgba(227, 27, 35, 0.28); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px; }
+    .home-stage-ring strong { font-size: clamp(1.1rem, 2.6vw, 1.5rem); font-weight: 900; font-style: italic; color: #fff; }
+    .home-stage-ring small { font-size: 0.62rem; letter-spacing: 0.18em; color: #ff4d55; font-weight: 800; margin-top: 2px; }
+    .home-stage-footer { position: absolute; bottom: 8px; left: 10px; right: 10px; display: flex; justify-content: space-between; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.1em; color: #94a3b8; }
+    .home-profile-panel { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; background: var(--bg-home-profile); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 12px 14px; overflow-y: auto; }
+    .home-panel-head { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.14em; color: #94a3b8; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 4px; }
+    .home-profile-panel .input { padding: 8px 10px; font-size: 0.88rem; min-height: 36px; }
     .home-profile-panel .color-row { gap: 6px; }
     .home-profile-panel .color-swatch { height: 26px; border-radius: 999px; }
-    .home-actions-col {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-top: 2px;
-    }
-    .home-actions-col .btn-tac {
-      min-height: 44px;
-      padding: 0 14px;
-      font-size: 0.86rem;
-    }
-    .home-actions-col .tac-icon-box {
-      width: 26px;
-      height: 26px;
-      font-size: 0.9rem;
-    }
-    .home-panel-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.6rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      color: #86efac;
-    }
+    .home-actions-col { display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
+    .home-actions-col .btn-tac { min-height: 44px; padding: 0 14px; font-size: 0.86rem; }
+    .home-actions-col .tac-icon-box { width: 26px; height: 26px; font-size: 0.9rem; }
+    .home-panel-meta { display: flex; justify-content: space-between; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.1em; color: #86efac; }
   </style>
 </head>
 <body>
@@ -1488,7 +1123,7 @@
     <section id="screen-splash" class="screen active" aria-label="Splash">
       <div class="splash-hud-frame">
         <div class="splash-top-bar">
-          <div>⌖ v3.5 &nbsp;|&nbsp; BUILD P2P</div>
+          <div>⌖ v3.7 &nbsp;|&nbsp; UNIFIED MAPS + AI LOS</div>
           <div class="splash-status-right">
             <span class="splash-offline-tag">● OFFLINE</span>
             <span>AR READY</span>
@@ -1499,7 +1134,7 @@
           <div class="splash-left">
             <h1 class="splash-logo-main">SHOT</h1>
             <div class="splash-logo-arena">ARENA</div>
-            <div class="splash-tagline">MOBILE AR P2P <span>NO INTERNET</span></div>
+            <div class="splash-tagline">MOBILE AR P2P <span>GHOST HUNT &amp; RANKED</span></div>
             <button id="btn-splash-start" class="btn-splash-neon" type="button">
               <span>▶ TAP TO START</span>
               <span>»</span>
@@ -1519,9 +1154,9 @@
 
         <div class="splash-bottom-bar">
           <div class="splash-badges">
-            <div class="splash-badge-item"><span>📶</span><span>P2P</span></div>
-            <div class="splash-badge-item"><span>🎮</span><span>AR READY</span></div>
-            <div class="splash-badge-item"><span>🌐</span><span>NO NET</span></div>
+            <div class="splash-badge-item"><span>👻</span><span>GHOSTS</span></div>
+            <div class="splash-badge-item"><span>🤖</span><span>AI LOS</span></div>
+            <div class="splash-badge-item"><span>⭕</span><span>ZONE</span></div>
           </div>
           <div class="splash-copyright">
             © SHOT ARENA STUDIO<br/>LOCAL MULTIPLAYER • 1–5 PLAYERS
@@ -1556,7 +1191,7 @@
           </div>
           <div class="home-stage-footer">
             <span>● P2P QR LINK</span>
-            <span>1–5 PLAYERS</span>
+            <span>AI PERSON LOS</span>
           </div>
         </div>
 
@@ -1575,11 +1210,11 @@
 
           <div class="home-actions-col">
             <button id="btn-go-solo" class="btn-tac btn-tac-green" type="button">
-              <span>SOLO PRACTICE (NO RTC)</span>
-              <span class="tac-icon-box">⌖</span>
+              <span>👻 اصطياد الأشباح (SOLO)</span>
+              <span class="tac-icon-box">👻</span>
             </button>
             <button id="btn-go-create" class="btn-tac btn-tac-red" type="button">
-              <span>CREATE ROOM</span>
+              <span>CREATE ROOM (RANKED)</span>
               <span class="tac-icon-box">+</span>
             </button>
             <button id="btn-go-join" class="btn-tac btn-tac-dark" type="button">
@@ -1589,14 +1224,14 @@
           </div>
 
           <div class="home-panel-meta">
-            <span>● READY OFFLINE</span>
-            <span style="color:#94a3b8;">v3.5</span>
+            <span>● UNIFIED MAPS ENGINE</span>
+            <span style="color:#94a3b8;">v3.7</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CREATE ROOM (Landscape Tactical Redesign) -->
+    <!-- CREATE ROOM -->
     <section id="screen-create" class="screen" aria-label="Create Room">
       <div class="tac-screen-topbar">
         <button class="tac-back-btn" data-back="screen-home" type="button">‹ BACK</button>
@@ -1615,7 +1250,7 @@
             <span class="field-label">Room Code</span>
             <div id="create-room-code" class="room-code-big">SHOT<span class="dash">-</span>4821</div>
             <p style="margin:0; font-size:0.72rem; color:var(--muted); max-width:220px;">
-              Configure match settings on the right, then open the room to generate the QR code.
+              Multiplayer uses <strong>MediaPipe Person LOS</strong> + <strong>GPS Zone</strong>.
             </p>
           </div>
 
@@ -1628,7 +1263,7 @@
         <div class="tac-panel">
           <div class="tac-panel-title">
             <span>MATCH SETTINGS</span>
-            <small>OFFLINE P2P</small>
+            <small>ZONE + AI LOS</small>
           </div>
 
           <div class="create-settings-grid">
@@ -1645,7 +1280,7 @@
             <div class="create-setting-box">
               <label class="field-label">Game Mode</label>
               <div id="create-mode" class="pill-group">
-                <button class="pill active" data-val="ffa" type="button">Free For All</button>
+                <button class="pill active" data-val="ffa" type="button">Ranked FFA</button>
                 <button class="pill" data-val="teams" type="button">Teams</button>
               </div>
             </div>
@@ -1660,6 +1295,15 @@
             </div>
 
             <div class="create-setting-box">
+              <label class="field-label">Zone Radius (m)</label>
+              <div id="create-zone" class="pill-group">
+                <button class="pill" data-val="30" type="button">30m</button>
+                <button class="pill active" data-val="50" type="button">50m</button>
+                <button class="pill" data-val="100" type="button">100m</button>
+              </div>
+            </div>
+
+            <div class="create-setting-box">
               <label class="field-label">HP</label>
               <div id="create-hp" class="pill-group">
                 <button class="pill active" data-val="100" type="button">100</button>
@@ -1668,12 +1312,12 @@
               </div>
             </div>
 
-            <div class="create-setting-box" style="grid-column: 1 / -1;">
+            <div class="create-setting-box">
               <label class="field-label">Map</label>
               <div id="create-map" class="pill-group">
-                <button class="pill active" data-val="Dust Yard" type="button">Dust Yard</button>
-                <button class="pill" data-val="Park" type="button">Park</button>
-                <button class="pill" data-val="Indoor" type="button">Indoor</button>
+                <button class="pill active" data-val="dust_yard" type="button">Dust Yard</button>
+                <button class="pill" data-val="park" type="button">Park</button>
+                <button class="pill" data-val="indoor" type="button">Indoor</button>
               </div>
             </div>
           </div>
@@ -1681,7 +1325,7 @@
       </div>
     </section>
 
-    <!-- JOIN ROOM (Enhanced Landscape Tactical Redesign, QR ONLY) -->
+    <!-- JOIN ROOM -->
     <section id="screen-join" class="screen" aria-label="Join Room">
       <div class="tac-screen-topbar">
         <button class="tac-back-btn" data-back="screen-home" type="button">‹ BACK</button>
@@ -1695,7 +1339,6 @@
             <span>CONNECTION PROTOCOL</span>
             <small>2 STEPS</small>
           </div>
-
           <div style="display:flex; flex-direction:column; gap:7px;">
             <div class="join-step-card">
               <span class="join-step-num">1</span>
@@ -1706,9 +1349,7 @@
               <span>Scan the Host QR code, then show your reply QR back to Host.</span>
             </div>
           </div>
-
           <div id="join-status" class="join-status-pill">Ready to scan Host QR</div>
-
           <button id="btn-join-scan-host" class="btn-tac btn-tac-red" style="width:100%;" type="button">
             <span>SCAN HOST QR</span>
             <span>⌖</span>
@@ -1717,11 +1358,7 @@
 
         <div class="tac-panel">
           <div id="join-step-1" style="display:flex; flex-direction:column; flex:1; gap:8px;">
-            <div class="tac-panel-title">
-              <span>OPTICAL QR SCANNER</span>
-              <small>● STANDBY</small>
-            </div>
-
+            <div class="tac-panel-title"><span>OPTICAL QR SCANNER</span><small>● STANDBY</small></div>
             <div class="scanner-frame-box">
               <div class="qr-square-frame" style="width:196px;height:196px;">
                 <span class="join-corner-bracket tl"></span>
@@ -1741,21 +1378,13 @@
           </div>
 
           <div id="join-step-2" class="qr-wrap hidden" style="flex:1; justify-content:center;">
-            <div class="tac-panel-title" style="width:100%;">
-              <span>REPLY QR CODE</span>
-              <small style="color:#4ade80;">● READY</small>
-            </div>
-            <p style="margin:0; font-size:0.74rem; color:#86efac; text-align:center;">
-              Ask the Host to tap <strong>SCAN FRIEND QR</strong> and scan this code.
-            </p>
+            <div class="tac-panel-title" style="width:100%;"><span>REPLY QR CODE</span><small style="color:#4ade80;">● READY</small></div>
             <div class="qr-square-frame">
               <span class="join-corner-bracket tl"></span>
               <span class="join-corner-bracket tr"></span>
               <span class="join-corner-bracket bl"></span>
               <span class="join-corner-bracket br"></span>
-              <div class="qr-box">
-                <canvas id="client-qr-canvas" width="220" height="220"></canvas>
-              </div>
+              <div class="qr-box"><canvas id="client-qr-canvas" width="220" height="220"></canvas></div>
             </div>
             <p id="join-wait-status" class="join-status-pill" style="width:100%;">Waiting for Host to scan your QR...</p>
           </div>
@@ -1763,7 +1392,7 @@
       </div>
     </section>
 
-    <!-- LOBBY / OPEN ROOM (Landscape Tactical Redesign) -->
+    <!-- LOBBY -->
     <section id="screen-lobby" class="screen" aria-label="Lobby">
       <div class="tac-screen-topbar">
         <button id="btn-leave-room" class="tac-back-btn" type="button">‹ LEAVE</button>
@@ -1772,22 +1401,18 @@
       </div>
 
       <div class="lobby-grid-2">
-        <!-- Left: Square QR & Scanner Panel (Host) / Room Status (Client) -->
         <div id="host-qr-panel" class="tac-panel hidden">
           <div class="tac-panel-title">
             <span>INVITE QR</span>
             <button id="btn-new-invite-qr" class="btn btn-xs btn-secondary" type="button">↻ New Offer</button>
           </div>
-
           <div class="qr-wrap" style="flex:1; justify-content:center;">
             <div class="qr-square-frame">
               <span class="join-corner-bracket tl"></span>
               <span class="join-corner-bracket tr"></span>
               <span class="join-corner-bracket bl"></span>
               <span class="join-corner-bracket br"></span>
-              <div class="qr-box">
-                <canvas id="host-qr-canvas" width="220" height="220"></canvas>
-              </div>
+              <div class="qr-box"><canvas id="host-qr-canvas" width="220" height="220"></canvas></div>
               <div id="host-scanner-wrap" class="scanner-wrap hidden" style="position:absolute; inset:0; background:rgba(6,8,12,0.96); border-radius:10px; justify-content:center; z-index:3;">
                 <video id="hostScanVideo" class="scanner-video" playsinline autoplay muted></video>
                 <button id="btn-host-stop-scan" class="btn btn-xs btn-secondary" type="button">Close</button>
@@ -1795,45 +1420,32 @@
             </div>
             <p id="host-rtc-status" class="status-line">Generating QR...</p>
           </div>
-
           <button id="btn-host-scan-friend" class="btn btn-primary btn-sm" type="button">📷 SCAN FRIEND QR (2)</button>
         </div>
 
-        <!-- Right: Players + Loadout + Ready/Start -->
         <div class="tac-panel" style="grid-column: span 1;">
           <div class="tac-panel-title">
             <span>CONNECTED PLAYERS</span>
             <small id="lobby-player-count">1 / 4</small>
           </div>
-
           <ul id="lobby-slots" class="slots-list"></ul>
-
           <div style="display:flex; flex-direction:column; gap:6px;">
             <label class="field-label">Weapon Loadout</label>
             <div id="weapon-cards" class="weapon-grid">
-              <button class="weapon-card active" data-weapon="pistol" type="button">
-                <strong>Deagle</strong><span>25 dmg • 12</span>
-              </button>
-              <button class="weapon-card" data-weapon="rifle" type="button">
-                <strong>MP5</strong><span>15 dmg • 30</span>
-              </button>
-              <button class="weapon-card" data-weapon="sniper" type="button">
-                <strong>Sniper</strong><span>80 dmg • 5</span>
-              </button>
+              <button class="weapon-card active" data-weapon="pistol" type="button"><strong>Deagle</strong><span>25 dmg • 12</span></button>
+              <button class="weapon-card" data-weapon="rifle" type="button"><strong>MP5</strong><span>15 dmg • 30</span></button>
+              <button class="weapon-card" data-weapon="sniper" type="button"><strong>Sniper</strong><span>80 dmg • 5</span></button>
             </div>
-
             <div id="team-selector-wrap" class="hidden">
               <div class="pill-group">
                 <button id="btn-team-red" class="pill team-red active" data-team="red" type="button">RED</button>
                 <button id="btn-team-blue" class="pill team-blue" data-team="blue" type="button">BLUE</button>
               </div>
             </div>
-
             <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:var(--muted);">
               <span id="lobby-map-meta">MAP: DUST YARD</span>
-              <span id="lobby-mode-meta">MODE: FFA</span>
+              <span id="lobby-mode-meta">ZONE: 50m</span>
             </div>
-
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
               <div class="quick-chat-row">
                 <button class="btn btn-xs quick-chat" data-msg="Ready!" type="button">Ready!</button>
@@ -1843,7 +1455,6 @@
               <div id="lobby-chat-feed" class="chat-feed"></div>
             </div>
           </div>
-
           <div class="lobby-actions-row">
             <button id="btn-toggle-ready" class="btn btn-secondary" type="button">READY</button>
             <button id="btn-start-match" class="btn-tac btn-tac-red hidden" type="button" disabled>
@@ -1885,6 +1496,7 @@
               <div id="hud-hp-text" class="hud-hp-text">100/100</div>
             </div>
           </div>
+          <div id="hud-ai-status" class="ai-status-pill">AI LOS: STANDBY</div>
           <div id="hud-voice-roster" class="voice-roster hidden" aria-label="Voice chat players"></div>
         </div>
 
@@ -1960,10 +1572,9 @@
       <div class="modal-card">
         <h3>HOW TO PLAY • كيف تلعب</h3>
         <ol class="steps-list">
-          <li><strong>SOLO:</strong> Play alone without WebRTC to test weapons, sound, mic &amp; hit FX.</li>
-          <li><strong>MULTIPLAYER:</strong> Host opens room and shows QR code.</li>
-          <li>Players scan Host QR, then Host taps <strong>SCAN FRIEND QR</strong>.</li>
-          <li>Rotate phone horizontal, aim camera, switch weapons, hold 🎙 to talk, and shoot!</li>
+          <li><strong>اصطياد الأشباح (Solo):</strong> أطياف تتحرك عشوائياً في الكاميرا بدون الحاجة لكاشف الأشخاص.</li>
+          <li><strong>Multiplayer / Ranked:</strong> يتطلب كاشف الأشخاص (AI LOS) لإثبات الرؤية المباشرة (يمنع الإصابة خلف الجدران) + نطاق الزون (Zone).</li>
+          <li><strong>الزون:</strong> إذا خرجت عن دائرة الزون في القتال بين اللاعبين، سيتناقص دمك تدريجياً!</li>
         </ol>
         <button id="btn-close-how" class="btn btn-danger" style="width:100%;" type="button">GOT IT</button>
       </div>
@@ -1980,302 +1591,308 @@
 
   <script>
     /**
-     * QRCodeEngine — Pure Vanilla JS QR Code Generator, Scanner & WebRTC SDP Codec
+     * =========================================================================
+     * 1. UNIFIED MAPS & MODES CONFIGURATION (Easily add new maps here!)
+     * =========================================================================
+     */
+    const MAPS_CONFIG = {
+      ghost_hunt: {
+        id: 'ghost_hunt',
+        name: 'اصطياد الأشباح',
+        tag: 'GHOST HUNT • SOLO',
+        isSolo: true,
+        targetType: 'ghost',     // Renders glowing animated ghosts
+        useAI: false,            // Ghosts are virtual AR entities (no person detector needed)
+        useZone: false,          // No shrinking GPS zone
+        defaultRoundSec: 180,
+        defaultZoneRadius: 50,
+        randomMotion: true
+      },
+      dust_yard: {
+        id: 'dust_yard',
+        name: 'Dust Yard',
+        tag: 'RANKED • DUST YARD',
+        isSolo: false,
+        targetType: 'player',
+        useAI: true,             // MediaPipe Person Detection (Line of Sight)
+        useZone: true,           // Active GPS Play Zone
+        defaultRoundSec: 180,
+        defaultZoneRadius: 50,
+        randomMotion: false
+      },
+      park: {
+        id: 'park',
+        name: 'Park',
+        tag: 'RANKED • PARK',
+        isSolo: false,
+        targetType: 'player',
+        useAI: true,
+        useZone: true,
+        defaultRoundSec: 300,
+        defaultZoneRadius: 100,
+        randomMotion: false
+      },
+      indoor: {
+        id: 'indoor',
+        name: 'Indoor',
+        tag: 'RANKED • INDOOR',
+        isSolo: false,
+        targetType: 'player',
+        useAI: true,
+        useZone: true,
+        defaultRoundSec: 180,
+        defaultZoneRadius: 30,
+        randomMotion: false
+      }
+    };
+
+    const getMapConfig = (mapId) => MAPS_CONFIG[mapId] || MAPS_CONFIG.dust_yard;
+
+    /**
+     * =========================================================================
+     * 2. MediaPipe Person Detector (Line of Sight / Anti-Wallhack)
+     * =========================================================================
+     */
+    const MediaPipeLOS = (() => {
+      let detector = null;
+      let visionModule = null;
+      let loading = false;
+      let ready = false;
+      let errorMsg = '';
+      let lastVideoTime = -1;
+      let detections = [];
+      let crosshairLocked = false;
+      let lockedBox = null;
+
+      async function init() {
+        if (ready || loading) return;
+        loading = true;
+        errorMsg = '';
+        updatePill('AI LOS: LOADING...', '');
+        try {
+          if (!visionModule) {
+            visionModule = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+          }
+          const { FilesetResolver, ObjectDetector } = visionModule;
+          const vision = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+          detector = await ObjectDetector.createFromOptions(vision, {
+            baseOptions: {
+              modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite',
+              delegate: 'GPU'
+            },
+            runningMode: 'VIDEO',
+            scoreThreshold: 0.35,
+            categoryAllowlist: ['person'],
+            maxResults: 5
+          });
+          ready = true;
+          updatePill('AI LOS: ACTIVE', 'ready');
+        } catch (err) {
+          errorMsg = 'OFFLINE / NO AI';
+          updatePill('AI LOS: OFFLINE', '');
+        } finally {
+          loading = false;
+        }
+      }
+
+      function updatePill(text, cls) {
+        const el = document.getElementById('hud-ai-status');
+        if (!el) return;
+        el.textContent = text;
+        el.className = 'ai-status-pill' + (cls ? ' ' + cls : '');
+      }
+
+      function detectFrame(videoEl, zoomScale = 1, active = true) {
+        if (!active) {
+          detections = [];
+          crosshairLocked = false;
+          lockedBox = null;
+          return;
+        }
+        if (!ready || !detector || !videoEl || videoEl.readyState < 2) {
+          detections = [];
+          crosshairLocked = false;
+          lockedBox = null;
+          return;
+        }
+        if (videoEl.currentTime === lastVideoTime) return;
+        lastVideoTime = videoEl.currentTime;
+
+        try {
+          const result = detector.detectForVideo(videoEl, performance.now());
+          const vw = videoEl.videoWidth || 1;
+          const vh = videoEl.videoHeight || 1;
+          detections = [];
+          crosshairLocked = false;
+          lockedBox = null;
+
+          if (result && result.detections) {
+            for (const det of result.detections) {
+              const bb = det.boundingBox;
+              if (!bb) continue;
+              const nx1 = bb.originX / vw;
+              const ny1 = bb.originY / vh;
+              const nx2 = (bb.originX + bb.width) / vw;
+              const ny2 = (bb.originY + bb.height) / vh;
+              const score = det.categories && det.categories[0] ? det.categories[0].score : 0;
+
+              const cx = 0.5, cy = 0.5;
+              const padX = Math.max(0.02, 0.04 / zoomScale);
+              const padY = Math.max(0.02, 0.04 / zoomScale);
+              const isHit = cx >= (nx1 - padX) && cx <= (nx2 + padX) && cy >= (ny1 - padY) && cy <= (ny2 + padY);
+
+              const boxObj = { nx1, ny1, nx2, ny2, score, isHit };
+              detections.push(boxObj);
+              if (isHit) {
+                crosshairLocked = true;
+                lockedBox = boxObj;
+              }
+            }
+          }
+
+          if (crosshairLocked) updatePill('AI LOS: PERSON LOCKED', 'locked');
+          else if (detections.length > 0) updatePill(`AI LOS: ${detections.length} VISIBLE`, 'ready');
+          else updatePill('AI LOS: NO PERSON', 'ready');
+        } catch (_) {}
+      }
+
+      return {
+        init,
+        detectFrame,
+        isReady: () => ready,
+        hasLineOfSight: () => crosshairLocked,
+        getDetections: () => detections,
+        setGhostMode: () => updatePill('👻 GHOST HUNT (NO AI)', 'ghost')
+      };
+    })();
+
+    /**
+     * =========================================================================
+     * 3. QRCodeEngine — Pure Vanilla JS QR Code Generator, Scanner & WebRTC Codec
+     * =========================================================================
      */
     const QRCodeEngine = (() => {
-      const EXP = new Array(512);
-      const LOG = new Array(256);
+      const EXP = new Array(512), LOG = new Array(256);
       let x = 1;
-      for (let i = 0; i < 255; i++) {
-        EXP[i] = x;
-        LOG[x] = i;
-        x <<= 1;
-        if (x & 0x100) x ^= 0x11d;
-      }
+      for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
       for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-
       const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]]);
-
-      function polyMul(p, q) {
+      const polyMul = (p, q) => {
         const res = new Array(p.length + q.length - 1).fill(0);
-        for (let i = 0; i < p.length; i++) {
-          for (let j = 0; j < q.length; j++) res[i + j] ^= gfMul(p[i], q[j]);
-        }
+        for (let i = 0; i < p.length; i++) for (let j = 0; j < q.length; j++) res[i + j] ^= gfMul(p[i], q[j]);
         return res;
-      }
-
-      function rsEncode(data, ecLen) {
+      };
+      const rsEncode = (data, ecLen) => {
         let gen = [1];
         for (let i = 0; i < ecLen; i++) gen = polyMul(gen, [1, EXP[i]]);
         const msg = data.concat(new Array(ecLen).fill(0));
         for (let i = 0; i < data.length; i++) {
           const coef = msg[i];
-          if (coef !== 0) {
-            for (let j = 0; j < gen.length; j++) msg[i + j] ^= gfMul(gen[j], coef);
-          }
+          if (coef !== 0) for (let j = 0; j < gen.length; j++) msg[i + j] ^= gfMul(gen[j], coef);
         }
         return msg.slice(data.length);
-      }
-
+      };
       const ECL_BITS = { L: 1, M: 0, Q: 3, H: 2 };
       const RS_TABLE = {
-        L: [
-          null,
-          [7,1,19,0,0],[10,1,34,0,0],[15,1,55,0,0],[20,1,80,0,0],[26,1,108,0,0],
-          [18,2,68,0,0],[20,2,78,0,0],[24,2,97,0,0],[30,2,116,0,0],[18,2,68,2,69],
-          [20,4,81,0,0],[24,2,92,2,93],[26,4,107,0,0],[30,3,115,1,116],[22,5,87,1,88],
-          [24,5,98,1,99],[28,1,107,5,108],[30,5,120,1,121],[28,3,113,4,114],[28,3,107,5,108],
-          [28,4,116,4,117],[28,2,111,7,112],[30,4,121,5,122],[30,6,117,4,118],[26,8,106,4,107]
-        ],
-        M: [
-          null,
-          [10,1,16,0,0],[16,1,28,0,0],[26,1,44,0,0],[18,2,32,0,0],[24,2,43,0,0],
-          [16,4,27,0,0],[18,4,31,0,0],[22,2,38,2,39],[22,3,36,2,37],[26,4,43,1,44],
-          [30,1,50,4,51],[22,6,36,2,37],[22,8,37,1,38],[24,4,40,5,41],[24,5,41,5,42],
-          [28,7,45,3,46],[28,10,46,1,47],[26,9,43,4,44],[26,3,44,11,45],[26,3,41,13,42],
-          [26,17,42,0,0],[28,17,46,0,0],[28,4,47,14,48],[28,6,45,14,46],[28,8,47,13,48]
-        ],
-        Q: [
-          null,
-          [13,1,13,0,0],[22,1,22,0,0],[18,2,17,0,0],[26,2,24,0,0],[18,2,15,2,16],
-          [24,4,19,0,0],[18,2,14,4,15],[22,4,18,2,19],[20,4,16,4,17],[24,6,19,2,20],
-          [28,4,22,4,23],[26,4,20,6,21],[24,8,20,4,21],[20,11,16,5,17],[30,5,24,7,25],
-          [24,15,19,2,20],[28,1,22,15,23],[28,17,22,1,23],[26,17,21,4,22],[30,15,24,5,25],
-          [28,17,22,6,23],[30,7,24,16,25],[30,11,24,14,25],[30,11,24,16,25],[30,7,24,22,25]
-        ],
-        H: [
-          null,
-          [17,1,9,0,0],[28,1,16,0,0],[22,2,13,0,0],[16,4,9,0,0],[22,2,11,2,12],
-          [28,4,15,0,0],[26,4,13,1,14],[26,4,14,2,15],[24,4,12,4,13],[28,6,15,2,16],
-          [24,3,12,8,13],[28,7,14,4,15],[22,12,11,4,12],[24,11,12,5,13],[24,11,12,7,13],
-          [30,3,15,13,16],[28,2,14,17,15],[28,2,14,19,15],[26,9,13,16,14],[28,15,15,10,16],
-          [30,19,16,6,17],[24,34,13,0,0],[30,16,15,14,16],[30,30,16,2,17],[30,22,15,13,16]
-        ]
+        L: [null,[7,1,19,0,0],[10,1,34,0,0],[15,1,55,0,0],[20,1,80,0,0],[26,1,108,0,0],[18,2,68,0,0],[20,2,78,0,0],[24,2,97,0,0],[30,2,116,0,0],[18,2,68,2,69],[20,4,81,0,0],[24,2,92,2,93],[26,4,107,0,0],[30,3,115,1,116],[22,5,87,1,88],[24,5,98,1,99],[28,1,107,5,108],[30,5,120,1,121],[28,3,113,4,114],[28,3,107,5,108],[28,4,116,4,117],[28,2,111,7,112],[30,4,121,5,122],[30,6,117,4,118],[26,8,106,4,107]],
+        M: [null,[10,1,16,0,0],[16,1,28,0,0],[26,1,44,0,0],[18,2,32,0,0],[24,2,43,0,0],[16,4,27,0,0],[18,4,31,0,0],[22,2,38,2,39],[22,3,36,2,37],[26,4,43,1,44],[30,1,50,4,51],[22,6,36,2,37],[22,8,37,1,38],[24,4,40,5,41],[24,5,41,5,42],[28,7,45,3,46],[28,10,46,1,47],[26,9,43,4,44],[26,3,44,11,45],[26,3,41,13,42],[26,17,42,0,0],[28,17,46,0,0],[28,4,47,14,48],[28,6,45,14,46],[28,8,47,13,48]],
+        Q: [null,[13,1,13,0,0],[22,1,22,0,0],[18,2,17,0,0],[26,2,24,0,0],[18,2,15,2,16],[24,4,19,0,0],[18,2,14,4,15],[22,4,18,2,19],[20,4,16,4,17],[24,6,19,2,20],[28,4,22,4,23],[26,4,20,6,21],[24,8,20,4,21],[20,11,16,5,17],[30,5,24,7,25],[24,15,19,2,20],[28,1,22,15,23],[28,17,22,1,23],[26,17,21,4,22],[30,15,24,5,25],[28,17,22,6,23],[30,7,24,16,25],[30,11,24,14,25],[30,11,24,16,25],[30,7,24,22,25]],
+        H: [null,[17,1,9,0,0],[28,1,16,0,0],[22,2,13,0,0],[16,4,9,0,0],[22,2,11,2,12],[28,4,15,0,0],[26,4,13,1,14],[26,4,14,2,15],[24,4,12,4,13],[28,6,15,2,16],[24,3,12,8,13],[28,7,14,4,15],[22,12,11,4,12],[24,11,12,5,13],[24,11,12,7,13],[30,3,15,13,16],[28,2,14,17,15],[28,2,14,19,15],[26,9,13,16,14],[28,15,15,10,16],[30,19,16,6,17],[24,34,13,0,0],[30,16,15,14,16],[30,30,16,2,17],[30,22,15,13,16]]
       };
-      const ALIGN_POS = [
-        null, [], [6,18], [6,22], [6,26], [6,30], [6,34],
-        [6,22,38], [6,24,42], [6,26,46], [6,28,50], [6,30,54], [6,32,58], [6,34,62],
-        [6,26,46,66], [6,26,48,70], [6,26,50,74], [6,30,54,78], [6,30,56,82], [6,30,58,86], [6,34,62,90],
-        [6,28,50,72,94], [6,26,50,74,98], [6,30,54,78,102], [6,28,54,80,106], [6,32,58,84,110]
-      ];
-
-      const totalDataCodewords = (version, ecl) => {
-        const [, g1b, g1d, g2b, g2d] = RS_TABLE[ecl][version];
-        return g1b * g1d + g2b * g2d;
-      };
-
-      const selectVersion = (byteLen, ecl, minVersion = 1) => {
-        for (let v = Math.max(1, minVersion); v <= 25; v++) {
-          const countBits = v <= 9 ? 8 : 16;
-          if (4 + countBits + byteLen * 8 <= totalDataCodewords(v, ecl) * 8) return v;
-        }
-        return -1;
-      };
-
+      const ALIGN_POS = [null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110]];
+      const totalDataCodewords = (v, e) => { const [, g1b, g1d, g2b, g2d] = RS_TABLE[e][v]; return g1b * g1d + g2b * g2d; };
+      const selectVersion = (byteLen, ecl) => { for (let v = 1; v <= 25; v++) if (4 + (v <= 9 ? 8 : 16) + byteLen * 8 <= totalDataCodewords(v, ecl) * 8) return v; return -1; };
       function makeDataCodewords(bytes, version, ecl) {
-        const bits = [];
-        const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
-        push(0b0100, 4);
-        push(bytes.length, version <= 9 ? 8 : 16);
-        for (const b of bytes) push(b, 8);
+        const bits = []; const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        push(4, 4); push(bytes.length, version <= 9 ? 8 : 16); for (const b of bytes) push(b, 8);
         const capBits = totalDataCodewords(version, ecl) * 8;
-        push(0, Math.min(4, capBits - bits.length));
-        while (bits.length % 8 !== 0) bits.push(0);
-        const data = [];
-        for (let i = 0; i < bits.length; i += 8) {
-          let byte = 0;
-          for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
-          data.push(byte);
-        }
-        const target = totalDataCodewords(version, ecl);
-        let toggle = true;
-        while (data.length < target) {
-          data.push(toggle ? 0xec : 0x11);
-          toggle = !toggle;
-        }
+        push(0, Math.min(4, capBits - bits.length)); while (bits.length % 8 !== 0) bits.push(0);
+        const data = []; for (let i = 0; i < bits.length; i += 8) { let byte = 0; for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j]; data.push(byte); }
+        const target = totalDataCodewords(version, ecl); let toggle = true;
+        while (data.length < target) { data.push(toggle ? 0xec : 0x11); toggle = !toggle; }
         return data;
       }
-
       function interleave(data, version, ecl) {
         const [ecLen, g1b, g1d, g2b, g2d] = RS_TABLE[ecl][version];
-        const blocks = [], ecBlocks = [];
-        let offset = 0;
-        for (let i = 0; i < g1b; i++) {
-          const blk = data.slice(offset, offset + g1d); offset += g1d;
-          blocks.push(blk); ecBlocks.push(rsEncode(blk, ecLen));
-        }
-        for (let i = 0; i < g2b; i++) {
-          const blk = data.slice(offset, offset + g2d); offset += g2d;
-          blocks.push(blk); ecBlocks.push(rsEncode(blk, ecLen));
-        }
-        const out = [];
-        const maxLen = Math.max(g1d, g2d);
+        const blocks = [], ecBlocks = []; let offset = 0;
+        for (let i = 0; i < g1b; i++) { const blk = data.slice(offset, offset + g1d); offset += g1d; blocks.push(blk); ecBlocks.push(rsEncode(blk, ecLen)); }
+        for (let i = 0; i < g2b; i++) { const blk = data.slice(offset, offset + g2d); offset += g2d; blocks.push(blk); ecBlocks.push(rsEncode(blk, ecLen)); }
+        const out = []; const maxLen = Math.max(g1d, g2d);
         for (let i = 0; i < maxLen; i++) for (const b of blocks) if (i < b.length) out.push(b[i]);
         for (let i = 0; i < ecLen; i++) for (const e of ecBlocks) out.push(e[i]);
         return out;
       }
-
-      function bchFormat(ecl, mask) {
-        const data = (ECL_BITS[ecl] << 3) | mask;
-        let rem = data << 10;
-        for (let i = 14; i >= 10; i--) if ((rem >> i) & 1) rem ^= 0b10100110111 << (i - 10);
-        return ((data << 10) | rem) ^ 0b101010000010010;
-      }
-
-      function bchVersion(version) {
-        let rem = version << 12;
-        for (let i = 17; i >= 12; i--) if ((rem >> i) & 1) rem ^= 0b1111100100101 << (i - 12);
-        return (version << 12) | rem;
-      }
-
+      const bchFormat = (ecl, mask) => { const data = (ECL_BITS[ecl] << 3) | mask; let rem = data << 10; for (let i = 14; i >= 10; i--) if ((rem >> i) & 1) rem ^= 0b10100110111 << (i - 10); return ((data << 10) | rem) ^ 0b101010000010010; };
+      const bchVersion = (v) => { let rem = v << 12; for (let i = 17; i >= 12; i--) if ((rem >> i) & 1) rem ^= 0b1111100100101 << (i - 12); return (v << 12) | rem; };
       function buildBaseMatrix(version) {
         const size = version * 4 + 17;
         const mat = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
         const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
         const setFunc = (r, c, val) => { mat[r][c] = val ? 1 : 0; isFunc[r][c] = 1; };
-
         const placeFinder = (tr, tc) => {
-          for (let r = -1; r <= 7; r++) {
-            for (let c = -1; c <= 7; c++) {
-              const rr = tr + r, cc = tc + c;
-              if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-              const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
-              setFunc(rr, cc, inOuter && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)));
-            }
+          for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+            const rr = tr + r, cc = tc + c; if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            setFunc(rr, cc, r >= 0 && r <= 6 && c >= 0 && c <= 6 && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)));
           }
         };
-        placeFinder(0, 0);
-        placeFinder(0, size - 7);
-        placeFinder(size - 7, 0);
-
-        const pos = ALIGN_POS[version];
-        for (const r of pos) {
-          for (const c of pos) {
-            if (isFunc[r][c]) continue;
-            for (let dr = -2; dr <= 2; dr++) {
-              for (let dc = -2; dc <= 2; dc++) setFunc(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
-            }
-          }
+        placeFinder(0, 0); placeFinder(0, size - 7); placeFinder(size - 7, 0);
+        for (const r of ALIGN_POS[version]) for (const c of ALIGN_POS[version]) {
+          if (isFunc[r][c]) continue;
+          for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setFunc(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
         }
-        for (let i = 8; i < size - 8; i++) {
-          if (!isFunc[6][i]) setFunc(6, i, i % 2 === 0);
-          if (!isFunc[i][6]) setFunc(i, 6, i % 2 === 0);
-        }
+        for (let i = 8; i < size - 8; i++) { if (!isFunc[6][i]) setFunc(6, i, i % 2 === 0); if (!isFunc[i][6]) setFunc(i, 6, i % 2 === 0); }
         setFunc(4 * version + 9, 8, 1);
-        for (let i = 0; i < 9; i++) {
-          if (i !== 6) {
-            if (!isFunc[8][i]) setFunc(8, i, 0);
-            if (!isFunc[i][8]) setFunc(i, 8, 0);
-          }
-        }
-        for (let i = 0; i < 8; i++) {
-          if (!isFunc[8][size - 1 - i]) setFunc(8, size - 1 - i, 0);
-          if (!isFunc[size - 1 - i][8]) setFunc(size - 1 - i, 8, 0);
-        }
-        if (version >= 7) {
-          const vi = bchVersion(version);
-          for (let i = 0; i < 18; i++) {
-            const bit = (vi >> i) & 1;
-            const a = size - 11 + (i % 3), b = Math.floor(i / 3);
-            setFunc(a, b, bit);
-            setFunc(b, a, bit);
-          }
-        }
+        for (let i = 0; i < 9; i++) if (i !== 6) { if (!isFunc[8][i]) setFunc(8, i, 0); if (!isFunc[i][8]) setFunc(i, 8, 0); }
+        for (let i = 0; i < 8; i++) { if (!isFunc[8][size - 1 - i]) setFunc(8, size - 1 - i, 0); if (!isFunc[size - 1 - i][8]) setFunc(size - 1 - i, 8, 0); }
+        if (version >= 7) { const vi = bchVersion(version); for (let i = 0; i < 18; i++) { const bit = (vi >> i) & 1; setFunc(size - 11 + (i % 3), Math.floor(i / 3), bit); setFunc(Math.floor(i / 3), size - 11 + (i % 3), bit); } }
         return { mat, isFunc, size };
       }
-
       function applyFormat(mat, size, ecl, mask) {
-        const f = bchFormat(ecl, mask);
-        const bit = (i) => (f >> i) & 1;
+        const f = bchFormat(ecl, mask); const bit = (i) => (f >> i) & 1;
         for (let i = 0; i <= 5; i++) mat[8][i] = bit(14 - i);
         mat[8][7] = bit(8); mat[8][8] = bit(7); mat[7][8] = bit(6);
         for (let i = 9; i < 15; i++) mat[14 - i][8] = bit(14 - i);
         for (let i = 0; i < 7; i++) mat[size - 1 - i][8] = bit(14 - i);
         for (let i = 7; i < 15; i++) mat[8][size - 15 + i] = bit(14 - i);
       }
-
-      function maskCond(mask, r, c) {
-        switch (mask) {
-          case 0: return (r + c) % 2 === 0;
-          case 1: return r % 2 === 0;
-          case 2: return c % 3 === 0;
-          case 3: return (r + c) % 3 === 0;
-          case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
-          case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
-          case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
-          case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
-        }
-        return false;
-      }
-
+      const maskCond = (m, r, c) => [()=>(r+c)%2===0,()=>r%2===0,()=>c%3===0,()=>(r+c)%3===0,()=>(Math.floor(r/2)+Math.floor(c/3))%2===0,()=>((r*c)%2)+((r*c)%3)===0,()=>(((r*c)%2)+((r*c)%3))%2===0,()=>(((r+c)%2)+((r*c)%3))%2===0][m]();
       function placeData(mat, isFunc, size, codewords, mask) {
-        const bits = [];
-        for (const cw of codewords) for (let i = 7; i >= 0; i--) bits.push((cw >> i) & 1);
+        const bits = []; for (const cw of codewords) for (let i = 7; i >= 0; i--) bits.push((cw >> i) & 1);
         let bitIdx = 0, upward = true;
         for (let col = size - 1; col >= 1; col -= 2) {
           if (col === 6) col--;
           for (let i = 0; i < size; i++) {
             const row = upward ? size - 1 - i : i;
             for (let dx = 0; dx < 2; dx++) {
-              const c = col - dx;
-              if (isFunc[row][c]) continue;
-              let b = bitIdx < bits.length ? bits[bitIdx++] : 0;
-              if (maskCond(mask, row, c)) b ^= 1;
-              mat[row][c] = b;
+              const c = col - dx; if (isFunc[row][c]) continue;
+              mat[row][c] = (bitIdx < bits.length ? bits[bitIdx++] : 0) ^ (maskCond(mask, row, c) ? 1 : 0);
             }
           }
           upward = !upward;
         }
       }
-
       function calcPenalty(mat, size) {
         let p = 0;
-        const check = (get) => {
-          let prev = get(0), run = 1;
-          for (let i = 1; i < size; i++) {
-            const v = get(i);
-            if (v === prev) run++;
-            else { if (run >= 5) p += run - 2; prev = v; run = 1; }
-          }
-          if (run >= 5) p += run - 2;
-        };
+        const check = (get) => { let prev = get(0), run = 1; for (let i = 1; i < size; i++) { const v = get(i); if (v === prev) run++; else { if (run >= 5) p += run - 2; prev = v; run = 1; } } if (run >= 5) p += run - 2; };
         for (let r = 0; r < size; r++) check((c) => mat[r][c]);
         for (let c = 0; c < size; c++) check((r) => mat[r][c]);
-        for (let r = 0; r < size - 1; r++) {
-          for (let c = 0; c < size - 1; c++) {
-            const v = mat[r][c];
-            if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) p += 3;
-          }
-        }
-        let dark = 0;
-        for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (mat[r][c]) dark++;
-        p += Math.floor(Math.abs((dark * 100) / (size * size) - 50) / 5) * 10;
-        return p;
+        for (let r = 0; r < size - 1; r++) for (let c = 0; c < size - 1; c++) { const v = mat[r][c]; if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) p += 3; }
+        let dark = 0; for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (mat[r][c]) dark++;
+        return p + Math.floor(Math.abs((dark * 100) / (size * size) - 50) / 5) * 10;
       }
-
-      function renderToCanvas(canvas, qr, { size = 240, quietZone = 4, fgColor = "#000000", bgColor = "#ffffff" } = {}) {
+      function renderToCanvas(canvas, qr, { size = 240, quietZone = 4 } = {}) {
         const total = qr.modules + quietZone * 2;
         const cell = Math.max(2, Math.floor(size / total));
-        const finalPx = cell * total;
-        canvas.width = finalPx;
-        canvas.height = finalPx;
-        const ctx = canvas.getContext("2d");
-        ctx.imageSmoothingEnabled = false;
-        ctx.fillStyle = bgColor;
-        ctx.fillRect(0, 0, finalPx, finalPx);
-        ctx.fillStyle = fgColor;
-        for (let r = 0; r < qr.modules; r++) {
-          for (let c = 0; c < qr.modules; c++) {
-            if (qr.matrix[r][c]) ctx.fillRect((c + quietZone) * cell, (r + quietZone) * cell, cell, cell);
-          }
-        }
+        canvas.width = cell * total; canvas.height = cell * total;
+        const ctx = canvas.getContext("2d"); ctx.imageSmoothingEnabled = false;
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#000";
+        for (let r = 0; r < qr.modules; r++) for (let c = 0; c < qr.modules; c++) if (qr.matrix[r][c]) ctx.fillRect((c + quietZone) * cell, (r + quietZone) * cell, cell, cell);
       }
-
       function generate(text, options = {}) {
-        const { ecl = "L", size = 240, quietZone = 4, fgColor = "#000000", bgColor = "#ffffff", canvas = null } = options;
+        const { ecl = "L", size = 240, quietZone = 4, canvas = null } = options;
         const bytes = Array.from(new TextEncoder().encode(text));
-        const version = selectVersion(bytes.length, ecl, 1);
-        if (version === -1) throw new Error("QR payload too large.");
+        const version = selectVersion(bytes.length, ecl);
         const interleaved = interleave(makeDataCodewords(bytes, version, ecl), version, ecl);
         const base = buildBaseMatrix(version);
         let bestMask = 0, bestPenalty = Infinity, bestMatrix = null;
@@ -2286,101 +1903,72 @@
           const p = calcPenalty(mat, base.size);
           if (p < bestPenalty) { bestPenalty = p; bestMask = m; bestMatrix = mat; }
         }
-        const result = { matrix: bestMatrix, modules: base.size, version, mask: bestMask, ecl };
-        if (canvas) renderToCanvas(canvas, result, { size, quietZone, fgColor, bgColor });
+        const result = { matrix: bestMatrix, modules: base.size };
+        if (canvas) renderToCanvas(canvas, result, { size, quietZone });
         return result;
       }
-
       async function compressSDP(desc, oid = '') {
         const json = JSON.stringify({ t: desc.type[0], s: desc.sdp, oid });
         if (typeof CompressionStream === 'function') {
           const stream = new Blob([json]).stream().pipeThrough(new CompressionStream("deflate-raw"));
-          const buf = await new Response(stream).arrayBuffer();
-          const bytes = new Uint8Array(buf);
-          let bin = "";
-          for (let i = 0; i < bytes.byteLength; i++) bin += String.fromCharCode(bytes[i]);
+          const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+          let bin = ""; for (let i = 0; i < bytes.byteLength; i++) bin += String.fromCharCode(bytes[i]);
           return "Z:" + btoa(bin);
         }
         return "J:" + btoa(unescape(encodeURIComponent(json)));
       }
-
       async function decompressSDP(raw) {
-        const text = raw.trim();
-        let data;
+        const text = raw.trim(); let data;
         if (text.startsWith("Z:")) {
-          const bin = atob(text.slice(2));
-          const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+          const bytes = Uint8Array.from(atob(text.slice(2)), (c) => c.charCodeAt(0));
           const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
           data = JSON.parse(await new Response(stream).text());
         } else if (text.startsWith("J:")) {
           data = JSON.parse(decodeURIComponent(escape(atob(text.slice(2)))));
-        } else {
-          data = JSON.parse(text);
-        }
-        if (data.t && data.s) return { type: data.t === "o" ? "offer" : "answer", sdp: data.s, oid: data.oid || '' };
-        return data.sdp || data;
+        } else data = JSON.parse(text);
+        return data.t && data.s ? { type: data.t === "o" ? "offer" : "answer", sdp: data.s, oid: data.oid || '' } : data;
       }
-
-      async function startScanner(videoEl, { facingMode = "environment", onDetect } = {}) {
-        if (!("BarcodeDetector" in window)) {
-          throw new Error("BarcodeDetector not supported.");
-        }
+      async function startScanner(videoEl, { onDetect } = {}) {
+        if (!("BarcodeDetector" in window)) throw new Error("BarcodeDetector not supported.");
         const detector = new BarcodeDetector({ formats: ["qr_code"] });
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: facingMode }, width: { ideal: 1280 }, height: { ideal: 720 } },
-          audio: false
-        });
-        videoEl.srcObject = stream;
-        await videoEl.play();
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+        videoEl.srcObject = stream; await videoEl.play();
         let active = true;
-        const stop = () => {
-          active = false;
-          stream.getTracks().forEach((t) => t.stop());
-          videoEl.srcObject = null;
-        };
+        const stop = () => { active = false; stream.getTracks().forEach((t) => t.stop()); videoEl.srcObject = null; };
         const loop = async () => {
           if (!active) return;
           if (videoEl.readyState >= 2) {
             try {
               const codes = await detector.detect(videoEl);
-              if (codes.length > 0 && codes[0].rawValue) {
-                stop();
-                if (onDetect) onDetect(codes[0].rawValue);
-                return;
-              }
+              if (codes.length > 0 && codes[0].rawValue) { stop(); if (onDetect) onDetect(codes[0].rawValue); return; }
             } catch (_) {}
           }
           requestAnimationFrame(loop);
         };
-        loop();
-        return stop;
+        loop(); return stop;
       }
-
       function waitForIceComplete(pc) {
         if (pc.iceGatheringState === "complete") return Promise.resolve();
         return new Promise((resolve) => {
           const timer = setTimeout(resolve, 1600);
           pc.addEventListener("icegatheringstatechange", function onChange() {
-            if (pc.iceGatheringState === "complete") {
-              clearTimeout(timer);
-              pc.removeEventListener("icegatheringstatechange", onChange);
-              resolve();
-            }
+            if (pc.iceGatheringState === "complete") { clearTimeout(timer); pc.removeEventListener("icegatheringstatechange", onChange); resolve(); }
           });
         });
       }
-
       return { generate, compressSDP, decompressSDP, startScanner, waitForIceComplete };
     })();
 
+    /**
+     * =========================================================================
+     * 4. CORE GAME LOGIC
+     * =========================================================================
+     */
     (() => {
       'use strict';
 
       const AVATAR_COLORS = ['#e31b23', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#f97316'];
-      const RADAR_MAX_METERS = 50;
-      const MIN_ZOOM = 1.5;
-      const MAX_ZOOM = 4.5;
-      const ZOOM_STEP = 0.5;
+      const MIN_ZOOM = 1.5, MAX_ZOOM = 4.5, ZOOM_STEP = 0.5;
       const WEAPONS = {
         pistol: { name: 'DEAGLE', dmg: 25, ammo: 12, cooldown: 480, auto: false, reloadMs: 1400 },
         rifle:  { name: 'MP5',    dmg: 15, ammo: 30, cooldown: 125, auto: true,  reloadMs: 1800 },
@@ -2401,9 +1989,17 @@
         name: safeStorageGet('sa_name') || 'Player',
         color: AVATAR_COLORS[0],
         roomCode: genRoomCode(),
-        settings: { maxPlayers: 4, mode: 'ffa', roundSec: 180, hp: 100, map: 'Dust Yard' },
+        settings: {
+          maxPlayers: 4,
+          mode: 'ffa',
+          roundSec: 180,
+          hp: 100,
+          mapId: 'dust_yard',
+          zoneRadius: 50
+        },
+        zoneCenter: { lat: null, lng: null },
         players: [],
-        soloTargets: [],
+        ghostTargets: [],
         myWeapon: 'pistol',
         myTeam: 'red',
         myReady: false,
@@ -2424,6 +2020,7 @@
         gpsWatchId: null,
         lastShotAt: 0,
         lastPosSentAt: 0,
+        lastZoneDmgAt: 0,
         firingHeld: false,
         muzzleUntil: 0,
         hitMarkerUntil: 0,
@@ -2431,7 +2028,7 @@
         matchTimer: 180,
         matchInterval: null,
         heartbeatInterval: null,
-        soloAiInterval: null,
+        ghostAiInterval: null,
         peers: new Map(),
         pendingOffers: new Map(),
         currentOfferId: null,
@@ -2450,28 +2047,15 @@
       };
 
       const getMe = () => state.players.find((p) => p.id === state.playerId);
-
-      function getCurrentAmmo() {
-        return state.ammoByWeapon[state.myWeapon] ?? WEAPONS[state.myWeapon].ammo;
-      }
-
-      function setCurrentAmmo(val) {
-        state.ammoByWeapon[state.myWeapon] = Math.max(0, Math.min(WEAPONS[state.myWeapon].ammo, val));
-      }
+      const currentMap = () => getMapConfig(state.settings.mapId);
+      const getCurrentAmmo = () => state.ammoByWeapon[state.myWeapon] ?? WEAPONS[state.myWeapon].ammo;
+      const setCurrentAmmo = (val) => { state.ammoByWeapon[state.myWeapon] = Math.max(0, Math.min(WEAPONS[state.myWeapon].ammo, val)); };
 
       function setZoomLevel(nextZoom) {
         state.zoomLevel = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number(nextZoom.toFixed(1))));
-        const valEl = $('scope-zoom-val');
-        if (valEl) valEl.textContent = `${state.zoomLevel.toFixed(1)}x`;
-        const rangeEl = $('scope-zoom-range');
-        if (rangeEl && Number(rangeEl.value) !== state.zoomLevel) {
-          rangeEl.value = String(state.zoomLevel);
-        }
-        const ringEl = $('scope-ring');
-        if (ringEl) {
-          const ringScale = 1 + (state.zoomLevel - MIN_ZOOM) * 0.08;
-          ringEl.style.transform = `scale(${Math.min(1.22, ringScale)})`;
-        }
+        const valEl = $('scope-zoom-val'); if (valEl) valEl.textContent = `${state.zoomLevel.toFixed(1)}x`;
+        const rangeEl = $('scope-zoom-range'); if (rangeEl && Number(rangeEl.value) !== state.zoomLevel) rangeEl.value = String(state.zoomLevel);
+        const ringEl = $('scope-ring'); if (ringEl) ringEl.style.transform = `scale(${Math.min(1.22, 1 + (state.zoomLevel - MIN_ZOOM) * 0.08)})`;
       }
 
       function updateAdsVignette() {
@@ -2481,32 +2065,19 @@
       }
 
       async function enterFullscreen() {
-        try {
-          if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-            await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
-          }
-        } catch (_) {}
+        try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); } catch (_) {}
         syncOrientationLock();
       }
-
       async function syncOrientationLock() {
-        try {
-          if (screen.orientation && screen.orientation.lock) {
-            await screen.orientation.lock('landscape');
-          }
-        } catch (_) {}
+        try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch (_) {}
         checkOrientationGuard();
       }
-
       function checkOrientationGuard() {
         if (state.permissionPromptActive || Date.now() < state.permissionGuardUntil) return;
         $('rotate-guard').classList.add('hidden');
         resizeGameCanvas();
       }
-
-      function isPermissionLocked() {
-        return state.permissionPromptActive || Date.now() < state.permissionGuardUntil;
-      }
+      const isPermissionLocked = () => state.permissionPromptActive || Date.now() < state.permissionGuardUntil;
 
       function showScreen(id) {
         if (isPermissionLocked() && id === 'screen-splash') return;
@@ -2523,6 +2094,12 @@
           startCamera();
           startSensors();
           startGPS();
+          const mapCfg = currentMap();
+          if (mapCfg.useAI) {
+            MediaPipeLOS.init();
+          } else {
+            MediaPipeLOS.setGhostMode();
+          }
           startRenderLoop();
           renderVoiceRoster();
         } else {
@@ -2542,266 +2119,133 @@
 
       function playWeaponSound(weaponKey) {
         ensureAudio();
-        const ctx = state.audioCtx;
-        if (!ctx) return;
+        const ctx = state.audioCtx; if (!ctx) return;
         const now = ctx.currentTime;
-
         const dur = weaponKey === 'sniper' ? 0.55 : weaponKey === 'rifle' ? 0.16 : 0.22;
         const bufSize = Math.floor(ctx.sampleRate * dur);
         const noiseBuf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
         const data = noiseBuf.getChannelData(0);
-        for (let i = 0; i < bufSize; i++) {
-          const env = Math.exp(-i / (bufSize * (weaponKey === 'sniper' ? 0.22 : 0.18)));
-          data[i] = (Math.random() * 2 - 1) * env;
-        }
-
-        const crack = ctx.createBufferSource();
-        crack.buffer = noiseBuf;
-        const hpFilter = ctx.createBiquadFilter();
-        hpFilter.type = 'bandpass';
-        hpFilter.frequency.setValueAtTime(weaponKey === 'sniper' ? 950 : weaponKey === 'rifle' ? 1900 : 1500, now);
-        hpFilter.Q.value = weaponKey === 'sniper' ? 0.7 : 1.1;
-        const crackGain = ctx.createGain();
-        crackGain.gain.setValueAtTime(weaponKey === 'sniper' ? 0.75 : weaponKey === 'rifle' ? 0.42 : 0.5, now);
-        crackGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-        crack.connect(hpFilter);
-        hpFilter.connect(crackGain);
-        crackGain.connect(ctx.destination);
-        crack.start(now);
-
-        const osc = ctx.createOscillator();
-        const oGain = ctx.createGain();
-        osc.type = weaponKey === 'sniper' ? 'sawtooth' : 'triangle';
-        osc.frequency.setValueAtTime(weaponKey === 'sniper' ? 160 : weaponKey === 'rifle' ? 210 : 260, now);
-        osc.frequency.exponentialRampToValueAtTime(32, now + (weaponKey === 'sniper' ? 0.34 : 0.11));
-        oGain.gain.setValueAtTime(weaponKey === 'sniper' ? 0.6 : weaponKey === 'rifle' ? 0.35 : 0.42, now);
-        oGain.gain.exponentialRampToValueAtTime(0.001, now + (weaponKey === 'sniper' ? 0.38 : 0.13));
-        osc.connect(oGain);
-        oGain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + (weaponKey === 'sniper' ? 0.4 : 0.14));
-
-        const clickOsc = ctx.createOscillator();
-        const clickGain = ctx.createGain();
-        clickOsc.type = 'square';
-        clickOsc.frequency.setValueAtTime(1200, now + 0.03);
-        clickOsc.frequency.exponentialRampToValueAtTime(320, now + 0.065);
-        clickGain.gain.setValueAtTime(0.08, now + 0.03);
-        clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-        clickOsc.connect(clickGain);
-        clickGain.connect(ctx.destination);
-        clickOsc.start(now + 0.03);
-        clickOsc.stop(now + 0.075);
+        for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.2));
+        const crack = ctx.createBufferSource(); crack.buffer = noiseBuf;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(weaponKey === 'sniper' ? 0.75 : 0.45, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        crack.connect(gain); gain.connect(ctx.destination); crack.start(now);
       }
 
       function playTone(type) {
-        ensureAudio();
-        if (!state.audioCtx) return;
+        ensureAudio(); if (!state.audioCtx) return;
         const now = state.audioCtx.currentTime;
-        const osc = state.audioCtx.createOscillator();
-        const gain = state.audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(state.audioCtx.destination);
+        const osc = state.audioCtx.createOscillator(); const gain = state.audioCtx.createGain();
+        osc.connect(gain); gain.connect(state.audioCtx.destination);
         const map = {
-          reload:    { f: 420, end: 680, dur: 0.16, g: 0.12, t: 'triangle' },
-          switch:    { f: 520, end: 760, dur: 0.07, g: 0.12, t: 'square' },
-          hit:       { f: 960, end: 1300, dur: 0.06, g: 0.18, t: 'square' },
-          damage:    { f: 150, end: 65, dur: 0.22, g: 0.28, t: 'sawtooth' },
-          kill:      { f: 660, end: 1320, dur: 0.22, g: 0.2, t: 'triangle' },
-          death:     { f: 240, end: 65, dur: 0.45, g: 0.22, t: 'sawtooth' },
+          reload: { f: 420, end: 680, dur: 0.16, g: 0.12, t: 'triangle' },
+          switch: { f: 520, end: 760, dur: 0.07, g: 0.12, t: 'square' },
+          hit:    { f: 960, end: 1300, dur: 0.06, g: 0.18, t: 'square' },
+          blocked:{ f: 180, end: 110, dur: 0.12, g: 0.18, t: 'sawtooth' },
+          damage: { f: 150, end: 65, dur: 0.22, g: 0.28, t: 'sawtooth' },
+          kill:   { f: 660, end: 1320, dur: 0.22, g: 0.2, t: 'triangle' },
+          death:  { f: 240, end: 65, dur: 0.45, g: 0.22, t: 'sawtooth' },
           countdown: { f: 520, end: 520, dur: 0.12, g: 0.15, t: 'sine' },
-          start:     { f: 880, end: 1180, dur: 0.28, g: 0.22, t: 'sine' },
-          gameOver:  { f: 390, end: 190, dur: 0.5, g: 0.2, t: 'triangle' }
+          start:  { f: 880, end: 1180, dur: 0.28, g: 0.22, t: 'sine' },
+          gameOver: { f: 390, end: 190, dur: 0.5, g: 0.2, t: 'triangle' }
         };
         const cfg = map[type] || map.switch;
-        osc.type = cfg.t;
-        osc.frequency.setValueAtTime(cfg.f, now);
+        osc.type = cfg.t; osc.frequency.setValueAtTime(cfg.f, now);
         osc.frequency.exponentialRampToValueAtTime(Math.max(40, cfg.end), now + cfg.dur);
-        gain.gain.setValueAtTime(cfg.g, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + cfg.dur);
-        osc.start(now);
-        osc.stop(now + cfg.dur);
+        gain.gain.setValueAtTime(cfg.g, now); gain.gain.exponentialRampToValueAtTime(0.001, now + cfg.dur);
+        osc.start(now); osc.stop(now + cfg.dur);
       }
 
       const vibrate = (ms) => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (_) {} };
-
       function showToast(msg, ms = 1600) {
-        const el = $('toast-banner');
-        el.textContent = msg;
-        el.classList.remove('hidden');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.add('hidden'), ms);
+        const el = $('toast-banner'); el.textContent = msg; el.classList.remove('hidden');
+        clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.add('hidden'), ms);
       }
 
-      function triggerDamageEffect(dmg = 20) {
+      function triggerDamageEffect(dmg = 20, label = '') {
         state.damageFlashUntil = Date.now() + 340;
-        playTone('damage');
-        vibrate([80, 40, 80]);
+        playTone('damage'); vibrate([80, 40, 80]);
         const gameEl = $('screen-game');
-        gameEl.classList.remove('shake');
-        void gameEl.offsetWidth;
-        gameEl.classList.add('shake');
-        showToast(`-${dmg} HP`, 800);
+        gameEl.classList.remove('shake'); void gameEl.offsetWidth; gameEl.classList.add('shake');
+        showToast(label || `-${dmg} HP`, 800);
       }
 
       function switchWeapon(weaponKey) {
         if (!WEAPONS[weaponKey] || state.myWeapon === weaponKey) return;
-        state.myWeapon = weaponKey;
-        state.reloading = false;
-        clearTimeout(state.reloadTimer);
-        playTone('switch');
-        vibrate(15);
-        document.querySelectorAll('#hud-weapon-switcher .btn-wep').forEach((b) => {
-          b.classList.toggle('active', b.dataset.weapon === weaponKey);
-        });
-        document.querySelectorAll('#weapon-cards .weapon-card').forEach((c) => {
-          c.classList.toggle('active', c.dataset.weapon === weaponKey);
-        });
-        const me = getMe();
-        if (me) me.weapon = weaponKey;
-        if (!state.isSolo) {
-          sendToHost(makePacket('ready', { ready: state.myReady, weapon: state.myWeapon, team: state.myTeam }));
-        }
+        state.myWeapon = weaponKey; state.reloading = false; clearTimeout(state.reloadTimer);
+        playTone('switch'); vibrate(15);
+        document.querySelectorAll('#hud-weapon-switcher .btn-wep').forEach((b) => b.classList.toggle('active', b.dataset.weapon === weaponKey));
+        document.querySelectorAll('#weapon-cards .weapon-card').forEach((c) => c.classList.toggle('active', c.dataset.weapon === weaponKey));
+        const me = getMe(); if (me) me.weapon = weaponKey;
+        if (!state.isSolo) sendToHost(makePacket('ready', { ready: state.myReady, weapon: state.myWeapon, team: state.myTeam }));
         showToast(WEAPONS[weaponKey].name, 700);
       }
 
       function makePacket(type, extra = {}) {
         const me = getMe();
         return {
-          type,
-          playerId: state.playerId,
-          name: me ? me.name : (state.name || 'Player'),
-          color: me ? me.color : state.color,
-          team: me ? me.team : state.myTeam,
-          weapon: state.myWeapon,
-          timestamp: Date.now(),
-          heading: state.heading,
-          pitch: state.pitch,
-          lat: state.lat,
-          lng: state.lng,
-          hp: me ? me.hp : state.settings.hp,
-          ammo: getCurrentAmmo(),
-          kills: me ? me.kills : 0,
-          deaths: me ? me.deaths : 0,
-          ...extra
+          type, playerId: state.playerId, name: me ? me.name : (state.name || 'Player'),
+          color: me ? me.color : state.color, team: me ? me.team : state.myTeam,
+          weapon: state.myWeapon, timestamp: Date.now(), heading: state.heading,
+          pitch: state.pitch, lat: state.lat, lng: state.lng,
+          hp: me ? me.hp : state.settings.hp, ammo: getCurrentAmmo(),
+          kills: me ? me.kills : 0, deaths: me ? me.deaths : 0, ...extra
         };
       }
 
       function renderVoiceRoster() {
-        const el = $('hud-voice-roster');
-        if (!el) return;
+        const el = $('hud-voice-roster'); if (!el) return;
         const list = state.isSolo ? [] : state.players;
-        if (list.length === 0) {
-          el.classList.add('hidden');
-          return;
-        }
+        if (list.length === 0) { el.classList.add('hidden'); return; }
         el.classList.remove('hidden');
         el.innerHTML = list.map((p) => {
           const isSpeaking = state.speakingPlayers.has(p.id);
-          const isMe = p.id === state.playerId;
-          const label = escapeHtml(p.name) + (isMe ? ' (You)' : '');
-          return `<div class="voice-item${isSpeaking ? ' speaking' : ''}">
-            <span class="voice-item-left"><span class="voice-dot" style="background:${p.color}"></span>${label}</span>
-            <span class="voice-badge">${isSpeaking ? '🔊' : '🔇'}</span>
-          </div>`;
+          return `<div class="voice-item${isSpeaking ? ' speaking' : ''}"><span class="voice-item-left"><span class="voice-dot" style="background:${p.color}"></span>${escapeHtml(p.name)}</span><span class="voice-badge">${isSpeaking ? '🔊' : '🔇'}</span></div>`;
         }).join('');
       }
-
       function setPlayerSpeaking(playerId, speaking) {
         if (!playerId) return;
-        const had = state.speakingPlayers.has(playerId);
-        if (speaking && !had) {
-          state.speakingPlayers.add(playerId);
-          renderVoiceRoster();
-          if (state.screen === 'screen-lobby') renderLobby();
-        } else if (!speaking && had) {
-          state.speakingPlayers.delete(playerId);
-          renderVoiceRoster();
-          if (state.screen === 'screen-lobby') renderLobby();
-        }
+        if (speaking) state.speakingPlayers.add(playerId); else state.speakingPlayers.delete(playerId);
+        renderVoiceRoster();
+        if (state.screen === 'screen-lobby') renderLobby();
       }
 
       function attachRemoteAudio(stream, peerId) {
-        const container = $('remoteAudioContainer');
-        if (!container) return;
+        const container = $('remoteAudioContainer'); if (!container) return;
         let audioEl = document.getElementById('remote-audio-' + peerId);
-        if (!audioEl) {
-          audioEl = document.createElement('audio');
-          audioEl.id = 'remote-audio-' + peerId;
-          audioEl.autoplay = true;
-          audioEl.playsInline = true;
-          audioEl.volume = 1.0;
-          container.appendChild(audioEl);
-        }
-        audioEl.srcObject = stream;
-        audioEl.play().catch(() => {});
-      }
-
-      function attachLocalAudioToPeer(pc) {
-        if (!pc || !state.localAudioStream) return;
-        const senders = pc.getSenders();
-        state.localAudioStream.getAudioTracks().forEach((track) => {
-          if (!senders.some((s) => s.track && s.track.kind === 'audio')) {
-            try { pc.addTrack(track, state.localAudioStream); } catch (_) {}
-          }
-        });
+        if (!audioEl) { audioEl = document.createElement('audio'); audioEl.id = 'remote-audio-' + peerId; audioEl.autoplay = true; audioEl.playsInline = true; container.appendChild(audioEl); }
+        audioEl.srcObject = stream; audioEl.play().catch(() => {});
       }
 
       async function ensureMicStream() {
-        if (state.localAudioStream) {
-          state.peers.forEach(({ pc }) => attachLocalAudioToPeer(pc));
-          return state.localAudioStream;
-        }
-        if (!navigator.mediaDevices?.getUserMedia) return null;
-        if (state.permissions.mic === 'denied') return null;
-        state.permissionPromptActive = true;
-        state.permissionGuardUntil = Date.now() + 8000;
+        if (state.localAudioStream) return state.localAudioStream;
+        if (!navigator.mediaDevices?.getUserMedia || state.permissions.mic === 'denied') return null;
+        state.permissionPromptActive = true; state.permissionGuardUntil = Date.now() + 8000;
         try {
-          state.localAudioStream = await navigator.mediaDevices.getUserMedia({
-            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-            video: false
-          });
+          state.localAudioStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
           state.permissions.mic = 'granted';
           state.localAudioStream.getAudioTracks().forEach((t) => (t.enabled = false));
-          state.peers.forEach(({ pc }) => attachLocalAudioToPeer(pc));
           return state.localAudioStream;
-        } catch (_) {
-          state.permissions.mic = 'denied';
-          showToast('Mic permission denied', 1400);
-          return null;
-        } finally {
-          state.permissionPromptActive = false;
-          state.permissionGuardUntil = Date.now() + 1500;
-        }
+        } catch (_) { state.permissions.mic = 'denied'; return null; }
+        finally { state.permissionPromptActive = false; state.permissionGuardUntil = Date.now() + 1500; }
       }
 
       function startHostHeartbeat() {
         clearInterval(state.heartbeatInterval);
         state.heartbeatInterval = setInterval(() => {
-          if (!state.isHost || state.isSolo || state.peers.size === 0) return;
-          broadcast({ type: 'ping', ts: Date.now() });
+          if (state.isHost && !state.isSolo && state.peers.size > 0) broadcast({ type: 'ping', ts: Date.now() });
         }, 4000);
       }
 
       function broadcast(packet) {
         const raw = JSON.stringify(packet);
-        state.peers.forEach(({ dc }) => {
-          if (dc && dc.readyState === 'open') {
-            try { dc.send(raw); } catch (_) {}
-          }
-        });
+        state.peers.forEach(({ dc }) => { if (dc && dc.readyState === 'open') try { dc.send(raw); } catch (_) {} });
       }
-
       function sendToHost(packet) {
         if (state.isSolo) return;
         if (state.isHost) { handleHostPacket(packet, state.playerId); return; }
-        let sent = false;
-        state.peers.forEach(({ dc }) => {
-          if (dc && dc.readyState === 'open') {
-            try { dc.send(JSON.stringify(packet)); sent = true; } catch (_) {}
-          }
-        });
-        return sent;
+        state.peers.forEach(({ dc }) => { if (dc && dc.readyState === 'open') try { dc.send(JSON.stringify(packet)); } catch (_) {} });
       }
 
       function ensurePlayerInHostList(pkt, peerId) {
@@ -2810,202 +2254,104 @@
         if (!p) {
           if (state.players.length >= state.settings.maxPlayers) return null;
           p = {
-            id,
-            name: (pkt.name || 'Player').slice(0, 12),
+            id, name: (pkt.name || 'Player').slice(0, 12),
             color: pkt.color || AVATAR_COLORS[state.players.length % AVATAR_COLORS.length],
             team: pkt.team || (state.settings.mode === 'teams' ? (state.players.length % 2 === 0 ? 'red' : 'blue') : 'none'),
-            weapon: pkt.weapon || 'pistol',
-            ready: false,
-            isHost: false,
-            alive: true,
-            hp: state.settings.hp,
-            kills: 0,
-            deaths: 0,
-            shots: 0,
-            hits: 0,
-            heading: 0,
-            pitch: 0,
-            lat: pkt.lat ?? null,
-            lng: pkt.lng ?? null,
-            shieldUntil: 0,
-            connected: true
+            weapon: pkt.weapon || 'pistol', ready: false, isHost: false, alive: true, hp: state.settings.hp,
+            kills: 0, deaths: 0, shots: 0, hits: 0, heading: 0, pitch: 0, lat: pkt.lat ?? null, lng: pkt.lng ?? null, shieldUntil: 0, connected: true
           };
           state.players.push(p);
-        } else {
-          if (pkt.name) p.name = pkt.name.slice(0, 12);
-          if (pkt.color) p.color = pkt.color;
-          p.connected = true;
-        }
+        } else { p.connected = true; }
         return p;
       }
 
       function setupPeerConnection(peerId, pc, dc) {
-        pc.ontrack = (ev) => {
-          if (ev.streams && ev.streams[0]) {
-            attachRemoteAudio(ev.streams[0], peerId);
-          }
-        };
+        pc.ontrack = (ev) => { if (ev.streams && ev.streams[0]) attachRemoteAudio(ev.streams[0], peerId); };
         if (dc) {
           dc.onopen = () => {
-            if (state.isHost) {
-              $('host-rtc-status').textContent = `Connected! (${state.peers.size} peer${state.peers.size > 1 ? 's' : ''})`;
-              syncLobbyState();
-              startHostHeartbeat();
-              showToast('Player Connected!', 1500);
-            } else {
-              $('join-wait-status').textContent = 'Connected! Entering Lobby...';
-              dc.send(JSON.stringify(makePacket('join', { color: state.color, team: state.myTeam, weapon: state.myWeapon })));
-              showScreen('screen-lobby');
-            }
+            if (state.isHost) { $('host-rtc-status').textContent = `Connected! (${state.peers.size})`; syncLobbyState(); startHostHeartbeat(); showToast('Player Connected!', 1500); }
+            else { $('join-wait-status').textContent = 'Connected!'; dc.send(JSON.stringify(makePacket('join'))); showScreen('screen-lobby'); }
           };
           dc.onmessage = (ev) => {
-            let pkt;
-            try { pkt = JSON.parse(ev.data); } catch (_) { return; }
-            if (pkt.type === 'ping') {
-              if (!state.isHost && dc.readyState === 'open') {
-                try { dc.send(JSON.stringify({ type: 'pong', ts: pkt.ts })); } catch (_) {}
-              }
-              return;
-            }
+            let pkt; try { pkt = JSON.parse(ev.data); } catch (_) { return; }
+            if (pkt.type === 'ping') { if (!state.isHost && dc.readyState === 'open') try { dc.send(JSON.stringify({ type: 'pong', ts: pkt.ts })); } catch (_) {} return; }
             if (pkt.type === 'pong') return;
-            if (state.isHost) handleHostPacket(pkt, peerId);
-            else handleClientPacket(pkt);
+            if (state.isHost) handleHostPacket(pkt, peerId); else handleClientPacket(pkt);
           };
-          dc.onclose = () => {
-            const p = state.players.find((x) => x.id === peerId);
-            if (p) { p.connected = false; renderLobby(); }
-            setPlayerSpeaking(peerId, false);
-          };
+          dc.onclose = () => { const p = state.players.find((x) => x.id === peerId); if (p) { p.connected = false; renderLobby(); } };
         }
-        pc.onconnectionstatechange = () => {
-          if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed' || pc.connectionState === 'closed') {
-            const p = state.players.find((x) => x.id === peerId);
-            if (p) { p.connected = false; renderLobby(); }
-            setPlayerSpeaking(peerId, false);
-            if (state.isHost) syncLobbyState();
-          }
-        };
       }
 
       async function createHostOffer() {
-        $('host-rtc-status').textContent = 'Generating fresh Offer QR...';
+        $('host-rtc-status').textContent = 'Generating QR...';
         try {
           await ensureMicStream();
           const oid = 'o_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
           const pc = new RTCPeerConnection({ iceServers: [] });
-          if (state.localAudioStream) {
-            state.localAudioStream.getTracks().forEach((t) => pc.addTrack(t, state.localAudioStream));
-          }
+          if (state.localAudioStream) state.localAudioStream.getTracks().forEach((t) => pc.addTrack(t, state.localAudioStream));
           const dc = pc.createDataChannel('shot-arena', { ordered: true });
           const peerId = 'peer_' + oid;
           setupPeerConnection(peerId, pc, dc);
-
-          const offer = await pc.createOffer();
-          await pc.setLocalDescription(offer);
+          await pc.setLocalDescription(await pc.createOffer());
           await QRCodeEngine.waitForIceComplete(pc);
-
-          const payload = await QRCodeEngine.compressSDP(pc.localDescription, oid);
-          QRCodeEngine.generate(payload, { ecl: 'L', size: 220, quietZone: 4, canvas: $('host-qr-canvas') });
-
-          state.pendingOffers.set(oid, { pc, dc, peerId });
-          state.currentOfferId = oid;
-          $('host-rtc-status').textContent = `Offer #${state.pendingOffers.size} ready. Friend scans this QR.`;
-        } catch (err) {
-          $('host-rtc-status').textContent = 'QR Error: ' + (err?.message || 'failed');
-        }
+          QRCodeEngine.generate(await QRCodeEngine.compressSDP(pc.localDescription, oid), { ecl: 'L', size: 220, quietZone: 4, canvas: $('host-qr-canvas') });
+          state.pendingOffers.set(oid, { pc, dc, peerId }); state.currentOfferId = oid;
+          $('host-rtc-status').textContent = 'Offer ready. Friend scans this QR.';
+        } catch (err) { $('host-rtc-status').textContent = 'QR Error'; }
       }
 
       async function acceptHostAnswerQR(rawAnswer) {
         try {
           const desc = await QRCodeEngine.decompressSDP(rawAnswer);
-          const oid = desc.oid || state.currentOfferId;
-          const entry = state.pendingOffers.get(oid) || state.pendingOffers.get(state.currentOfferId);
-          if (!entry) {
-            $('host-rtc-status').textContent = 'No matching Offer found. Tap New Offer.';
-            return;
-          }
+          const entry = state.pendingOffers.get(desc.oid || state.currentOfferId);
+          if (!entry) return;
           await entry.pc.setRemoteDescription(new RTCSessionDescription({ type: 'answer', sdp: desc.sdp }));
           state.peers.set(entry.peerId, { pc: entry.pc, dc: entry.dc });
-          state.pendingOffers.delete(oid);
-          $('host-rtc-status').textContent = 'Linking with player...';
+          state.pendingOffers.delete(desc.oid || state.currentOfferId);
           setTimeout(() => createHostOffer(), 900);
-        } catch (_) {
-          $('host-rtc-status').textContent = 'Invalid friend QR. Try again.';
-        }
+        } catch (_) { $('host-rtc-status').textContent = 'Invalid friend QR.'; }
       }
 
       async function createClientAnswerQR(rawOffer) {
-        $('join-status').textContent = 'Offer scanned! Creating your QR...';
         try {
           await ensureMicStream();
           const desc = await QRCodeEngine.decompressSDP(rawOffer);
-          const oid = desc.oid || '';
           const pc = new RTCPeerConnection({ iceServers: [] });
-          if (state.localAudioStream) {
-            state.localAudioStream.getTracks().forEach((t) => pc.addTrack(t, state.localAudioStream));
-          }
-          pc.ondatachannel = (ev) => {
-            const dc = ev.channel;
-            setupPeerConnection('host', pc, dc);
-            state.peers.set('host', { pc, dc });
-          };
+          if (state.localAudioStream) state.localAudioStream.getTracks().forEach((t) => pc.addTrack(t, state.localAudioStream));
+          pc.ondatachannel = (ev) => { setupPeerConnection('host', pc, ev.channel); state.peers.set('host', { pc, dc: ev.channel }); };
           await pc.setRemoteDescription(new RTCSessionDescription({ type: 'offer', sdp: desc.sdp }));
-          const answer = await pc.createAnswer();
-          await pc.setLocalDescription(answer);
+          await pc.setLocalDescription(await pc.createAnswer());
           await QRCodeEngine.waitForIceComplete(pc);
-
-          const payload = await QRCodeEngine.compressSDP(pc.localDescription, oid);
-          QRCodeEngine.generate(payload, { ecl: 'L', size: 220, quietZone: 4, canvas: $('client-qr-canvas') });
-          state.peers.set('host', { pc, dc: null });
-
-          $('join-step-1').classList.add('hidden');
-          $('join-step-2').classList.remove('hidden');
-        } catch (_) {
-          $('join-status').textContent = 'Could not read Host QR. Scan again.';
-        }
+          QRCodeEngine.generate(await QRCodeEngine.compressSDP(pc.localDescription, desc.oid || ''), { ecl: 'L', size: 220, quietZone: 4, canvas: $('client-qr-canvas') });
+          $('join-step-1').classList.add('hidden'); $('join-step-2').classList.remove('hidden');
+        } catch (_) { $('join-status').textContent = 'Could not read Host QR.'; }
       }
 
       function handleHostPacket(pkt, peerId) {
-        if (pkt.type === 'join') {
-          ensurePlayerInHostList(pkt, peerId);
-          syncLobbyState();
-        } else if (pkt.type === 'ready') {
+        if (pkt.type === 'join') { ensurePlayerInHostList(pkt, peerId); syncLobbyState(); }
+        else if (pkt.type === 'ready') {
           const p = ensurePlayerInHostList(pkt, peerId);
-          if (p) {
-            p.ready = !!pkt.ready;
-            if (pkt.weapon) p.weapon = pkt.weapon;
-            if (pkt.team) p.team = pkt.team;
-          }
+          if (p) { p.ready = !!pkt.ready; if (pkt.weapon) p.weapon = pkt.weapon; if (pkt.team) p.team = pkt.team; }
           syncLobbyState();
         } else if (pkt.type === 'speaking') {
-          const id = pkt.playerId || peerId;
-          setPlayerSpeaking(id, !!pkt.speaking);
-          broadcast({ type: 'speaking', playerId: id, speaking: !!pkt.speaking });
+          const id = pkt.playerId || peerId; setPlayerSpeaking(id, !!pkt.speaking); broadcast({ type: 'speaking', playerId: id, speaking: !!pkt.speaking });
         } else if (pkt.type === 'position') {
           const p = ensurePlayerInHostList(pkt, peerId);
-          if (p) {
-            p.heading = pkt.heading;
-            p.pitch = pkt.pitch;
-            if (pkt.lat != null && pkt.lng != null) {
-              p.lat = pkt.lat;
-              p.lng = pkt.lng;
-            }
-          }
+          if (p) { p.heading = pkt.heading; p.pitch = pkt.pitch; if (pkt.lat != null) { p.lat = pkt.lat; p.lng = pkt.lng; } }
           if (pkt.chat) $('lobby-chat-feed').textContent = pkt.chat;
           broadcast(pkt);
         } else if (pkt.type === 'shoot') {
           const shooter = ensurePlayerInHostList(pkt, peerId);
           if (!shooter || !shooter.alive) return;
+          if (currentMap().useAI && pkt.aiLos === false) return; // Server-side anti-wallhack
           shooter.shots += 1;
           const dmg = (WEAPONS[shooter.weapon] || WEAPONS.pistol).dmg;
           const now = Date.now();
           for (const target of state.players) {
             if (target.id === shooter.id || !target.alive || now < target.shieldUntil) continue;
             if (state.settings.mode === 'teams' && target.team === shooter.team) continue;
-            const tBearing = getTargetBearing(target, shooter);
-            if (angleDiff(pkt.heading, tBearing) <= 15) {
-              shooter.hits += 1;
-              target.hp = Math.max(0, target.hp - dmg);
+            if (angleDiff(pkt.heading, getTargetBearing(target, shooter)) <= 15) {
+              shooter.hits += 1; target.hp = Math.max(0, target.hp - dmg);
               broadcast(makePacket('hit', { shooterId: shooter.id, targetId: target.id, dmg }));
               applyLocalHitFeedback(shooter.id, target.id, dmg);
               if (target.hp === 0) {
@@ -3022,46 +2368,26 @@
       }
 
       function handleClientPacket(pkt) {
-        if (pkt.type === 'lobbySync') {
-          state.players = pkt.players;
-          state.settings = pkt.settings;
-          renderLobby();
-          renderVoiceRoster();
-        } else if (pkt.type === 'speaking') {
-          setPlayerSpeaking(pkt.playerId, !!pkt.speaking);
-        } else if (pkt.type === 'position') {
+        if (pkt.type === 'lobbySync') { state.players = pkt.players; state.settings = pkt.settings; renderLobby(); renderVoiceRoster(); }
+        else if (pkt.type === 'speaking') setPlayerSpeaking(pkt.playerId, !!pkt.speaking);
+        else if (pkt.type === 'position') {
           const p = state.players.find((x) => x.id === pkt.playerId);
-          if (p) {
-            p.heading = pkt.heading;
-            p.pitch = pkt.pitch;
-            if (pkt.lat != null && pkt.lng != null) {
-              p.lat = pkt.lat;
-              p.lng = pkt.lng;
-            }
-          }
+          if (p) { p.heading = pkt.heading; p.pitch = pkt.pitch; if (pkt.lat != null) { p.lat = pkt.lat; p.lng = pkt.lng; } }
           if (pkt.chat) $('lobby-chat-feed').textContent = pkt.chat;
         } else if (pkt.type === 'start') {
+          state.zoneCenter = pkt.zoneCenter || { lat: state.lat, lng: state.lng };
           startCountdownAndMatch(pkt.roundSec || state.settings.roundSec);
-        } else if (pkt.type === 'hit') {
-          applyLocalHitFeedback(pkt.shooterId, pkt.targetId, pkt.dmg);
-        } else if (pkt.type === 'kill') {
-          applyLocalKillFeedback(pkt.killerId, pkt.victimId);
-        } else if (pkt.type === 'respawn') {
+        } else if (pkt.type === 'hit') applyLocalHitFeedback(pkt.shooterId, pkt.targetId, pkt.dmg);
+        else if (pkt.type === 'kill') applyLocalKillFeedback(pkt.killerId, pkt.victimId);
+        else if (pkt.type === 'respawn') {
           const p = state.players.find((x) => x.id === pkt.targetId);
           if (p) { p.alive = true; p.hp = state.settings.hp; p.shieldUntil = Date.now() + 2000; }
-          if (pkt.targetId === state.playerId) {
-            $('death-overlay').classList.add('hidden');
-            setCurrentAmmo(WEAPONS[state.myWeapon].ammo);
-          }
-        } else if (pkt.type === 'gameOver') {
-          state.players = pkt.players;
-          showEndScreen();
-        }
+          if (pkt.targetId === state.playerId) { $('death-overlay').classList.add('hidden'); setCurrentAmmo(WEAPONS[state.myWeapon].ammo); }
+        } else if (pkt.type === 'gameOver') { state.players = pkt.players; showEndScreen(); }
       }
 
       function syncLobbyState() {
-        renderLobby();
-        renderVoiceRoster();
+        renderLobby(); renderVoiceRoster();
         if (state.isHost && !state.isSolo) broadcast({ type: 'lobbySync', players: state.players, settings: state.settings });
       }
 
@@ -3076,235 +2402,245 @@
             const p = state.players.find((x) => x.id === targetId);
             if (p) { p.alive = true; p.hp = state.settings.hp; p.shieldUntil = Date.now() + 2000; }
             if (state.isHost && !state.isSolo) broadcast(makePacket('respawn', { targetId }));
-            if (targetId === state.playerId) {
-              $('death-overlay').classList.add('hidden');
-              setCurrentAmmo(WEAPONS[state.myWeapon].ammo);
-            }
+            if (targetId === state.playerId) { $('death-overlay').classList.add('hidden'); setCurrentAmmo(WEAPONS[state.myWeapon].ammo); }
           }
         }, 1000);
       }
 
       function applyLocalHitFeedback(shooterId, targetId, dmg) {
-        if (shooterId === state.playerId) {
-          state.hitMarkerUntil = Date.now() + 240;
-          playTone('hit');
-          vibrate(30);
-          showToast(`HIT -${dmg} HP`, 800);
-        }
-        if (targetId === state.playerId) {
-          triggerDamageEffect(dmg);
-        }
+        if (shooterId === state.playerId) { state.hitMarkerUntil = Date.now() + 240; playTone('hit'); vibrate(30); showToast(`HIT -${dmg} HP`, 800); }
+        if (targetId === state.playerId) triggerDamageEffect(dmg);
       }
-
       function applyLocalKillFeedback(killerId, victimId) {
         const victim = state.players.find((p) => p.id === victimId);
-        if (killerId === state.playerId) {
-          playTone('kill');
-          vibrate(200);
-          showToast(`+1 KILL • ${victim ? victim.name : 'Enemy'}`, 1800);
-        }
-        if (victimId === state.playerId) {
-          playTone('death');
-          $('death-title').textContent = `KILLED by ${state.players.find((p) => p.id === killerId)?.name || 'Enemy'}`;
-          $('death-overlay').classList.remove('hidden');
-        }
+        if (killerId === state.playerId) { playTone('kill'); vibrate(200); showToast(`+1 KILL • ${victim ? victim.name : 'Enemy'}`, 1800); }
+        if (victimId === state.playerId) { playTone('death'); $('death-title').textContent = `KILLED by ${state.players.find((p) => p.id === killerId)?.name || 'Enemy'}`; $('death-overlay').classList.remove('hidden'); }
       }
 
       function renderLobby() {
+        const mapCfg = currentMap();
         $('lobby-room-code').textContent = state.roomCode;
         $('lobby-player-count').textContent = `${state.players.length} / ${state.settings.maxPlayers}`;
-        $('lobby-map-meta').textContent = `MAP: ${state.settings.map.toUpperCase()}`;
-        $('lobby-mode-meta').textContent = `MODE: ${state.settings.mode === 'teams' ? 'TEAM DEATHMATCH' : 'FREE FOR ALL'}`;
+        $('lobby-map-meta').textContent = `MAP: ${mapCfg.name.toUpperCase()}`;
+        $('lobby-mode-meta').textContent = mapCfg.useZone ? `ZONE: ${state.settings.zoneRadius}m` : 'FREE ROAM';
         $('team-selector-wrap').classList.toggle('hidden', state.settings.mode !== 'teams');
-        const isHost = !!state.isHost;
-        $('host-qr-panel').classList.toggle('hidden', !isHost);
-        const lobbyGrid = document.querySelector('.lobby-grid-2');
-        const rightPanel = lobbyGrid ? lobbyGrid.lastElementChild : null;
-        if (rightPanel) rightPanel.style.gridColumn = isHost ? 'span 1' : '1 / -1';
+        $('host-qr-panel').classList.toggle('hidden', !state.isHost);
+        const rightPanel = document.querySelector('.lobby-grid-2')?.lastElementChild;
+        if (rightPanel) rightPanel.style.gridColumn = state.isHost ? 'span 1' : '1 / -1';
 
-        const ul = $('lobby-slots');
-        ul.innerHTML = '';
+        const ul = $('lobby-slots'); ul.innerHTML = '';
         for (let i = 0; i < state.settings.maxPlayers; i++) {
-          const p = state.players[i];
-          const li = document.createElement('li');
-          if (!p) {
-            li.className = 'slot-item is-empty';
-            li.innerHTML = `<div class="slot-left"><span class="slot-avatar" style="background:transparent;border-style:dashed;"></span><span class="status-empty">Empty Slot</span></div><span class="status-empty">⋯</span>`;
-          } else {
+          const p = state.players[i]; const li = document.createElement('li');
+          if (!p) { li.className = 'slot-item is-empty'; li.innerHTML = `<div class="slot-left"><span class="slot-avatar" style="background:transparent;border-style:dashed;"></span><span class="status-empty">Empty Slot</span></div><span class="status-empty">⋯</span>`; }
+          else {
             const isMe = p.id === state.playerId;
-            const isSpeaking = state.speakingPlayers.has(p.id);
             li.className = 'slot-item' + (isMe ? ' is-me' : '');
             const hostTag = p.isHost ? '<span class="host-tag">HOST 👑</span>' : '';
-            const spkIcon = isSpeaking ? '<span class="voice-speaker-icon" title="Speaking">🔊</span>' : '';
-            const statusHtml = p.connected === false
-              ? '<span class="status-wait" style="color:#f87171;">Offline</span>'
-              : (p.ready ? '<span class="status-pill-ready">● READY</span>' : '<span class="status-wait">Waiting...</span>');
-            li.innerHTML = `<div class="slot-left"><span class="slot-avatar" style="background:${p.color}">${escapeHtml(p.name.charAt(0).toUpperCase())}</span><strong>${escapeHtml(p.name)}${hostTag}${spkIcon}</strong></div>${statusHtml}`;
+            const statusHtml = p.ready ? '<span class="status-pill-ready">● READY</span>' : '<span class="status-wait">Waiting...</span>';
+            li.innerHTML = `<div class="slot-left"><span class="slot-avatar" style="background:${p.color}">${escapeHtml(p.name.charAt(0).toUpperCase())}</span><strong>${escapeHtml(p.name)}${hostTag}</strong></div>${statusHtml}`;
           }
           ul.appendChild(li);
         }
-
         const startBtn = $('btn-start-match');
-        startBtn.classList.toggle('hidden', !isHost);
+        startBtn.classList.toggle('hidden', !state.isHost);
         startBtn.disabled = !(state.players.length >= 2 && state.players.every((p) => p.ready));
       }
 
-      function spawnSoloTargets() {
-        state.soloTargets = [
-          { id: 'bot_1', name: 'TARGET-A', color: '#f59e0b', heading: 0,   distMeters: 18, hp: 100, maxHp: 100, alive: true, speed: 0.25 },
-          { id: 'bot_2', name: 'TARGET-B', color: '#ff2b34', heading: 90,  distMeters: 35, hp: 100, maxHp: 100, alive: true, speed: -0.18 },
-          { id: 'bot_3', name: 'TARGET-C', color: '#a855f7', heading: 210, distMeters: 68, hp: 100, maxHp: 100, alive: true, speed: 0.3 }
-        ];
+      /**
+       * =====================================================================
+       * 5. GHOST HUNT (SOLO) — Randomly Moving Animated Ghosts
+       * =====================================================================
+       */
+      function spawnGhosts() {
+        const names = ['شبح-ألفا', 'طيف-ظل', 'شبح-أزرق', 'روح-ليلية'];
+        const colors = ['#22d3ee', '#c084fc', '#f472b6', '#67e8f9'];
+        state.ghostTargets = names.map((name, idx) => ({
+          id: 'ghost_' + idx,
+          name,
+          color: colors[idx],
+          heading: Math.random() * 360,
+          yOffset: (Math.random() - 0.5) * 0.25,
+          distMeters: 14 + Math.random() * 28,
+          hp: 100,
+          maxHp: 100,
+          alive: true,
+          velHeading: (Math.random() > 0.5 ? 1 : -1) * (0.4 + Math.random() * 0.9),
+          velY: (Math.random() - 0.5) * 0.012,
+          phase: Math.random() * Math.PI * 2,
+          changeDirAt: Date.now() + 1800 + Math.random() * 2500
+        }));
       }
 
-      function enterSoloPractice() {
+      function enterGhostHunt() {
         state.isSolo = true;
         state.isHost = true;
+        state.settings.mapId = 'ghost_hunt';
         state.settings.hp = 100;
         state.settings.mode = 'ffa';
-        state.settings.map = 'Training Range';
         state.players = [{
-          id: state.playerId,
-          name: state.name || 'Player',
-          color: state.color,
-          team: 'none',
-          weapon: state.myWeapon,
-          ready: true,
-          isHost: true,
-          alive: true,
-          hp: 100,
-          kills: 0,
-          deaths: 0,
-          shots: 0,
-          hits: 0,
-          heading: 0,
-          pitch: 0,
-          lat: null,
-          lng: null,
-          shieldUntil: 0,
-          connected: true
+          id: state.playerId, name: state.name || 'Player', color: state.color, team: 'none',
+          weapon: state.myWeapon, ready: true, isHost: true, alive: true, hp: 100,
+          kills: 0, deaths: 0, shots: 0, hits: 0, heading: 0, pitch: 0, lat: null, lng: null, shieldUntil: 0, connected: true
         }];
-        spawnSoloTargets();
-        startCountdownAndMatch(300);
-        clearInterval(state.soloAiInterval);
-        state.soloAiInterval = setInterval(() => {
+        spawnGhosts();
+        startCountdownAndMatch(MAPS_CONFIG.ghost_hunt.defaultRoundSec);
+
+        clearInterval(state.ghostAiInterval);
+        state.ghostAiInterval = setInterval(() => {
           if (!state.isSolo || state.screen !== 'screen-game') return;
-          state.soloTargets.forEach((t) => {
-            if (!t.alive) return;
-            t.heading = (t.heading + t.speed * 4 + 360) % 360;
+          const now = Date.now();
+          state.ghostTargets.forEach((g) => {
+            if (!g.alive) return;
+            if (now >= g.changeDirAt) {
+              g.velHeading = (Math.random() > 0.5 ? 1 : -1) * (0.5 + Math.random() * 1.4);
+              g.velY = (Math.random() - 0.5) * 0.016;
+              g.distMeters = Math.max(10, Math.min(44, g.distMeters + (Math.random() - 0.5) * 14));
+              g.changeDirAt = now + 1500 + Math.random() * 2600;
+            }
+            g.heading = (g.heading + g.velHeading + 360) % 360;
+            g.yOffset = Math.max(-0.22, Math.min(0.22, g.yOffset + g.velY));
+            g.phase += 0.12;
           });
-        }, 60);
+        }, 50);
+      }
+
+      /**
+       * Draws a glowing animated Ghost/Specter on the canvas
+       */
+      function drawGhostSprite(ctx, cx, cy, size, color, phase, hpRatio, name, dist) {
+        const bob = Math.sin(phase) * (size * 0.09);
+        const y = cy + bob;
+        const w = size * 0.72;
+        const h = size * 0.92;
+
+        ctx.save();
+        // Outer spectral glow
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 22;
+
+        // Ghost body path with wavy bottom skirt
+        ctx.beginPath();
+        ctx.arc(cx, y - h * 0.16, w * 0.5, Math.PI, 0, false);
+        ctx.lineTo(cx + w * 0.5, y + h * 0.34);
+        const waves = 4;
+        const waveW = w / waves;
+        for (let i = 0; i < waves; i++) {
+          const xStart = cx + w * 0.5 - i * waveW;
+          const xMid = xStart - waveW * 0.5;
+          const xEnd = xStart - waveW;
+          const dip = Math.sin(phase * 1.6 + i) * 7 + (i % 2 === 0 ? 10 : -4);
+          ctx.quadraticCurveTo(xMid, y + h * 0.34 + dip, xEnd, y + h * 0.34);
+        }
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(cx, y - h * 0.65, cx, y + h * 0.4);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+        grad.addColorStop(0.45, color + 'cc');
+        grad.addColorStop(1, color + '22');
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Ghost eyes
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#090a0d';
+        ctx.beginPath();
+        ctx.ellipse(cx - w * 0.17, y - h * 0.16, w * 0.09, h * 0.08, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx + w * 0.17, y - h * 0.16, w * 0.09, h * 0.08, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Glowing eye pupils
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.arc(cx - w * 0.17, y - h * 0.16, w * 0.032, 0, Math.PI * 2);
+        ctx.arc(cx + w * 0.17, y - h * 0.16, w * 0.032, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Ghost mouth
+        ctx.fillStyle = '#090a0d';
+        ctx.beginPath();
+        ctx.ellipse(cx, y + h * 0.02, w * 0.08, h * 0.06, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Label & HP Bar above ghost
+        const barW = Math.max(70, w * 1.05);
+        const topY = y - h * 0.78;
+        ctx.fillStyle = 'rgba(0,0,0,0.75)';
+        ctx.fillRect(cx - barW / 2, topY - 26, barW, 24);
+        ctx.fillStyle = color;
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${name} • ${Math.round(dist)}m`, cx, topY - 12);
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(cx - barW / 2 + 4, topY - 8, barW - 8, 5);
+        ctx.fillStyle = color;
+        ctx.fillRect(cx - barW / 2 + 4, topY - 8, (barW - 8) * Math.max(0, hpRatio), 5);
+        ctx.restore();
       }
 
       async function startCamera() {
         const video = $('cameraVideo');
         if (!navigator.mediaDevices?.getUserMedia) return;
-        if (state.cameraStream && state.cameraStream.active) {
-          if (video.srcObject !== state.cameraStream) video.srcObject = state.cameraStream;
-          video.play().catch(() => {});
-          return;
-        }
-        if (state.permissions.camera === 'denied') {
-          showToast('Tactical view active', 1800);
-          return;
-        }
-        state.permissionPromptActive = true;
-        state.permissionGuardUntil = Date.now() + 8000;
+        if (state.cameraStream && state.cameraStream.active) { video.play().catch(() => {}); return; }
+        if (state.permissions.camera === 'denied') return;
+        state.permissionPromptActive = true; state.permissionGuardUntil = Date.now() + 8000;
         try {
           state.cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
           state.permissions.camera = 'granted';
-          video.srcObject = state.cameraStream;
-          await video.play();
-        } catch (_) {
-          state.permissions.camera = 'denied';
-          showToast('Tactical view active', 1800);
-        } finally {
-          state.permissionPromptActive = false;
-          state.permissionGuardUntil = Date.now() + 1500;
-        }
+          video.srcObject = state.cameraStream; await video.play();
+        } catch (_) { state.permissions.camera = 'denied'; }
+        finally { state.permissionPromptActive = false; state.permissionGuardUntil = Date.now() + 1500; }
       }
-
       function stopCamera() {
         if (isPermissionLocked()) return;
         if (state.cameraStream) { state.cameraStream.getTracks().forEach((t) => t.stop()); state.cameraStream = null; }
       }
 
       function startGPS() {
-        if (!navigator.geolocation) return;
-        if (state.gpsWatchId !== null || state.permissions.gps === 'denied') return;
-        state.permissionPromptActive = true;
-        state.permissionGuardUntil = Date.now() + 8000;
+        if (!navigator.geolocation || state.gpsWatchId !== null || state.permissions.gps === 'denied') return;
+        state.permissionPromptActive = true; state.permissionGuardUntil = Date.now() + 8000;
         state.gpsWatchId = navigator.geolocation.watchPosition(
           (pos) => {
-            state.permissionPromptActive = false;
-            state.permissionGuardUntil = Date.now() + 1200;
-            state.lat = pos.coords.latitude;
-            state.lng = pos.coords.longitude;
-            const me = getMe();
-            if (me) {
-              me.lat = state.lat;
-              me.lng = state.lng;
-            }
+            state.permissionPromptActive = false; state.permissionGuardUntil = Date.now() + 1200;
+            state.lat = pos.coords.latitude; state.lng = pos.coords.longitude;
+            if (!state.zoneCenter.lat && !state.isSolo) state.zoneCenter = { lat: state.lat, lng: state.lng };
+            const me = getMe(); if (me) { me.lat = state.lat; me.lng = state.lng; }
           },
-          () => {
-            state.permissionPromptActive = false;
-            state.permissionGuardUntil = Date.now() + 1200;
-            state.permissions.gps = 'denied';
-          },
+          () => { state.permissionPromptActive = false; state.permissionGuardUntil = Date.now() + 1200; state.permissions.gps = 'denied'; },
           { enableHighAccuracy: true, maximumAge: 1000, timeout: 8000 }
         );
       }
-
       function stopGPS() {
-        if (state.gpsWatchId !== null && navigator.geolocation) {
-          navigator.geolocation.clearWatch(state.gpsWatchId);
-          state.gpsWatchId = null;
-        }
+        if (state.gpsWatchId !== null && navigator.geolocation) { navigator.geolocation.clearWatch(state.gpsWatchId); state.gpsWatchId = null; }
       }
 
       function haversineMeters(lat1, lon1, lat2, lon2) {
-        const R = 6371000;
-        const toRad = (d) => (d * Math.PI) / 180;
-        const dLat = toRad(lat2 - lat1);
-        const dLon = toRad(lon2 - lon1);
-        const a = Math.sin(dLat / 2) ** 2 +
-                  Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+        const R = 6371000, toRad = (d) => (d * Math.PI) / 180;
+        const a = Math.sin(toRad(lat2 - lat1) / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(toRad(lon2 - lon1) / 2) ** 2;
         return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
       }
-
       function calcBearing(lat1, lon1, lat2, lon2) {
         const toRad = (d) => (d * Math.PI) / 180;
         const y = Math.sin(toRad(lon2 - lon1)) * Math.cos(toRad(lat2));
-        const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) -
-                  Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(toRad(lon2 - lon1));
+        const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(toRad(lon2 - lon1));
         return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
       }
-
       function getTargetDistance(target, fromPlayer) {
         if (state.isSolo) return typeof target.distMeters === 'number' ? target.distMeters : 25;
         const ref = fromPlayer || { lat: state.lat, lng: state.lng };
-        if (ref.lat != null && ref.lng != null && target.lat != null && target.lng != null) {
-          return haversineMeters(ref.lat, ref.lng, target.lat, target.lng);
-        }
+        if (ref.lat != null && ref.lng != null && target.lat != null && target.lng != null) return haversineMeters(ref.lat, ref.lng, target.lat, target.lng);
         return null;
       }
-
       function getTargetBearing(target, fromPlayer) {
         if (state.isSolo) return target.heading;
         const ref = fromPlayer || { lat: state.lat, lng: state.lng };
-        if (ref.lat != null && ref.lng != null && target.lat != null && target.lng != null) {
-          return calcBearing(ref.lat, ref.lng, target.lat, target.lng);
-        }
+        if (ref.lat != null && ref.lng != null && target.lat != null && target.lng != null) return calcBearing(ref.lat, ref.lng, target.lat, target.lng);
         return target.heading;
       }
 
       function onDeviceOrientation(e) {
         let raw = state.rawHeading;
-        if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) {
-          raw = e.webkitCompassHeading;
-        } else if (e.alpha != null) {
-          raw = (360 - e.alpha) % 360;
-        }
+        if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) raw = e.webkitCompassHeading;
+        else if (e.alpha != null) raw = (360 - e.alpha) % 360;
         state.rawHeading = ((raw % 360) + 360) % 360;
         state.heading = ((state.rawHeading - state.headingOffset) % 360 + 360) % 360;
         state.pitch = e.beta || 0;
@@ -3314,43 +2650,23 @@
           sendToHost(makePacket('position', { heading: state.heading, pitch: state.pitch, lat: state.lat, lng: state.lng }));
         }
       }
-
       function startSensors() {
-        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-          DeviceOrientationEvent.requestPermission().catch(() => {});
-        }
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') DeviceOrientationEvent.requestPermission().catch(() => {});
         window.removeEventListener('deviceorientation', onDeviceOrientation);
         window.addEventListener('deviceorientation', onDeviceOrientation, { passive: true });
       }
-
       function resizeGameCanvas() {
-        const canvas = $('gameCanvas');
-        if (!canvas) return;
+        const canvas = $('gameCanvas'); if (!canvas) return;
         const isPortrait = window.innerHeight > window.innerWidth;
-        const viewW = isPortrait ? window.innerHeight : window.innerWidth;
-        const viewH = isPortrait ? window.innerWidth : window.innerHeight;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.max(1, Math.floor(viewW * dpr));
-        canvas.height = Math.max(1, Math.floor(viewH * dpr));
+        canvas.width = Math.max(1, Math.floor((isPortrait ? window.innerHeight : window.innerWidth) * dpr));
+        canvas.height = Math.max(1, Math.floor((isPortrait ? window.innerWidth : window.innerHeight) * dpr));
       }
 
-      function signedAngleDiff(targetDeg, myHeadingDeg) {
-        return ((targetDeg - myHeadingDeg + 540) % 360) - 180;
-      }
-
-      function angleDiff(a, b) {
-        return Math.abs(signedAngleDiff(a, b));
-      }
-
-      function compassLabel(deg) {
-        const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-        return `${dirs[Math.round(deg / 45) % 8]} • ${String(Math.round(deg)).padStart(3, '0')}°`;
-      }
-
-      function shortDir(deg) {
-        const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-        return dirs[Math.round(deg / 45) % 8];
-      }
+      const signedAngleDiff = (t, m) => ((t - m + 540) % 360) - 180;
+      const angleDiff = (a, b) => Math.abs(signedAngleDiff(a, b));
+      const compassLabel = (d) => `${['N','NE','E','SE','S','SW','W','NW'][Math.round(d/45)%8]} • ${String(Math.round(d)).padStart(3,'0')}°`;
+      const shortDir = (d) => ['N','NE','E','SE','S','SW','W','NW'][Math.round(d/45)%8];
 
       function startRenderLoop() {
         resizeGameCanvas();
@@ -3369,25 +2685,36 @@
         const w = canvas.width, h = canvas.height;
         const video = $('cameraVideo');
         const now = Date.now();
+        const mapCfg = currentMap();
         const zoomScale = state.adsActive ? state.zoomLevel : 1;
         const fovHalfDeg = state.adsActive ? Math.max(6, 22 / (state.zoomLevel * 0.65)) : 22;
+        const zoneRadius = state.settings.zoneRadius || mapCfg.defaultZoneRadius;
+
+        // Run MediaPipe only when the map requires AI Line of Sight
+        MediaPipeLOS.detectFrame(video, zoomScale, mapCfg.useAI);
 
         ctx.save();
-        if (zoomScale > 1) {
-          ctx.translate(w * 0.5, h * 0.5);
-          ctx.scale(zoomScale, zoomScale);
-          ctx.translate(-w * 0.5, -h * 0.5);
-        }
+        if (zoomScale > 1) { ctx.translate(w * 0.5, h * 0.5); ctx.scale(zoomScale, zoomScale); ctx.translate(-w * 0.5, -h * 0.5); }
 
-        if (video && video.readyState >= 2) {
-          ctx.drawImage(video, 0, 0, w, h);
-        } else {
-          ctx.fillStyle = '#0d1016';
-          ctx.fillRect(0, 0, w, h);
+        if (video && video.readyState >= 2) ctx.drawImage(video, 0, 0, w, h);
+        else { ctx.fillStyle = '#0d1016'; ctx.fillRect(0, 0, w, h); }
+
+        // Draw AI Person Bounding Boxes in Multiplayer / Ranked
+        if (mapCfg.useAI) {
+          for (const d of MediaPipeLOS.getDetections()) {
+            const x1 = d.nx1 * w, y1 = d.ny1 * h, bw = (d.nx2 - d.nx1) * w, bh = (d.ny2 - d.ny1) * h;
+            ctx.strokeStyle = d.isHit ? '#ff2b34' : '#22c55e';
+            ctx.lineWidth = (d.isHit ? 4 : 2.5) / zoomScale;
+            ctx.strokeRect(x1, y1, bw, bh);
+            ctx.fillStyle = d.isHit ? 'rgba(255,43,52,0.88)' : 'rgba(22,163,74,0.8)';
+            ctx.fillRect(x1, Math.max(0, y1 - 24), 108, 22);
+            ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+            ctx.fillText(d.isHit ? 'LOCKED (LOS)' : `PERSON ${Math.round(d.score * 100)}%`, x1 + 6, Math.max(15, y1 - 8));
+          }
         }
 
         const me = getMe();
-        const entities = state.isSolo ? state.soloTargets : state.players;
+        const entities = state.isSolo ? state.ghostTargets : state.players;
         let nearest = null;
         let scopeTarget = null;
 
@@ -3395,82 +2722,73 @@
           if ((!state.isSolo && (!me || p.id === me.id)) || !p.alive) continue;
           const dist = getTargetDistance(p, me);
           const bearing = getTargetBearing(p, me);
-
-          if (dist !== null && (!nearest || dist < nearest.dist)) {
-            nearest = { name: p.name, dist, bearing };
-          }
-
-          if (dist !== null && dist > RADAR_MAX_METERS) continue;
+          if (dist !== null && (!nearest || dist < nearest.dist)) nearest = { name: p.name, dist, bearing };
+          if (dist !== null && dist > zoneRadius) continue;
 
           const rel = signedAngleDiff(bearing, state.heading);
           if (Math.abs(rel) <= fovHalfDeg) {
-            if (!scopeTarget || Math.abs(rel) < scopeTarget.absRel) {
-              scopeTarget = { name: p.name, dist, bearing, absRel: Math.abs(rel) };
-            }
+            if (!scopeTarget || Math.abs(rel) < scopeTarget.absRel) scopeTarget = { name: p.name, dist, bearing, absRel: Math.abs(rel) };
             const cx = w * 0.5 + (rel / fovHalfDeg) * (w * 0.36);
-            const cy = h * 0.48;
-            const boxW = w * 0.14;
-            const boxH = h * 0.36;
-            const maxHp = p.maxHp || state.settings.hp;
-            const col = state.isSolo ? p.color : ((state.settings.mode === 'teams' && p.team === me.team) ? '#3b82f6' : '#ff2b34');
 
-            ctx.strokeStyle = col;
-            ctx.lineWidth = 4 / zoomScale;
-            ctx.strokeRect(cx - boxW / 2, cy - boxH / 2, boxW, boxH);
-            ctx.fillStyle = 'rgba(0,0,0,0.78)';
-            ctx.fillRect(cx - boxW / 2, cy - boxH / 2 - 42, boxW, 38);
-            ctx.fillStyle = col;
-            ctx.font = 'bold 18px sans-serif';
-            ctx.textAlign = 'center';
-            const distTag = dist !== null ? ` • ${Math.round(dist)}m` : '';
-            ctx.fillText(p.name + distTag, cx, cy - boxH / 2 - 22);
-            ctx.fillStyle = '#1f2937';
-            ctx.fillRect(cx - boxW / 2 + 8, cy - boxH / 2 - 14, boxW - 16, 7);
-            ctx.fillStyle = col;
-            ctx.fillRect(cx - boxW / 2 + 8, cy - boxH / 2 - 14, (boxW - 16) * Math.max(0, p.hp / maxHp), 7);
+            if (mapCfg.targetType === 'ghost') {
+              const cy = h * (0.48 + (p.yOffset || 0));
+              const size = Math.max(95, Math.min(200, (1 - (dist || 20) / 55) * 195));
+              drawGhostSprite(ctx, cx, cy, size, p.color, p.phase || 0, p.hp / (p.maxHp || 100), p.name, dist || 20);
+            } else {
+              const cy = h * 0.48, boxW = w * 0.14, boxH = h * 0.36;
+              const col = (state.settings.mode === 'teams' && p.team === me.team) ? '#3b82f6' : '#ff2b34';
+              ctx.strokeStyle = col; ctx.lineWidth = 3 / zoomScale;
+              ctx.strokeRect(cx - boxW / 2, cy - boxH / 2, boxW, boxH);
+              ctx.fillStyle = 'rgba(0,0,0,0.78)'; ctx.fillRect(cx - boxW / 2, cy - boxH / 2 - 36, boxW, 32);
+              ctx.fillStyle = col; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+              ctx.fillText(p.name + (dist !== null ? ` • ${Math.round(dist)}m` : ''), cx, cy - boxH / 2 - 14);
+            }
           }
         }
         ctx.restore();
 
+        // Check Play Zone damage in Multiplayer
+        let outsideZone = false;
+        if (mapCfg.useZone && state.lat != null && state.lng != null && state.zoneCenter.lat != null && me && me.alive) {
+          const distFromZone = haversineMeters(state.lat, state.lng, state.zoneCenter.lat, state.zoneCenter.lng);
+          if (distFromZone > zoneRadius) {
+            outsideZone = true;
+            if (now - state.lastZoneDmgAt > 2000) {
+              state.lastZoneDmgAt = now;
+              me.hp = Math.max(0, me.hp - 5);
+              triggerDamageEffect(5, 'OUTSIDE ZONE! -5 HP');
+            }
+          }
+        }
+
         const scopeInfoEl = $('scope-hud-info');
         if (scopeInfoEl && state.adsActive) {
-          const infoTarget = scopeTarget || (nearest && nearest.dist <= RADAR_MAX_METERS ? nearest : null);
-          if (infoTarget) {
-            scopeInfoEl.innerHTML = `<span class="target-name">${escapeHtml(infoTarget.name)}</span><span class="dist">${Math.round(infoTarget.dist)}m</span><span class="dir">${shortDir(infoTarget.bearing)}</span>`;
-          } else {
-            scopeInfoEl.innerHTML = `<span class="target-name">NO TARGET</span><span class="dist">--m</span><span class="dir">--</span>`;
-          }
+          const infoTarget = scopeTarget || (nearest && nearest.dist <= zoneRadius ? nearest : null);
+          scopeInfoEl.innerHTML = infoTarget
+            ? `<span class="target-name">${escapeHtml(infoTarget.name)}</span><span class="dist">${Math.round(infoTarget.dist)}m</span><span class="dir">${shortDir(infoTarget.bearing)}</span>`
+            : `<span class="target-name">NO TARGET</span><span class="dist">--m</span><span class="dir">--</span>`;
         }
 
         const nearestEl = $('hud-nearest');
         if (nearestEl) {
-          if (nearest && nearest.dist <= RADAR_MAX_METERS) {
-            nearestEl.textContent = `NEAREST: ${nearest.name} • ${Math.round(nearest.dist)}m • ${shortDir(nearest.bearing)}`;
-            nearestEl.style.color = '#86efac';
-          } else {
-            nearestEl.textContent = `NO NEARBY (≤${RADAR_MAX_METERS}m)`;
-            nearestEl.style.color = '#94a3b8';
-          }
+          if (outsideZone) { nearestEl.textContent = '⚠ OUTSIDE PLAY ZONE!'; nearestEl.style.color = '#ff4d55'; }
+          else if (nearest && nearest.dist <= zoneRadius) { nearestEl.textContent = `NEAREST: ${nearest.name} • ${Math.round(nearest.dist)}m • ${shortDir(nearest.bearing)}`; nearestEl.style.color = '#86efac'; }
+          else { nearestEl.textContent = `ZONE: ${zoneRadius}m • CLEAR`; nearestEl.style.color = '#94a3b8'; }
         }
 
         if (now < state.muzzleUntil) {
           const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, w * 0.16);
-          grad.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
-          grad.addColorStop(0.5, 'rgba(249, 115, 22, 0.45)');
-          grad.addColorStop(1, 'rgba(227, 27, 35, 0)');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, w, h);
+          grad.addColorStop(0, 'rgba(254, 240, 138, 0.85)'); grad.addColorStop(1, 'rgba(227, 27, 35, 0)');
+          ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
         }
 
         if (!state.adsActive) {
           const kick = now < state.muzzleUntil ? 16 : 0;
           const cx = w * 0.5, cy = h * 0.5;
-          ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-          ctx.lineWidth = 2;
+          const locked = mapCfg.useAI && MediaPipeLOS.hasLineOfSight();
+          ctx.strokeStyle = locked ? '#ff2b34' : 'rgba(255,255,255,0.28)'; ctx.lineWidth = locked ? 3 : 2;
           ctx.beginPath(); ctx.arc(cx, cy, 48 + kick, 0, Math.PI * 2); ctx.stroke();
-
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 3;
+          ctx.strokeStyle = locked ? '#ff2b34' : '#ffffff'; ctx.lineWidth = 3;
           ctx.beginPath();
           ctx.moveTo(cx - 24 - kick, cy); ctx.lineTo(cx - 7 - kick, cy);
           ctx.moveTo(cx + 7 + kick, cy);  ctx.lineTo(cx + 24 + kick, cy);
@@ -3481,39 +2799,19 @@
 
         if (now < state.hitMarkerUntil) {
           const cx = w * 0.5, cy = h * 0.5;
-          ctx.strokeStyle = '#ff2b34';
-          ctx.lineWidth = 5;
+          ctx.strokeStyle = '#ff2b34'; ctx.lineWidth = 5;
           ctx.beginPath();
-          ctx.moveTo(cx - 20, cy - 20); ctx.lineTo(cx - 7, cy - 7);
-          ctx.moveTo(cx + 20, cy - 20); ctx.lineTo(cx + 7, cy - 7);
-          ctx.moveTo(cx - 20, cy + 20); ctx.lineTo(cx - 7, cy + 7);
-          ctx.moveTo(cx + 20, cy + 20); ctx.lineTo(cx + 7, cy + 7);
+          ctx.moveTo(cx - 20, cy - 20); ctx.lineTo(cx - 7, cy - 7); ctx.moveTo(cx + 20, cy - 20); ctx.lineTo(cx + 7, cy - 7);
+          ctx.moveTo(cx - 20, cy + 20); ctx.lineTo(cx - 7, cy + 7); ctx.moveTo(cx + 20, cy + 20); ctx.lineTo(cx + 7, cy + 7);
           ctx.stroke();
         }
 
-        const hp = me ? me.hp : state.settings.hp;
-        const lowHp = hp > 0 && hp < state.settings.hp * 0.25;
-        if (now < state.damageFlashUntil || lowHp) {
-          const alpha = now < state.damageFlashUntil ? 0.68 : (0.18 + 0.14 * Math.sin(now / 160));
-          const vig = ctx.createRadialGradient(w / 2, h / 2, w * 0.18, w / 2, h / 2, w * 0.62);
-          vig.addColorStop(0, 'rgba(227,27,35,0)');
-          vig.addColorStop(1, `rgba(227,27,35,${alpha})`);
-          ctx.fillStyle = vig;
-          ctx.fillRect(0, 0, w, h);
-        }
-
-        const r = Math.min(w, h) * 0.16;
-        const rx = 28 + r, ry = h - 24 - r;
+        // Radar
+        const r = Math.min(w, h) * 0.16, rx = 28 + r, ry = h - 24 - r;
         ctx.save();
-        ctx.fillStyle = 'rgba(10, 14, 18, 0.72)';
-        ctx.beginPath(); ctx.arc(rx, ry, r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+        ctx.fillStyle = 'rgba(10, 14, 18, 0.72)'; ctx.beginPath(); ctx.arc(rx, ry, r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = outsideZone ? '#ff2b34' : (mapCfg.targetType === 'ghost' ? '#22d3ee' : 'rgba(255,255,255,0.4)');
         ctx.lineWidth = 2.5; ctx.stroke();
-
-        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-        ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.arc(rx, ry, r * 0.5, 0, Math.PI * 2); ctx.stroke();
-
         const nRad = (-state.heading * Math.PI) / 180;
         ctx.fillStyle = '#fde047';
         ctx.beginPath();
@@ -3521,93 +2819,70 @@
         ctx.lineTo(rx + Math.sin(nRad + 2.6) * 9, ry - Math.cos(nRad + 2.6) * 9);
         ctx.lineTo(rx + Math.sin(nRad - 2.6) * 9, ry - Math.cos(nRad - 2.6) * 9);
         ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(rx, ry, 5, 0, Math.PI * 2); ctx.fill();
-
         for (const p of entities) {
           if ((!state.isSolo && (!me || p.id === me.id)) || !p.alive) continue;
           const dist = getTargetDistance(p, me);
-          if (dist === null || dist > RADAR_MAX_METERS) continue;
-
-          const bearing = getTargetBearing(p, me);
-          const relRad = (signedAngleDiff(bearing, state.heading) * Math.PI) / 180;
-          const normDist = Math.min(1, dist / RADAR_MAX_METERS) * (r * 0.85);
-          const dx = rx + Math.sin(relRad) * normDist;
-          const dy = ry - Math.cos(relRad) * normDist;
-
-          const col = state.isSolo ? p.color : ((state.settings.mode === 'teams' && p.team === me.team) ? '#3b82f6' : '#ff2b34');
-          ctx.fillStyle = col;
-          ctx.beginPath(); ctx.arc(dx, dy, 6, 0, Math.PI * 2); ctx.fill();
-
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 11px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(`${Math.round(dist)}m`, dx, dy - 9);
+          if (dist === null || dist > zoneRadius) continue;
+          const relRad = (signedAngleDiff(getTargetBearing(p, me), state.heading) * Math.PI) / 180;
+          const nd = Math.min(1, dist / zoneRadius) * (r * 0.85);
+          ctx.fillStyle = state.isSolo ? p.color : ((state.settings.mode === 'teams' && p.team === me.team) ? '#3b82f6' : '#ff2b34');
+          ctx.beginPath(); ctx.arc(rx + Math.sin(relRad) * nd, ry - Math.cos(relRad) * nd, 6, 0, Math.PI * 2); ctx.fill();
         }
-
-        ctx.fillStyle = 'rgba(255,255,255,0.65)';
-        ctx.font = 'bold 10px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(`${RADAR_MAX_METERS}m`, rx, ry + r - 6);
+        ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`${zoneRadius}m`, rx, ry + r - 6);
         ctx.restore();
 
         $('hud-compass').textContent = compassLabel(state.heading);
-        $('hud-zone-tag').textContent = state.isSolo ? 'SOLO RANGE • NO RTC' : `AR LIVE • ${state.settings.map.toUpperCase()}`;
+        $('hud-zone-tag').textContent = mapCfg.tag;
         if (me) {
           const pct = Math.max(0, Math.min(100, (me.hp / state.settings.hp) * 100));
-          $('hud-name').textContent = me.name;
-          $('hud-avatar').style.background = me.color;
-          $('hud-avatar').textContent = me.name.charAt(0).toUpperCase();
-          $('hud-hp-fill').style.width = pct + '%';
-          $('hud-hp-fill').style.background = pct > 50 ? '#22c55e' : (pct >= 25 ? '#f59e0b' : '#ff2b34');
-          $('hud-hp-text').textContent = `${me.hp}/${state.settings.hp}`;
-          $('hud-kills').textContent = `☠ ${me.kills}`;
+          $('hud-name').textContent = me.name; $('hud-avatar').style.background = me.color; $('hud-avatar').textContent = me.name.charAt(0).toUpperCase();
+          $('hud-hp-fill').style.width = pct + '%'; $('hud-hp-fill').style.background = pct > 50 ? '#22c55e' : (pct >= 25 ? '#f59e0b' : '#ff2b34');
+          $('hud-hp-text').textContent = `${me.hp}/${state.settings.hp}`; $('hud-kills').textContent = `☠ ${me.kills}`;
         }
-        const aliveCount = state.isSolo
-          ? state.soloTargets.filter((t) => t.alive).length
-          : state.players.filter((p) => p.alive).length;
-        const totalCount = state.isSolo ? state.soloTargets.length : state.players.length;
+        const aliveCount = state.isSolo ? state.ghostTargets.filter((t) => t.alive).length : state.players.filter((p) => p.alive).length;
+        const totalCount = state.isSolo ? state.ghostTargets.length : state.players.length;
         $('hud-alive').textContent = `● ${aliveCount}/${totalCount}`;
         $('hud-ammo').textContent = state.reloading ? 'RLD' : String(getCurrentAmmo());
         $('hud-ammo-max').textContent = `/ ${WEAPONS[state.myWeapon].ammo}`;
       }
 
       function tryFire() {
-        const me = getMe();
-        if (!me || !me.alive || state.reloading) return;
-        const wCfg = WEAPONS[state.myWeapon];
-        const now = Date.now();
+        const me = getMe(); if (!me || !me.alive || state.reloading) return;
+        const wCfg = WEAPONS[state.myWeapon]; const now = Date.now();
         if (now - state.lastShotAt < wCfg.cooldown) return;
-        const curAmmo = getCurrentAmmo();
-        if (curAmmo <= 0) { startReload(); return; }
+        const curAmmo = getCurrentAmmo(); if (curAmmo <= 0) { startReload(); return; }
 
-        state.lastShotAt = now;
-        setCurrentAmmo(curAmmo - 1);
-        state.muzzleUntil = now + 75;
-        playWeaponSound(state.myWeapon);
-        vibrate(state.myWeapon === 'sniper' ? 50 : 20);
+        state.lastShotAt = now; setCurrentAmmo(curAmmo - 1); state.muzzleUntil = now + 75;
+        playWeaponSound(state.myWeapon); vibrate(state.myWeapon === 'sniper' ? 50 : 20);
+
+        const mapCfg = currentMap();
+        const aiLos = !mapCfg.useAI || !MediaPipeLOS.isReady() || MediaPipeLOS.hasLineOfSight();
+
+        if (mapCfg.useAI && MediaPipeLOS.isReady() && !MediaPipeLOS.hasLineOfSight()) {
+          playTone('blocked');
+          showToast('BLOCKED • NO LINE OF SIGHT', 950);
+          if (getCurrentAmmo() === 0) startReload();
+          return;
+        }
 
         if (state.isSolo) {
           me.shots += 1;
-          for (const t of state.soloTargets) {
-            if (!t.alive) continue;
-            if (angleDiff(state.heading, t.heading) <= 18) {
-              me.hits += 1;
-              t.hp = Math.max(0, t.hp - wCfg.dmg);
-              applyLocalHitFeedback(me.id, t.id, wCfg.dmg);
-              if (t.hp === 0) {
-                t.alive = false;
-                me.kills += 1;
-                playTone('kill');
-                showToast(`${t.name} DOWN!`, 1200);
-                setTimeout(() => { t.hp = t.maxHp; t.alive = true; }, 3500);
+          for (const g of state.ghostTargets) {
+            if (!g.alive) continue;
+            if (angleDiff(state.heading, g.heading) <= 18) {
+              me.hits += 1; g.hp = Math.max(0, g.hp - wCfg.dmg);
+              applyLocalHitFeedback(me.id, g.id, wCfg.dmg);
+              if (g.hp === 0) {
+                g.alive = false; me.kills += 1; playTone('kill');
+                showToast(`👻 ${g.name} CAPTURED!`, 1200);
+                setTimeout(() => { g.hp = g.maxHp; g.heading = Math.random() * 360; g.alive = true; }, 2200);
               }
               break;
             }
           }
         } else {
-          sendToHost(makePacket('shoot', { heading: state.heading, pitch: state.pitch }));
+          sendToHost(makePacket('shoot', { heading: state.heading, pitch: state.pitch, aiLos }));
         }
 
         if (getCurrentAmmo() === 0) startReload();
@@ -3615,36 +2890,23 @@
 
       function startReload() {
         if (state.reloading) return;
-        state.reloading = true;
-        playTone('reload');
-        const wKey = state.myWeapon;
-        clearTimeout(state.reloadTimer);
-        state.reloadTimer = setTimeout(() => {
-          state.ammoByWeapon[wKey] = WEAPONS[wKey].ammo;
-          state.reloading = false;
-        }, WEAPONS[wKey].reloadMs);
+        state.reloading = true; playTone('reload');
+        const wKey = state.myWeapon; clearTimeout(state.reloadTimer);
+        state.reloadTimer = setTimeout(() => { state.ammoByWeapon[wKey] = WEAPONS[wKey].ammo; state.reloading = false; }, WEAPONS[wKey].reloadMs);
       }
 
       function startCountdownAndMatch(roundSec) {
-        showScreen('screen-game');
-        $('death-overlay').classList.add('hidden');
+        showScreen('screen-game'); $('death-overlay').classList.add('hidden');
         state.ammoByWeapon = { pistol: 12, rifle: 30, sniper: 5 };
         state.matchTimer = roundSec;
-        const m0 = String(Math.floor(roundSec / 60)).padStart(2, '0');
-        const s0 = String(roundSec % 60).padStart(2, '0');
-        $('hud-timer').textContent = `${m0}:${s0}`;
-        ['3', '2', '1', 'GO!'].forEach((txt, idx) => {
-          setTimeout(() => { showToast(txt, 850); playTone(idx === 3 ? 'start' : 'countdown'); }, idx * 800);
-        });
+        $('hud-timer').textContent = `${String(Math.floor(roundSec / 60)).padStart(2, '0')}:${String(roundSec % 60).padStart(2, '0')}`;
+        ['3', '2', '1', 'GO!'].forEach((txt, idx) => setTimeout(() => { showToast(txt, 850); playTone(idx === 3 ? 'start' : 'countdown'); }, idx * 800));
         clearInterval(state.matchInterval);
         state.matchInterval = setInterval(() => {
           state.matchTimer -= 1;
-          const m = String(Math.floor(Math.max(0, state.matchTimer) / 60)).padStart(2, '0');
-          const s = String(Math.max(0, state.matchTimer) % 60).padStart(2, '0');
-          $('hud-timer').textContent = `${m}:${s}`;
+          $('hud-timer').textContent = `${String(Math.floor(Math.max(0, state.matchTimer) / 60)).padStart(2, '0')}:${String(Math.max(0, state.matchTimer) % 60).padStart(2, '0')}`;
           if (state.matchTimer <= 0) {
-            clearInterval(state.matchInterval);
-            playTone('gameOver');
+            clearInterval(state.matchInterval); playTone('gameOver');
             if (state.isHost && !state.isSolo) broadcast({ type: 'gameOver', players: state.players });
             showEndScreen();
           }
@@ -3652,16 +2914,11 @@
       }
 
       function showEndScreen() {
-        clearInterval(state.matchInterval);
-        clearInterval(state.soloAiInterval);
-        stopCamera();
-        stopGPS();
+        clearInterval(state.matchInterval); clearInterval(state.ghostAiInterval);
+        stopCamera(); stopGPS();
         const sorted = [...state.players].sort((a, b) => b.kills - a.kills || a.deaths - b.deaths);
-        $('winner-banner').textContent = state.isSolo
-          ? `Training Complete • ${sorted[0]?.kills || 0} Kills`
-          : (sorted[0] ? `Winner: ${sorted[0].name}` : 'Match Over');
-        const tbody = $('ranking-body');
-        tbody.innerHTML = '';
+        $('winner-banner').textContent = state.isSolo ? `👻 اصطياد الأشباح • ${sorted[0]?.kills || 0} شبح` : (sorted[0] ? `Winner: ${sorted[0].name}` : 'Match Over');
+        const tbody = $('ranking-body'); tbody.innerHTML = '';
         sorted.slice(0, 5).forEach((p, idx) => {
           const acc = p.shots > 0 ? Math.round((p.hits / p.shots) * 100) + '%' : '0%';
           const tr = document.createElement('tr');
@@ -3675,331 +2932,138 @@
         syncOrientationLock();
         $('input-name').value = state.name;
         $('chip-player-name').textContent = state.name || 'Player_01';
-        $('input-name').addEventListener('input', () => {
-          $('chip-player-name').textContent = $('input-name').value.trim() || 'Player_01';
-        });
+        $('input-name').addEventListener('input', () => { $('chip-player-name').textContent = $('input-name').value.trim() || 'Player_01'; });
 
         const picker = $('color-picker');
         AVATAR_COLORS.forEach((col, i) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'color-swatch' + (i === 0 ? ' active' : '');
-          b.style.background = col;
-          b.addEventListener('click', () => {
-            picker.querySelectorAll('.color-swatch').forEach((x) => x.classList.remove('active'));
-            b.classList.add('active');
-            state.color = col;
-          });
+          const b = document.createElement('button'); b.type = 'button';
+          b.className = 'color-swatch' + (i === 0 ? ' active' : ''); b.style.background = col;
+          b.addEventListener('click', () => { picker.querySelectorAll('.color-swatch').forEach((x) => x.classList.remove('active')); b.classList.add('active'); state.color = col; });
           picker.appendChild(b);
         });
 
         $('btn-splash-start').addEventListener('click', async () => { await enterFullscreen(); showScreen('screen-home'); });
         $('btn-how-to-play').addEventListener('click', () => $('modal-how').classList.remove('hidden'));
         $('btn-close-how').addEventListener('click', () => $('modal-how').classList.add('hidden'));
-        $('btn-ranked-info').addEventListener('click', () => showToast('Ranked mode coming in v2'));
-        $('btn-about-info').addEventListener('click', () => showToast('SHOT ARENA v3.5 • Multi-Voice + Radar'));
+        $('btn-ranked-info').addEventListener('click', () => showToast('Ranked uses AI Person LOS + GPS Zone'));
+        $('btn-about-info').addEventListener('click', () => showToast('SHOT ARENA v3.7 • Unified Maps'));
         $('btn-home-settings').addEventListener('click', () => showToast('Hotspot: SHOT-GAME / 12345678'));
-        $('btn-check-update').addEventListener('click', async () => {
-          showToast('Checking for updates...', 1400);
-          try {
-            if ('caches' in window) {
-              const keys = await caches.keys();
-              await Promise.all(keys.map((k) => caches.delete(k)));
-            }
-            if ('serviceWorker' in navigator) {
-              const regs = await navigator.serviceWorker.getRegistrations();
-              await Promise.all(regs.map((r) => r.update()));
-            }
-            showToast('Updating game...', 1000);
-            setTimeout(() => {
-              const url = new URL(location.href);
-              url.searchParams.set('v', String(Date.now()));
-              location.replace(url.toString());
-            }, 600);
-          } catch (_) {
-            location.reload();
-          }
-        });
+        $('btn-check-update').addEventListener('click', () => location.reload());
         document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => showScreen(b.dataset.back)));
 
         function requireName() {
           const name = $('input-name').value.trim();
           if (!name) { $('input-name').focus(); showToast('Enter your name first'); return null; }
-          state.name = name.slice(0, 12);
-          safeStorageSet('sa_name', state.name);
-          $('chip-player-name').textContent = state.name;
-          return state.name;
+          state.name = name.slice(0, 12); safeStorageSet('sa_name', state.name); $('chip-player-name').textContent = state.name; return state.name;
         }
 
-        $('btn-go-solo').addEventListener('click', async () => {
-          await enterFullscreen();
-          if (!requireName()) return;
-          enterSoloPractice();
-        });
-
+        $('btn-go-solo').addEventListener('click', async () => { await enterFullscreen(); if (!requireName()) return; enterGhostHunt(); });
         $('btn-go-create').addEventListener('click', async () => {
-          await enterFullscreen();
-          if (!requireName()) return;
-          state.isSolo = false;
-          state.roomCode = genRoomCode();
+          await enterFullscreen(); if (!requireName()) return;
+          state.isSolo = false; state.roomCode = genRoomCode();
           const [p1, p2] = state.roomCode.split('-');
           $('create-room-code').innerHTML = `${p1}<span class="dash">-</span>${p2}`;
           showScreen('screen-create');
         });
-
         $('btn-go-join').addEventListener('click', async () => {
-          await enterFullscreen();
-          if (!requireName()) return;
-          state.isSolo = false;
-          $('join-step-1').classList.remove('hidden');
-          $('join-step-2').classList.add('hidden');
-          $('join-status').textContent = 'Ready to scan Host QR';
+          await enterFullscreen(); if (!requireName()) return;
+          state.isSolo = false; $('join-step-1').classList.remove('hidden'); $('join-step-2').classList.add('hidden');
           showScreen('screen-join');
         });
 
-        $('create-player-count').querySelectorAll('.count-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            $('create-player-count').querySelectorAll('.count-btn').forEach((x) => x.classList.remove('active'));
-            btn.classList.add('active');
-            state.settings.maxPlayers = Number(btn.dataset.val);
-          });
-        });
-
-        function bindPillGroup(id, onPick) {
-          $(id).querySelectorAll('.pill').forEach((pill) => {
-            pill.addEventListener('click', () => {
-              $(id).querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
-              pill.classList.add('active');
-              onPick(pill.dataset.val);
-            });
-          });
-        }
-        bindPillGroup('create-mode', (v) => (state.settings.mode = v));
-        bindPillGroup('create-time', (v) => (state.settings.roundSec = Number(v)));
-        bindPillGroup('create-hp', (v) => (state.settings.hp = Number(v)));
-        bindPillGroup('create-map', (v) => (state.settings.map = v));
+        $('create-player-count').querySelectorAll('.count-btn').forEach((btn) => btn.addEventListener('click', () => {
+          $('create-player-count').querySelectorAll('.count-btn').forEach((x) => x.classList.remove('active'));
+          btn.classList.add('active'); state.settings.maxPlayers = Number(btn.dataset.val);
+        }));
+        const bindPill = (id, fn) => $(id).querySelectorAll('.pill').forEach((p) => p.addEventListener('click', () => {
+          $(id).querySelectorAll('.pill').forEach((x) => x.classList.remove('active'));
+          p.classList.add('active'); fn(p.dataset.val);
+        }));
+        bindPill('create-mode', (v) => (state.settings.mode = v));
+        bindPill('create-time', (v) => (state.settings.roundSec = Number(v)));
+        bindPill('create-zone', (v) => (state.settings.zoneRadius = Number(v)));
+        bindPill('create-hp', (v) => (state.settings.hp = Number(v)));
+        bindPill('create-map', (v) => { state.settings.mapId = v; });
 
         $('btn-create-enter-lobby').addEventListener('click', async () => {
-          state.isHost = true;
-          state.isSolo = false;
-          state.myReady = true;
-          state.players = [{
-            id: state.playerId, name: state.name, color: state.color,
-            team: state.settings.mode === 'teams' ? 'red' : 'none',
-            weapon: state.myWeapon, ready: true, isHost: true, alive: true,
-            hp: state.settings.hp, kills: 0, deaths: 0, shots: 0, hits: 0,
-            heading: 0, pitch: 0, lat: state.lat, lng: state.lng, shieldUntil: 0, connected: true
-          }];
-          $('btn-toggle-ready').textContent = 'NOT READY';
-          renderLobby();
-          showScreen('screen-lobby');
-          await createHostOffer();
+          state.isHost = true; state.isSolo = false; state.myReady = true;
+          state.players = [{ id: state.playerId, name: state.name, color: state.color, team: state.settings.mode === 'teams' ? 'red' : 'none', weapon: state.myWeapon, ready: true, isHost: true, alive: true, hp: state.settings.hp, kills: 0, deaths: 0, shots: 0, hits: 0, heading: 0, pitch: 0, lat: state.lat, lng: state.lng, shieldUntil: 0, connected: true }];
+          $('btn-toggle-ready').textContent = 'NOT READY'; renderLobby(); showScreen('screen-lobby'); await createHostOffer();
         });
 
         $('btn-new-invite-qr').addEventListener('click', () => createHostOffer());
-
         $('btn-host-scan-friend').addEventListener('click', async () => {
           $('host-scanner-wrap').classList.remove('hidden');
-          try {
-            state.stopHostScanner = await QRCodeEngine.startScanner($('hostScanVideo'), {
-              onDetect: (code) => {
-                $('host-scanner-wrap').classList.add('hidden');
-                state.stopHostScanner = null;
-                acceptHostAnswerQR(code);
-              }
-            });
-          } catch (err) {
-            $('host-scanner-wrap').classList.add('hidden');
-            $('host-rtc-status').textContent = err?.message || 'Camera scanner unavailable.';
-          }
+          try { state.stopHostScanner = await QRCodeEngine.startScanner($('hostScanVideo'), { onDetect: (code) => { $('host-scanner-wrap').classList.add('hidden'); acceptHostAnswerQR(code); } }); }
+          catch (_) { $('host-scanner-wrap').classList.add('hidden'); }
         });
-
-        $('btn-host-stop-scan').addEventListener('click', () => {
-          if (state.stopHostScanner) { state.stopHostScanner(); state.stopHostScanner = null; }
-          $('host-scanner-wrap').classList.add('hidden');
-        });
-
+        $('btn-host-stop-scan').addEventListener('click', () => { if (state.stopHostScanner) state.stopHostScanner(); $('host-scanner-wrap').classList.add('hidden'); });
         $('btn-join-scan-host').addEventListener('click', async () => {
           $('join-scanner-wrap').classList.remove('hidden');
-          $('join-status').textContent = 'Point camera at Host QR...';
-          try {
-            state.stopJoinScanner = await QRCodeEngine.startScanner($('joinScanVideo'), {
-              onDetect: (code) => {
-                $('join-scanner-wrap').classList.add('hidden');
-                state.stopJoinScanner = null;
-                createClientAnswerQR(code);
-              }
-            });
-          } catch (err) {
-            $('join-scanner-wrap').classList.add('hidden');
-            $('join-status').textContent = err?.message || 'Camera scanner unavailable.';
-          }
+          try { state.stopJoinScanner = await QRCodeEngine.startScanner($('joinScanVideo'), { onDetect: (code) => { $('join-scanner-wrap').classList.add('hidden'); createClientAnswerQR(code); } }); }
+          catch (_) { $('join-scanner-wrap').classList.add('hidden'); }
         });
+        $('btn-join-stop-scan').addEventListener('click', () => { if (state.stopJoinScanner) state.stopJoinScanner(); $('join-scanner-wrap').classList.add('hidden'); });
 
-        $('btn-join-stop-scan').addEventListener('click', () => {
-          if (state.stopJoinScanner) { state.stopJoinScanner(); state.stopJoinScanner = null; }
-          $('join-scanner-wrap').classList.add('hidden');
-        });
-
-        $('weapon-cards').querySelectorAll('.weapon-card').forEach((card) => {
-          card.addEventListener('click', () => switchWeapon(card.dataset.weapon));
-        });
-
-        document.querySelectorAll('#hud-weapon-switcher .btn-wep').forEach((btn) => {
-          btn.addEventListener('click', () => switchWeapon(btn.dataset.weapon));
-        });
-
-        ['red', 'blue'].forEach((team) => {
-          $('btn-team-' + team).addEventListener('click', () => {
-            state.myTeam = team;
-            $('btn-team-red').classList.toggle('active', team === 'red');
-            $('btn-team-blue').classList.toggle('active', team === 'blue');
-            const me = getMe(); if (me) me.team = team;
-            sendToHost(makePacket('ready', { ready: state.myReady, weapon: state.myWeapon, team }));
-            renderLobby();
-          });
-        });
-
-        document.querySelectorAll('.quick-chat').forEach((b) => {
-          b.addEventListener('click', () => {
-            const line = `${state.name || 'Player'}: ${b.dataset.msg}`;
-            $('lobby-chat-feed').textContent = line;
-            if (state.isHost) broadcast(makePacket('position', { chat: line }));
-            else sendToHost(makePacket('position', { chat: line }));
-          });
-        });
-
+        $('weapon-cards').querySelectorAll('.weapon-card').forEach((c) => c.addEventListener('click', () => switchWeapon(c.dataset.weapon)));
+        document.querySelectorAll('#hud-weapon-switcher .btn-wep').forEach((b) => b.addEventListener('click', () => switchWeapon(b.dataset.weapon)));
+        ['red', 'blue'].forEach((t) => $('btn-team-' + t).addEventListener('click', () => {
+          state.myTeam = t; $('btn-team-red').classList.toggle('active', t === 'red'); $('btn-team-blue').classList.toggle('active', t === 'blue');
+          const me = getMe(); if (me) me.team = t; sendToHost(makePacket('ready', { ready: state.myReady, weapon: state.myWeapon, team: t })); renderLobby();
+        }));
+        document.querySelectorAll('.quick-chat').forEach((b) => b.addEventListener('click', () => {
+          const line = `${state.name || 'Player'}: ${b.dataset.msg}`; $('lobby-chat-feed').textContent = line;
+          if (state.isHost) broadcast(makePacket('position', { chat: line })); else sendToHost(makePacket('position', { chat: line }));
+        }));
         $('btn-toggle-ready').addEventListener('click', () => {
-          state.myReady = !state.myReady;
-          $('btn-toggle-ready').textContent = state.myReady ? 'NOT READY' : 'READY';
-          const me = getMe(); if (me) me.ready = state.myReady;
-          sendToHost(makePacket('ready', { ready: state.myReady, weapon: state.myWeapon, team: state.myTeam }));
-          renderLobby();
+          state.myReady = !state.myReady; $('btn-toggle-ready').textContent = state.myReady ? 'NOT READY' : 'READY';
+          const me = getMe(); if (me) me.ready = state.myReady; sendToHost(makePacket('ready', { ready: state.myReady, weapon: state.myWeapon, team: state.myTeam })); renderLobby();
         });
-
         $('btn-start-match').addEventListener('click', () => {
           if (!state.isHost) return;
+          state.zoneCenter = { lat: state.lat, lng: state.lng };
           state.players.forEach((p) => { p.alive = true; p.hp = state.settings.hp; p.shieldUntil = 0; });
           broadcast({ type: 'lobbySync', players: state.players, settings: state.settings });
-          broadcast({ type: 'start', roundSec: state.settings.roundSec });
+          broadcast({ type: 'start', roundSec: state.settings.roundSec, zoneCenter: state.zoneCenter });
           startCountdownAndMatch(state.settings.roundSec);
         });
-
-        $('btn-leave-room').addEventListener('click', () => {
-          clearInterval(state.heartbeatInterval);
-          showScreen('screen-home');
-        });
+        $('btn-leave-room').addEventListener('click', () => { clearInterval(state.heartbeatInterval); showScreen('screen-home'); });
 
         const fireBtn = $('btn-fire');
         fireBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); state.firingHeld = true; tryFire(); });
-        const stopHold = () => { state.firingHeld = false; };
-        ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => fireBtn.addEventListener(ev, stopHold));
-        state.autoFireTimer = setInterval(() => {
-          if (state.firingHeld && (state.autoFireToggle || WEAPONS[state.myWeapon].auto)) tryFire();
-        }, 90);
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => fireBtn.addEventListener(ev, () => { state.firingHeld = false; }));
+        state.autoFireTimer = setInterval(() => { if (state.firingHeld && (state.autoFireToggle || WEAPONS[state.myWeapon].auto)) tryFire(); }, 90);
 
-        $('btn-fire-mode').addEventListener('click', () => {
-          state.autoFireToggle = !state.autoFireToggle;
-          $('btn-fire-mode').textContent = state.autoFireToggle ? 'AUTO' : 'SINGLE';
-        });
-        $('btn-ads').addEventListener('click', () => {
-          state.adsActive = !state.adsActive;
-          $('btn-ads').classList.toggle('active', state.adsActive);
-          $('btn-ads').textContent = state.adsActive ? `${state.zoomLevel.toFixed(1)}x` : 'ZOOM';
-          updateAdsVignette();
-        });
-        $('btn-zoom-in').addEventListener('click', () => {
-          setZoomLevel(state.zoomLevel + ZOOM_STEP);
-          if (state.adsActive) $('btn-ads').textContent = `${state.zoomLevel.toFixed(1)}x`;
-          playTone('switch');
-        });
-        $('btn-zoom-out').addEventListener('click', () => {
-          setZoomLevel(state.zoomLevel - ZOOM_STEP);
-          if (state.adsActive) $('btn-ads').textContent = `${state.zoomLevel.toFixed(1)}x`;
-          playTone('switch');
-        });
-        $('scope-zoom-range').addEventListener('input', (e) => {
-          setZoomLevel(Number(e.target.value));
-          if (state.adsActive) $('btn-ads').textContent = `${state.zoomLevel.toFixed(1)}x`;
-        });
-        $('gameCanvas').addEventListener('wheel', (e) => {
-          if (!state.adsActive) return;
-          e.preventDefault();
-          setZoomLevel(state.zoomLevel + (e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP));
-          $('btn-ads').textContent = `${state.zoomLevel.toFixed(1)}x`;
-        }, { passive: false });
+        $('btn-fire-mode').addEventListener('click', () => { state.autoFireToggle = !state.autoFireToggle; $('btn-fire-mode').textContent = state.autoFireToggle ? 'AUTO' : 'SINGLE'; });
+        $('btn-ads').addEventListener('click', () => { state.adsActive = !state.adsActive; $('btn-ads').classList.toggle('active', state.adsActive); $('btn-ads').textContent = state.adsActive ? `${state.zoomLevel.toFixed(1)}x` : 'ZOOM'; updateAdsVignette(); });
+        $('btn-zoom-in').addEventListener('click', () => { setZoomLevel(state.zoomLevel + ZOOM_STEP); if (state.adsActive) $('btn-ads').textContent = `${state.zoomLevel.toFixed(1)}x`; });
+        $('btn-zoom-out').addEventListener('click', () => { setZoomLevel(state.zoomLevel - ZOOM_STEP); if (state.adsActive) $('btn-ads').textContent = `${state.zoomLevel.toFixed(1)}x`; });
+        $('scope-zoom-range').addEventListener('input', (e) => { setZoomLevel(Number(e.target.value)); if (state.adsActive) $('btn-ads').textContent = `${state.zoomLevel.toFixed(1)}x`; });
         $('btn-reload').addEventListener('click', startReload);
-        $('btn-move-mode').addEventListener('click', () => {
-          state.moveMode = state.moveMode === 'RUN' ? 'WALK' : 'RUN';
-          $('btn-move-mode').textContent = state.moveMode;
-        });
-        $('btn-crouch').addEventListener('click', () => {
-          state.crouching = !state.crouching;
-          $('btn-crouch').classList.toggle('active', state.crouching);
-        });
-
-        $('btn-zero-north').addEventListener('click', () => {
-          state.headingOffset = state.rawHeading;
-          state.heading = 0;
-          showToast('North Calibrated (0°)', 1000);
-        });
+        $('btn-move-mode').addEventListener('click', () => { state.moveMode = state.moveMode === 'RUN' ? 'WALK' : 'RUN'; $('btn-move-mode').textContent = state.moveMode; });
+        $('btn-crouch').addEventListener('click', () => { state.crouching = !state.crouching; $('btn-crouch').classList.toggle('active', state.crouching); });
+        $('btn-zero-north').addEventListener('click', () => { state.headingOffset = state.rawHeading; state.heading = 0; showToast('North Calibrated (0°)', 1000); });
 
         const pttBtn = $('btn-ptt');
-        const startMic = async (e) => {
-          e.preventDefault();
-          const stream = await ensureMicStream();
-          state.micLive = true;
-          pttBtn.classList.add('mic-active');
+        pttBtn.addEventListener('pointerdown', async (e) => {
+          e.preventDefault(); const stream = await ensureMicStream(); pttBtn.classList.add('mic-active');
           if (stream) stream.getAudioTracks().forEach((t) => (t.enabled = true));
           setPlayerSpeaking(state.playerId, true);
-          if (!state.isSolo) {
-            if (state.isHost) broadcast({ type: 'speaking', playerId: state.playerId, speaking: true });
-            else sendToHost(makePacket('speaking', { speaking: true }));
-          }
-          showToast('🎙 Mic LIVE', 800);
-        };
-        const stopMic = () => {
-          state.micLive = false;
-          pttBtn.classList.remove('mic-active');
-          if (state.localAudioStream) {
-            state.localAudioStream.getAudioTracks().forEach((t) => (t.enabled = false));
-          }
+          if (!state.isSolo) { if (state.isHost) broadcast({ type: 'speaking', playerId: state.playerId, speaking: true }); else sendToHost(makePacket('speaking', { speaking: true })); }
+        });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => pttBtn.addEventListener(ev, () => {
+          pttBtn.classList.remove('mic-active'); if (state.localAudioStream) state.localAudioStream.getAudioTracks().forEach((t) => (t.enabled = false));
           setPlayerSpeaking(state.playerId, false);
-          if (!state.isSolo) {
-            if (state.isHost) broadcast({ type: 'speaking', playerId: state.playerId, speaking: false });
-            else sendToHost(makePacket('speaking', { speaking: false }));
-          }
-        };
-        pttBtn.addEventListener('pointerdown', startMic);
-        ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => pttBtn.addEventListener(ev, stopMic));
+          if (!state.isSolo) { if (state.isHost) broadcast({ type: 'speaking', playerId: state.playerId, speaking: false }); else sendToHost(makePacket('speaking', { speaking: false })); }
+        }));
 
-        $('btn-settings').addEventListener('click', () => showToast(`${state.isSolo ? 'SOLO' : state.settings.mode.toUpperCase()} • HP ${state.settings.hp}`));
-        $('btn-exit-match').addEventListener('click', () => {
-          clearInterval(state.matchInterval);
-          clearInterval(state.soloAiInterval);
-          stopCamera();
-          stopGPS();
-          showScreen(state.isSolo ? 'screen-home' : 'screen-lobby');
-        });
-        $('btn-play-again').addEventListener('click', () => {
-          if (state.isSolo) { enterSoloPractice(); return; }
-          state.players.forEach((p) => { p.alive = true; p.hp = state.settings.hp; p.ready = p.isHost; });
-          renderLobby();
-          showScreen('screen-lobby');
-        });
+        $('btn-settings').addEventListener('click', () => showToast(`${currentMap().name} • ZONE ${state.settings.zoneRadius}m`));
+        $('btn-exit-match').addEventListener('click', () => { clearInterval(state.matchInterval); clearInterval(state.ghostAiInterval); stopCamera(); stopGPS(); showScreen(state.isSolo ? 'screen-home' : 'screen-lobby'); });
+        $('btn-play-again').addEventListener('click', () => { if (state.isSolo) enterGhostHunt(); else showScreen('screen-lobby'); });
         $('btn-end-home').addEventListener('click', () => showScreen('screen-home'));
 
         window.addEventListener('resize', checkOrientationGuard);
-        document.addEventListener('fullscreenchange', () => {
-          if (isPermissionLocked()) return;
-          checkOrientationGuard();
-        });
-        document.addEventListener('visibilitychange', () => {
-          if (isPermissionLocked()) return;
-        });
-        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
-        }
+        document.addEventListener('fullscreenchange', () => { if (!isPermissionLocked()) checkOrientationGuard(); });
       }
 
       initUI();
